@@ -148,7 +148,7 @@ engine/
 - [ ] Kód třídy a jednoduchý učitelský přehled
 - [ ] Uložení výsledku přes Edge Function
 - [ ] Texty zkontrolované odborným garantem
-- [ ] Otestováno s jednou třídou před Global Money Week
+- [ ] Otestováno s 1–2 třídami v červnu 2027, před spuštěním na podzim
 
 Fáze 2: Junior režim, liga, projekce na 30 let, sdílení výsledku, zbylé události.
 

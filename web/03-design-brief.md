@@ -100,7 +100,7 @@ Všechny kombinace textu a pozadí níže splňují WCAG 2.2 AA (kontrast ≥ 4,
 ## 7. Fotky
 
 - Skuteční studenti při workshopu, na Summitu, při hraní hry. Přirozené světlo, lidé v pohybu, ne pózování.
-- Do spuštění webu: fotky týmu z pilotního workshopu. Žádné stock fotky lidí.
+- Do spuštění webu: fotky týmu z testovacího workshopu v červnu 2027. Žádné stock fotky lidí.
 - U každé fotky s lidmi písemný souhlas (u nezletilých souhlas zákonného zástupce).
 - Formát WebP/AVIF, max. 200 kB, vždy `alt` text.
 

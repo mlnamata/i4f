@@ -26,13 +26,15 @@ Hlavní cílovka: 3.–4. ročník SŠ a VŠ. Vstupní brána: 9. třídy ZŠ.
 
 ## Stav a nejbližší kroky
 
-- [ ] Jádro týmu a role – do 20. 12. 2026
-- [ ] Doména a sociální sítě – do 20. 12. 2026
-- [ ] Odborný garant a Rada patronů – do 31. 1. 2027
-- [ ] One-pager deseti partnerům – do 31. 1. 2027
-- [ ] Registrace do Global Money Week 2027 – do 28. 2. 2027
-- [ ] Web a MVP minihry – do 12. 3. 2027
-- [ ] Založení spolku – do 31. 3. 2027
+Spuštění projektu: **září nebo říjen 2027** (přesný termín zatím otevřený).
+
+- [ ] Jádro týmu a role – do 28. 2. 2027
+- [ ] Doména a sociální sítě – do 28. 2. 2027
+- [ ] Odborný garant a Rada patronů – do 31. 3. 2027
+- [ ] One-pager deseti partnerům – do 31. 3. 2027
+- [ ] Založení spolku – do 30. 6. 2027
+- [ ] Test hry a workshopu s 1–2 třídami – červen 2027
+- [ ] Web a MVP minihry – do 31. 8. 2027
 
 ## Konvence
 

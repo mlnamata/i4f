@@ -161,7 +161,7 @@ Shrnutí pro vývoj. Nejde o právní radu – texty zásad nechat před spušt�
 - GitHub Actions při PR: `lint`, `typecheck`, `test`, `build`.
 - Playwright smoke test: všechny stránky vrátí 200, formulář workshopu jde odeslat (s testovacím Turnstile klíčem), 404 funguje.
 
-## 11. Akceptační kritéria MVP (do 12. 3. 2027)
+## 11. Akceptační kritéria MVP (do 31. 8. 2027)
 
 - [ ] Stránky Domů, Hra, Pro školy, Pro partnery, O projektu, Kontakt, Ochrana osobních údajů, 404
 - [ ] Formuláře: newsletter (double opt-in), objednávka workshopu, partnerská poptávka, kontakt – data v Supabase, e-mail týmu odchází

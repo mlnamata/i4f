@@ -199,7 +199,7 @@ Programů finanční gramotnosti je v ČR hodně. Většinu ale vedou banky nebo
 | [Abeceda peněz](https://cdn0.erstegroup.com/content/dam/cz/csas/www_abecedapenez_cz/dokumenty/dopis-pro-skolu.pdf) | Česká spořitelna | ZŠ, SŠ | výukový a zážitkový program pro jednotlivé ročníky | přímá konkurence u ZŠ, potenciální partner |
 | [Rozumíme penězům](https://www.ceskenoviny.cz/zpravy/5-500-ucitelu-a-31-000-studentu-se-zapojilo-do-projektu-monety-rozumime-penezum/2647418) | MONETA a AISIS | učitelé, ZŠ, SŠ | školení učitelů, desková hra; 5 500 pedagogů a 31 000 žáků | jiný model (přes učitele) |
 | [JA Studentská firma](https://www.businessinfo.cz/clanky/zname-viteze-ja-studentske-firmy-roku-2025-2026/) | Junior Achievement Czech | SŠ | studenti založí firmu na rok, porotu tvoří manažeři | nejbližší model, spíš podnikání než osobní finance |
-| [Global Money Week](https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2026/brezen-mesic-financniho-zdravi-global-money-week-2-63149) | OECD; v ČR MF, yourchance a EFPA ČR | všichni | březen jako měsíc finančního zdraví, projekty se registrují na globalmoneyweek.info | příležitost: start I4F v březnu 2027 |
+| [Global Money Week](https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2026/brezen-mesic-financniho-zdravi-global-money-week-2-63149) | OECD; v ČR MF, yourchance a EFPA ČR | všichni | březen jako měsíc finančního zdraví, projekty se registrují na globalmoneyweek.info | možnost zapojení v dalších ročnících |
 | [Soutěž Finanční gramotnost](https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2026/brezen-mesic-financniho-zdravi-global-money-week-2-63149) | EFPA ČR | ZŠ, SŠ | celostátní soutěž, řešení případových studií | partner, ne konkurent: jiný formát |
 
 **V čem je I4F jiné:**
@@ -237,18 +237,19 @@ Pro I4F se nejlépe hodí zapsaný spolek (z. s.): založení je levné, může 
 
 ## Harmonogram 2027
 
-Před konferencí jsou klíčové dvě věci: spustit minihru a pilotní workshopy během Global Money Week (pravděpodobně 15.–21. 3. 2027) a do konce září mít potvrzené partnery a lídry. V květnu nejsou kvůli maturitám naplánované žádné velké úkoly. Datum 19. 11. 2027 je návrh.
+I4F se veřejně spustí v září nebo říjnu 2027, přesný termín je zatím otevřený. Do té doby běží příprava: tým, partneři, vývoj webu a hry a v červnu test s 1–2 třídami. Partnery a lídry je potřeba mít potvrzené do konce září. V květnu nejsou kvůli maturitám naplánované žádné velké úkoly. Datum Summitu 19. 11. 2027 je návrh. Mezi spuštěním a Summitem zbývají jen 1–2 měsíce na workshopy a ligu.
 
 | Fáze | Od | Do |
 | --- | --- | --- |
-| Tým, značka, spolek | 4. 12. 2026 | 31. 3. 2027 |
-| Web a minihra (MVP) | 4. 1. 2027 | 12. 3. 2027 |
+| Tým, značka, spolek | 4. 12. 2026 | 30. 6. 2027 |
 | Partneři a lídři | 4. 1. 2027 | 30. 9. 2027 |
-| Start: Global Money Week | 15. 3. 2027 | 21. 3. 2027 |
-| Pilotní workshopy a liga | 15. 3. 2027 | 15. 6. 2027 |
+| Web a minihra (MVP) | 1. 4. 2027 | 31. 8. 2027 |
 | Maturity (orientačně, bez velkých úkolů) | 26. 4. 2027 | 4. 6. 2027 |
+| Test hry a workshopu s 1–2 třídami | 7. 6. 2027 | 25. 6. 2027 |
 | Příprava konference | 1. 7. 2027 | 31. 10. 2027 |
-| I4F Challenge a registrace | 1. 9. 2027 | 5. 11. 2027 |
+| **Spuštění** (září nebo říjen, termín otevřený) | 1. 9. 2027 | 31. 10. 2027 |
+| Workshopy a liga minihry | 15. 9. 2027 | 12. 11. 2027 |
+| I4F Challenge a registrace | 15. 9. 2027 | 5. 11. 2027 |
 | **I4F Summit** | **19. 11. 2027** | – |
 | Vyhodnocení a mentoring | 22. 11. 2027 | 17. 12. 2027 |
 
@@ -308,7 +309,7 @@ I4F mluví jako student se studentem: konkrétně, s čísly, bez moralizování
 
 ## Měření úspěchu (KPI)
 
-První rok je úspěšný, pokud I4F zapůsobí na 1 500 studentů z 15 škol a konference přivede 300 účastníků a 20 lídrů. Hlavní důkaz pro partnery je zlepšení ve znalostním testu před workshopem a po něm. Cíle jsou návrh, po pilotu na jaře 2027 je zpřesníme.
+První rok je úspěšný, pokud I4F zapůsobí na 1 500 studentů z 15 škol a konference přivede 300 účastníků a 20 lídrů. Hlavní důkaz pro partnery je zlepšení ve znalostním testu před workshopem a po něm. Cíle jsou návrh, po testu v červnu 2027 je zpřesníme.
 
 | Metrika | Cíl 2027 | Jak měříme |
 | --- | --- | --- |
@@ -339,22 +340,22 @@ Největší riziko je důvěra: kdyby I4F působilo jako prodejní akce bank neb
 
 ## Další kroky
 
-Během prvních 100 dní je potřeba postavit tým, získat prvního partnera a stihnout start v březnu 2027 během Global Money Week.
+Start je posunutý na září nebo říjen 2027. Jaro proto patří týmu, partnerům a vývoji bez spěchu, v červnu proběhne test s 1–2 třídami.
 
-- [ ] Sestavit jádro týmu (aspoň 3 lidé) a rozdělit role – do 20. 12. 2026
-- [ ] Ověřit a zaregistrovat doménu, založit Instagram a TikTok – do 20. 12. 2026
-- [ ] Najít odborného garanta a 2–3 členy Rady patronů – do 31. 1. 2027
-- [ ] Rozeslat partnerský one-pager deseti potenciálním partnerům – do 31. 1. 2027
-- [ ] Přihlásit I4F do Global Money Week 2027 na globalmoneyweek.info – do 28. 2. 2027
-- [ ] Spustit web a MVP minihry – do 12. 3. 2027
-- [ ] Pilotní workshopy na 3 školách během Global Money Week
-- [ ] Založit spolek – do 31. 3. 2027
+- [ ] Sestavit jádro týmu (aspoň 3 lidé) a rozdělit role – do 28. 2. 2027
+- [ ] Ověřit a zaregistrovat doménu, založit Instagram a TikTok – do 28. 2. 2027
+- [ ] Najít odborného garanta a 2–3 členy Rady patronů – do 31. 3. 2027
+- [ ] Rozeslat partnerský one-pager deseti potenciálním partnerům – do 31. 3. 2027
+- [ ] Založit spolek – do 30. 6. 2027
+- [ ] Otestovat hru a workshop s 1–2 třídami – červen 2027
+- [ ] Dokončit web a MVP minihry – do 31. 8. 2027
+- [ ] Rozhodnout přesný termín spuštění (září nebo říjen) [DOPLNIT]
 
-**Co je potřeba doplnit:** datum a místo konference, členové týmu a odborný garant, konkrétní fondy a firmy k oslovení, dotační výzvy kraje a města, doména.
+**Co je potřeba doplnit:** termín spuštění (září nebo říjen), datum a místo konference, členové týmu a odborný garant, konkrétní fondy a firmy k oslovení, dotační výzvy kraje a města, doména.
 
 **Co jsem dovymyslel (změň, co nesedí):**
 
-- **Konference:** listopad 2027, 1 den, všední den, 300 studentů a 20 lídrů. Dřívější termín nedovolí získat partnery a lídry. Alternativa: menší akce na jaře 2027, velká na jaře 2028.
+- **Konference:** listopad 2027, 1 den, všední den, 300 studentů a 20 lídrů. Dřívější termín nedovolí získat partnery a lídry. Alternativa: Summit na jaře 2028, aby po podzimním spuštění zbyl čas na workshopy a ligu.
 - **Hlavní formát konference:** speed-mentoring, aby se každý student opravdu potkal s lídry.
 - **Minihra:** koncept „Prvních 10 let“ jako webová aplikace (React, Supabase, Vercel). Alternativa: mobilní aplikace, ale je dražší a školy ji hůř nasadí.
 - **Čísla:** partnerské balíčky, rozpočet 341 000 Kč a cíle KPI jsou odhady pro plánování.

@@ -48,8 +48,8 @@ Aplikace minihry běží zvlášť na `hra.<domena>` (viz [game design](../minih
 
 | Fáze | Termín | Stránky a funkce |
 | --- | --- | --- |
-| **MVP** | do 12. 3. 2027 (start Global Money Week) | Domů, Hra, Pro školy (objednávka workshopu), Pro partnery (one-pager ke stažení, formulář), O projektu, Kontakt, Ochrana osobních údajů, newsletter |
-| **Fáze 2** | do 1. 9. 2027 | Summit: program, řečníci, registrace jednotlivců i škol; Zapoj se; liga minihry na webu |
+| **MVP** | do 31. 8. 2027 (před spuštěním v září nebo říjnu) | Domů, Hra, Pro školy (objednávka workshopu), Pro partnery (one-pager ke stažení, formulář), O projektu, Kontakt, Ochrana osobních údajů, newsletter |
+| **Fáze 2** | se spuštěním (září nebo říjen 2027) | Summit: program, řečníci, registrace jednotlivců i škol; Zapoj se; liga minihry na webu |
 | **Fáze 3** | po Summitu | archiv ročníku (fotky, aftermovie, výsledky), články „Peníze za 60 sekund“, výroční zpráva |
 
 ## 5. Obsah stránek (sekce shora dolů)
