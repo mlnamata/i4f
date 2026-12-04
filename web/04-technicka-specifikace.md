@@ -1,0 +1,174 @@
+# Web I4F – technická specifikace
+
+Specifikace pro web `invest4future.cz` [DOPLNIT doménu] a sdílený backend s minihrou. Cíl: rychlý, přístupný a levný web, který zvládne udržovat studentský tým.
+
+## 1. Stack
+
+| Vrstva | Volba | Proč |
+| --- | --- | --- |
+| Frontend | React 18 + TypeScript + Vite + Tailwind CSS | stack, který tým už zná |
+| Routing a předrenderování | React Router v7 (framework mode, `ssr: false` + `prerender`) | každá stránka je statické HTML → dobré SEO a rychlost bez serveru |
+| Backend | Supabase (Postgres, Edge Functions, Auth jen pro admin a učitele) | formuláře, liga minihry, učitelské účty |
+| Region dat | Supabase EU (Frankfurt) | GDPR |
+| E-maily | transakční e-mailová služba s EU daty (např. Resend nebo Brevo) přes Edge Function | potvrzení formulářů, double opt-in |
+| Ochrana proti spamu | honeypot pole + Cloudflare Turnstile | bez otravných captcha obrázků |
+| Analytika | bez cookies (Plausible nebo Vercel Web Analytics) | není potřeba cookie lišta |
+| Písma | `@fontsource-variable/manrope`, `@fontsource-variable/inter` (self-host) | žádné volání na Google |
+| Ikony | `lucide-react` | |
+| Hosting | Vercel (náhledy pro každý pull request) | |
+| Kvalita | ESLint, Prettier, Vitest, Playwright (smoke testy) | |
+
+## 2. Struktura projektu
+
+```
+web/
+  app/
+    routes/              # jedna stránka = jeden soubor
+      _index.tsx         # /
+      hra.tsx            # /hra
+      summit.tsx         # /summit
+      skoly.tsx          # /skoly
+      partneri.tsx       # /partneri
+      zapoj-se.tsx       # /zapoj-se
+      o-projektu.tsx     # /o-projektu
+      kontakt.tsx        # /kontakt
+      ochrana-osobnich-udaju.tsx
+      $.tsx              # 404
+    components/          # Button, Card, StatCard, Faq, Countdown, Form/*, Footer…
+    content/             # texty a data stránek (ts soubory), ne natvrdo v komponentách
+      home.ts
+      modules.ts         # moduly workshopů – jediný zdroj pro web i PDF
+      faq.ts
+      stats.ts           # čísla + zdroje (URL) pro sekci „Problém v číslech“
+    lib/
+      submit.ts          # volání Edge Function submit-form
+      seo.ts             # meta tagy, OG, JSON-LD
+  public/
+    og/                  # OG obrázky 1200×630 pro každou stránku
+    robots.txt
+  supabase/
+    schema.sql           # = ../schema.sql
+    functions/
+      submit-form/       # ověří Turnstile, zvaliduje, uloží, pošle e-mail
+      confirm-newsletter/
+  react-router.config.ts
+  tailwind.config.ts
+```
+
+Texty jsou v `content/`, aby je mohl upravit i neprogramátor přes GitHub bez zásahu do komponent.
+
+## 3. Routing a předrenderování
+
+```ts
+// react-router.config.ts
+import type { Config } from "@react-router/dev/config";
+
+export default {
+  ssr: false,
+  prerender: [
+    "/",
+    "/hra",
+    "/summit",
+    "/skoly",
+    "/partneri",
+    "/zapoj-se",
+    "/o-projektu",
+    "/kontakt",
+    "/ochrana-osobnich-udaju",
+  ],
+} satisfies Config;
+```
+
+## 4. Formuláře a data
+
+Všechny formuláře posílají data na **jednu Edge Function `submit-form`**. Prohlížeč nikdy nezapisuje přímo do tabulek. Tabulky mají zapnuté RLS bez politik pro `anon`, takže zápis jde jen přes funkci se service role klíčem.
+
+**Tok:**
+1. Formulář odešle `{ form: "workshop", data: {...}, turnstileToken, website: "" }` (`website` je honeypot – musí být prázdné).
+2. Funkce ověří Turnstile token, honeypot a limit (max. 5 odeslání z jedné IP za 10 minut).
+3. Zvaliduje data podle schématu (Zod) – stejné schéma používá i frontend.
+4. Uloží záznam do tabulky (viz [`schema.sql`](schema.sql)).
+5. Pošle potvrzení odesílateli a upozornění týmu.
+6. Vrátí `{ ok: true }` nebo `{ ok: false, error: "srozumitelná česká hláška" }`.
+
+**Newsletter = double opt-in:** po odeslání přijde e-mail s odkazem `/.../confirm-newsletter?token=…`. Odběr platí až po kliknutí (`confirmed_at`). Každý e-mail má odkaz na odhlášení.
+
+**Tabulky** (detail v [`schema.sql`](schema.sql)):
+
+| Tabulka | Obsah | Doba uchování |
+| --- | --- | --- |
+| `newsletter_subscribers` | e-mail, typ publika, text souhlasu, potvrzení | do odhlášení; nepotvrzené smazat po 30 dnech |
+| `workshop_requests` | škola, kontakt na učitele, ročník, modul, termín | 2 roky |
+| `partner_leads` | firma, kontakt, zájem | 3 roky |
+| `volunteers` | jméno, e-mail, škola, role, 18+ | do konce ročníku + 1 rok |
+| `summit_registrations` | účastník, škola, 18+, souhlas zákonného zástupce, souhlas s focením | 6 měsíců po akci, pak jen anonymní statistika |
+| `contact_messages` | zprávy z kontaktního formuláře | 1 rok |
+| `classes`, `game_results` | minihra (kód třídy, přezdívka, skóre) | výsledky 2 roky, pak agregace |
+
+Mazání po uplynutí lhůty: naplánovaná úloha (Supabase `pg_cron`) jednou týdně.
+
+## 5. Ochrana osobních údajů (GDPR)
+
+Shrnutí pro vývoj. Nejde o právní radu – texty zásad nechat před spuštěním zkontrolovat (ideálně odborník přes partnera nebo univerzitu).
+
+- **Minimum dat.** Sbírat jen pole z tabulky výše. Žádné datum narození – stačí „je mi 18 let“ (ano/ne).
+- **Nezletilí.** Hra pro mladší 15 let jen bez účtu (kód třídy + přezdívka). V ČR je věková hranice pro souhlas se službami informační společnosti 15 let (zákon č. 110/2019 Sb., § 7) [DOPLNIT ověřit právníkem]. Na Summit pod 18 let jen se školou nebo se souhlasem zákonného zástupce.
+- **Souhlasy** nikdy předvyplněné, každý zvlášť (newsletter, focení). Ukládat přesné znění souhlasu (`consent_text`) a čas.
+- **Zpracovatelé:** Supabase (EU region), Vercel, e-mailová služba, Cloudflare Turnstile, analytika. Se všemi uzavřít zpracovatelské podmínky (DPA, u těchto služeb bývají součástí obchodních podmínek).
+- **Partneři nedostávají žádná osobní data studentů.** Jen anonymní statistiky.
+- **Stránka `/ochrana-osobnich-udaju`:** správce (spolek, IČO, kontakt), účely a právní základy, příjemci, doby uchování, práva subjektů, kontakt.
+- **Cookies:** při bezcookie analytice a self-hostovaných písmech nejsou potřeba nepovinné cookies → bez cookie lišty. Pokud se přidá cokoli s cookies (např. vložené YouTube video), použít `youtube-nocookie.com` a načíst až po kliknutí.
+
+## 6. SEO
+
+- Každá stránka: unikátní `<title>` a `meta description` (texty v [02-texty-webu.md](02-texty-webu.md)), `lang="cs"`, canonical URL.
+- Open Graph a Twitter karty, OG obrázek 1200 × 630 pro každou stránku.
+- JSON-LD: `Organization` na úvodní stránce, `Event` na `/summit` (po zveřejnění data a místa), `FAQPage` u FAQ.
+- `sitemap.xml` generovat při buildu ze seznamu `prerender`, `robots.txt` s odkazem na sitemap.
+- Jeden H1 na stránku, hierarchie nadpisů bez přeskakování.
+- Klíčová slova (přirozeně v textech): finanční gramotnost pro studenty, workshop finanční gramotnosti zdarma, konference pro studenty finance, hra o penězích pro školy.
+
+## 7. Výkon a přístupnost
+
+- Lighthouse (mobil) ≥ 90 ve všech čtyřech kategoriích; LCP < 2,5 s, CLS < 0,1.
+- Obrázky WebP/AVIF, `width`/`height` vždy uvedené, lazy loading mimo první obrazovku.
+- Písma: jen potřebné řezy, `font-display: swap`, preload hlavního řezu.
+- JS na úvodní stránce do 100 kB (gzip). Odpočet a FAQ fungují i bez JS (FAQ přes `<details>`).
+- WCAG 2.2 AA: kontrasty viz [design brief](03-design-brief.md), viditelný fokus, ovládání klávesnicí, popisky u všech polí, chyby oznámené čtečce (`aria-live`), `prefers-reduced-motion`.
+
+## 8. Bezpečnost
+
+- Hlavičky přes `vercel.json`: `Content-Security-Policy` (povolit jen vlastní doménu, Supabase, Turnstile, analytiku), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
+- Service role klíč Supabase jen v Edge Functions, nikdy ve frontendu ani v repu. Tajné hodnoty v proměnných prostředí Vercel a Supabase.
+- Zapnuté RLS na všech tabulkách, ověřit přes Supabase Advisors před spuštěním.
+- Admin přístup (tým) přes Supabase Auth s magic linkem, role uložená v tabulce `admins`.
+
+## 9. Proměnné prostředí
+
+| Proměnná | Kde | Poznámka |
+| --- | --- | --- |
+| `VITE_SUPABASE_URL` | frontend | veřejná |
+| `VITE_SUPABASE_ANON_KEY` | frontend | veřejná, chráněná RLS |
+| `VITE_TURNSTILE_SITE_KEY` | frontend | veřejná |
+| `SUPABASE_SERVICE_ROLE_KEY` | Edge Functions | **tajná** |
+| `TURNSTILE_SECRET_KEY` | Edge Functions | **tajná** |
+| `EMAIL_API_KEY` | Edge Functions | **tajná** |
+| `TEAM_NOTIFY_EMAIL` | Edge Functions | kam chodí upozornění |
+
+## 10. Vývojový postup
+
+- Větev `main` = produkce. Každá změna přes pull request s náhledem na Vercelu.
+- GitHub Actions při PR: `lint`, `typecheck`, `test`, `build`.
+- Playwright smoke test: všechny stránky vrátí 200, formulář workshopu jde odeslat (s testovacím Turnstile klíčem), 404 funguje.
+
+## 11. Akceptační kritéria MVP (do 12. 3. 2027)
+
+- [ ] Stránky Domů, Hra, Pro školy, Pro partnery, O projektu, Kontakt, Ochrana osobních údajů, 404
+- [ ] Formuláře: newsletter (double opt-in), objednávka workshopu, partnerská poptávka, kontakt – data v Supabase, e-mail týmu odchází
+- [ ] Odkaz do minihry funguje
+- [ ] Lighthouse mobil ≥ 90 ve všech kategoriích na úvodní stránce
+- [ ] Bez vodorovného posunu od 360 px, ovladatelné klávesnicí
+- [ ] Všechna čísla na webu mají odkaz na zdroj
+- [ ] Meta tagy, OG obrázky, sitemap, robots
+- [ ] RLS zapnuté, žádný tajný klíč ve frontendu, Supabase Advisors bez kritických nálezů
+- [ ] Zásady ochrany osobních údajů zkontrolované odborníkem
