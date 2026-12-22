@@ -1,32 +1,31 @@
 import { CONSENTS } from "../../supabase/functions/_shared/consents";
 import { Form } from "./Form";
 
-export function Newsletter({ title = "Nechceš nic propásnout?" }: { title?: string }) {
+export function Newsletter() {
   return (
-    <section id="novinky" className="on-dark bg-ink text-bg">
-      <div className="wrap section grid gap-10 border-b border-muted lg:grid-cols-2">
+    <section id="novinky" className="bg-orange text-ink">
+      <div className="wrap grid gap-10 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h2 className="h2">{title}</h2>
-          <p className="mt-4 max-w-md">
-            Jednou měsíčně: termíny, nové výzvy a kdy se otvírá registrace na Summit. Žádný spam.
+          <h2 className="h2">Napíšeme ti, až otevřeme registraci</h2>
+          <p className="lead mt-4 max-w-md">
+            Jednou měsíčně přijde e-mail s termíny, novou výzvou a pořadím ligy.
           </p>
         </div>
         <Form
-          dark
           form="newsletter"
-          submit="Odebírat"
+          submit="Odebírat novinky"
           consent={CONSENTS.newsletter}
-          success="Skoro hotovo. Poslali jsme ti e-mail, klikni v něm na odkaz."
+          success="Poslali jsme ti e-mail. Klikni v něm na odkaz, tím odběr potvrdíš."
           fields={[
             { name: "email", label: "E-mail", type: "email", autoComplete: "email" },
             {
               name: "audience",
-              label: "Jsem",
+              label: "Kdo jsi",
               type: "select",
               options: [
                 { value: "student", label: "Student nebo studentka" },
                 { value: "ucitel", label: "Učitel nebo učitelka" },
-                { value: "partner", label: "Partner" },
+                { value: "partner", label: "Z firmy nebo organizace" },
                 { value: "jine", label: "Někdo jiný" },
               ],
             },

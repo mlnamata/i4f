@@ -10,36 +10,40 @@ export const meta = () => pageMeta(PAGES.zapojSe);
 export default function Join() {
   return (
     <>
-      <PageHero title="Dělej I4F s námi" lead="Vyber si roli podle toho, kolik máš času.">
-        <a href="#prihlaska" className="btn btn-lime">
-          Chci se zapojit
+      <PageHero
+        tone="orange"
+        title="Dělej I4F s námi"
+        lead="Hledáme lidi do škol, za řečnický pult i do zákulisí Summitu. Vyber si podle toho, kolik máš času."
+      >
+        <a href="#prihlaska" className="btn btn-main">
+          Vyplnit přihlášku
         </a>
       </PageHero>
-      <section className="wrap section">
-        <ul className="grid gap-x-12 gap-y-12 md:grid-cols-2">
+      <section className="wrap py-14 md:py-20">
+        <ul>
           {ROLES.map((r) => (
-            <li key={r.key}>
+            <li
+              key={r.key}
+              className="grid gap-x-10 gap-y-2 border-t-2 border-ink py-7 md:grid-cols-[4fr_3fr_5fr] md:items-baseline"
+            >
               <h2 className="h3">{r.title}</h2>
-              <p className="mt-2">{r.what}</p>
-              <dl className="mt-4 grid grid-cols-[6rem_1fr] gap-y-2 border-t border-border pt-4 text-base">
-                <dt className="text-muted">Čas</dt>
-                <dd>{r.time}</dd>
-                <dt className="text-muted">Co získáš</dt>
-                <dd>{r.gain}</dd>
-              </dl>
+              <p className="font-bold">{r.time}</p>
+              <p>
+                {r.what} {r.gain}
+              </p>
             </li>
           ))}
         </ul>
       </section>
-      <section id="prihlaska" className="border-t border-border bg-surface">
-        <div className="wrap section">
+      <section id="prihlaska" className="bg-mist">
+        <div className="wrap py-14 md:py-20">
           <h2 className="h2">Přihláška</h2>
           <div className="mt-8 max-w-3xl">
             <Form
               form="volunteer"
               submit="Odeslat přihlášku"
               consent={CONSENTS.volunteer}
-              success="Díky, máme to. Ozveme se e-mailem, co bude dál."
+              success="Přihlášku máme. Napíšeme ti e-mail s dalším krokem."
               fields={[
                 { name: "full_name", label: "Jméno", autoComplete: "name" },
                 { name: "email", label: "E-mail", type: "email", autoComplete: "email" },

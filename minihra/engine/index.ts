@@ -5,6 +5,7 @@ import type { GameResult } from "./score.ts";
 export * from "./params.ts";
 export * from "./format.ts";
 export * from "./scenarios.ts";
+export * from "./rng.ts";
 export * from "./state.ts";
 export * from "./draw.ts";
 export * from "./events.ts";

@@ -1,6 +1,6 @@
 import { Newsletter } from "../components/Newsletter";
 import { PageHero } from "../components/PageHero";
-import { Countdown, SummitFacts } from "../components/SummitFacts";
+import { SummitFacts } from "../components/SummitFacts";
 import { PAGES } from "../content/pages";
 import { clock, PROGRAM } from "../content/program";
 import { site } from "../content/site";
@@ -26,32 +26,35 @@ export const meta = () =>
 
 const WAYS = [
   { title: "Se školou", text: "Učitel přihlásí skupinu a přijede s vámi." },
-  { title: "Přes ligu minihry", text: "Nejlepší třídy mají místo jisté." },
-  { title: "Přes I4F Challenge", text: "Finalisté prezentují přímo na Summitu." },
-  { title: "Otevřená registrace", text: "Zbylá místa, dokud jsou." },
+  { title: "Přes ligu minihry", text: "Nejlepší třídy z týdenních žebříčků dostanou místa přednostně." },
+  { title: "Přes I4F Challenge", text: "Týmové zadání od partnera. Čtyři finálové týmy prezentují na pódiu." },
+  { title: "Otevřená registrace", text: "Zbylá místa rozdáme podle pořadí přihlášení." },
 ];
 
 export default function Summit() {
   return (
     <>
-      <PageHero title="I4F Summit 2027" lead="Den, kdy se zeptáš lidí, kteří o penězích opravdu rozhodují.">
+      <PageHero
+        tone="ink"
+        title="I4F Summit 2027"
+        lead="Jeden den, 300 studentů a 20 lidí z vedení bank, fondů a velkých firem. Ptáš se ty."
+      >
         <SummitFacts />
-        <Countdown />
-        <a href="#novinky" className="btn btn-lime mt-8">
-          Chci vědět první
+        <a href="#novinky" className="btn btn-main mt-6">
+          Dát mi vědět o registraci
         </a>
       </PageHero>
 
-      <section className="wrap section">
-        <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
+      <section className="wrap py-14 md:py-20">
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div>
-            <h2 className="h2">Co tě čeká</h2>
+            <h2 className="h2">Program</h2>
             <p className="mt-5">
-              Den je pro studenty 3. a 4. ročníků SŠ a pro vysokoškoláky. Pro deváťáky je připravená
-              Junior zóna.
+              Zveme hlavně třeťáky a čtvrťáky ze středních škol a vysokoškoláky. Deváťáci mají vlastní
+              Junior zónu s hrou.
             </p>
             <p className="small mt-4 text-muted">
-              Návrh programu. Časy a jména lídrů potvrdíme před registrací.
+              Je to návrh. Časy a jména hostů potvrdíme, než otevřeme registraci.
             </p>
           </div>
           {/* Výška řádku odpovídá délce bloku. */}
@@ -60,12 +63,12 @@ export default function Summit() {
               <li
                 key={b.from}
                 style={{ minHeight: `${(b.to - b.from) * 1.7}px` }}
-                className={`mb-0.5 flex gap-4 border-l-[12px] py-3 pl-4 pr-4 md:gap-8 ${b.highlight ? "border-ink bg-lime" : "border-border bg-surface"}`}
+                className={`mb-1 flex gap-4 px-4 py-3 md:gap-8 md:px-6 ${b.highlight ? "bg-orange" : "bg-mist"}`}
               >
-                <time className="tnum w-14 shrink-0 font-display text-lg font-bold">{clock(b.from)}</time>
+                <time className="tight tnum w-16 shrink-0 text-2xl leading-tight">{clock(b.from)}</time>
                 <div>
-                  <h3 className="font-display text-lg font-bold leading-snug md:text-xl">{b.title}</h3>
-                  {b.detail && <p className="text-base">{b.detail}</p>}
+                  <h3 className="text-2xl leading-tight">{b.title}</h3>
+                  {b.detail && <p className="mt-0.5">{b.detail}</p>}
                 </div>
               </li>
             ))}
@@ -73,13 +76,13 @@ export default function Summit() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-surface">
-        <div className="wrap section grid gap-10 lg:grid-cols-[1fr_2fr]">
-          <h2 className="h2">Jak se dostat na Summit</h2>
+      <section className="bg-pink">
+        <div className="wrap grid gap-10 py-14 md:py-20 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <h2 className="h2">Čtyři cesty dovnitř</h2>
           <dl className="grid gap-8 sm:grid-cols-2">
             {WAYS.map((w) => (
               <div key={w.title}>
-                <dt className="h3">{w.title}</dt>
+                <dt className="h3 tight">{w.title}</dt>
                 <dd className="mt-2">{w.text}</dd>
               </div>
             ))}
@@ -87,16 +90,16 @@ export default function Summit() {
         </div>
       </section>
 
-      <section className="wrap section">
-        <h2 className="h2">Pravidla</h2>
-        <ul className="mt-6 max-w-prose list-disc space-y-3 pl-5">
-          <li>Na Summitu nikdo nic neprodává.</li>
-          <li>Pokud ti ještě není 18, přijeď se školou, nebo potřebujeme souhlas rodičů.</li>
-          <li>Na akci se fotí. Při registraci si vybereš, jestli s tím souhlasíš.</li>
+      <section className="wrap grid gap-8 py-14 md:py-20 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <h2 className="h2">Než přijedeš</h2>
+        <ul className="lead max-w-prose space-y-4">
+          <li>Partneři na Summitu nesmějí nic prodávat ani sbírat kontakty.</li>
+          <li>Jestli ti ještě není 18, přijeď se školou, nebo přines souhlas rodičů.</li>
+          <li>Bude se fotit. Při registraci zaškrtneš, jestli na fotkách chceš být.</li>
         </ul>
       </section>
 
-      <Newsletter title="Dej vědět, až se otevře registrace" />
+      <Newsletter />
     </>
   );
 }

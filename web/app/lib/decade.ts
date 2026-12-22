@@ -28,9 +28,9 @@ export function decade(funShare: number, investShare: number) {
 export function verdict(funShare: number, investShare: number): string {
   const { reserveMonths } = decade(funShare, investShare);
   if ((funShare / 100) * FREE < PAY.salary * STANDARD.fun.low)
-    return "Deset let bez radosti ale málokdo vydrží.";
-  if (reserveMonths < 3) return "Na horší časy ale nemáš skoro nic. Stačí jeden rozbitý mobil.";
-  if (investShare === 0) return "Rezerva drží krok s inflací, ale sama neroste.";
-  if (funShare > 60) return "Většina peněz ale zmizela dřív, než mohla růst.";
-  return "Máš rezervu, něco roste a pořád si užíváš. Takhle se hraje na vysoké skóre.";
+    return "Deset let bez zábavy vydrží málokdo.";
+  if (reserveMonths < 3) return "Stačí rozbitý mobil a půjčuješ si.";
+  if (investShare === 0) return "Úrok ze spořicího účtu ti celý sní inflace.";
+  if (funShare > 60) return "Většinu výplaty přitom utratíš hned.";
+  return "Tohle dělení boduje ve hře ve všech kategoriích.";
 }

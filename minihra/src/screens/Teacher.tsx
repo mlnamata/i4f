@@ -24,7 +24,7 @@ interface Overview {
   mistakes: { event: string; choice: string; count: number }[];
 }
 
-const field = "mt-1 h-12 w-full rounded-field border border-muted bg-surface px-4 text-base";
+const field = "mt-1 h-12 w-full rounded border-2 border-ink bg-paper px-3 text-base";
 
 export default function Teacher() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -39,7 +39,7 @@ export default function Teacher() {
       header={
         <div className="flex items-center justify-between">
           <Logo />
-          <a href="#/" className="inline-flex min-h-11 items-center underline underline-offset-4">
+          <a href="#/" className="inline-flex min-h-11 items-center link">
             Zpět do hry
           </a>
         </div>
@@ -85,7 +85,7 @@ function Login() {
           void send();
         }}
       >
-        <label className="block text-sm font-medium">
+        <label className="block font-bold">
           Váš e-mail
           <input
             type="email"
@@ -101,7 +101,7 @@ function Login() {
             Odkaz se nepodařilo odeslat. Zkontrolujte e-mail a zkuste to znovu.
           </p>
         )}
-        <button type="submit" disabled={status === "busy"} className="btn btn-primary">
+        <button type="submit" disabled={status === "busy"} className="btn btn-main">
           Poslat přihlašovací odkaz
         </button>
       </form>
@@ -138,9 +138,9 @@ function Classes({ session }: { session: Session }) {
 
   return (
     <Step title="Vaše třídy">
-      <p className="mt-2 text-sm text-muted">
+      <p className="mt-2 small text-muted">
         Přihlášení: {session.user.email}.{" "}
-        <button type="button" className="underline underline-offset-4" onClick={() => supabase.auth.signOut()}>
+        <button type="button" className="link" onClick={() => supabase.auth.signOut()}>
           Odhlásit se
         </button>
       </p>
@@ -152,15 +152,15 @@ function Classes({ session }: { session: Session }) {
           void create(new FormData(form)).then(() => form.reset());
         }}
       >
-        <label className="text-sm font-medium">
+        <label className="font-bold">
           Škola
           <input name="school" required minLength={2} maxLength={200} className={field} />
         </label>
-        <label className="text-sm font-medium">
+        <label className="font-bold">
           Třída
           <input name="grade" required maxLength={20} placeholder="3. B" className={field} />
         </label>
-        <button type="submit" className="btn btn-primary">
+        <button type="submit" className="btn btn-main">
           Vytvořit kód
         </button>
       </form>
@@ -204,13 +204,13 @@ function ClassCard({ klass }: { klass: Klass }) {
   }, [load]);
 
   return (
-    <article className="rounded-card border border-border bg-surface p-6">
-      <h3 className="text-xl font-bold">
+    <article className="border-t-2 border-ink pt-5">
+      <h3 className="text-2xl">
         {klass.school_name}
         {klass.grade && `, ${klass.grade}`}
       </h3>
-      <p className="mt-4 text-sm text-muted">Kód pro žáky</p>
-      <p className="font-display text-5xl font-extrabold tracking-widest">{klass.code}</p>
+      <p className="mt-4 small text-muted">Kód pro žáky</p>
+      <p className="tight text-5xl font-extrabold tracking-widest">{klass.code}</p>
       {failed && <p className="mt-4 text-error">Výsledky se nepodařilo načíst.</p>}
       {data && data.games === 0 && <p className="mt-4">Zatím nikdo nedohrál.</p>}
       {data && data.games > 0 && (
@@ -221,11 +221,11 @@ function ClassCard({ klass }: { klass: Klass }) {
           </p>
           <dl className="mt-4 space-y-2">
             {BANDS.map((label, i) => (
-              <div key={label} className="grid grid-cols-[7rem_1fr_2rem] items-center gap-3 text-sm">
+              <div key={label} className="grid grid-cols-[7rem_1fr_2rem] items-center gap-3 small">
                 <dt>{label}</dt>
                 <dd aria-hidden className="h-3">
                   <div
-                    className="h-full rounded-r-sm bg-primary"
+                    className="h-full bg-green"
                     style={{ width: `${(data.bands[i] / Math.max(...data.bands)) * 100}%` }}
                   />
                 </dd>
@@ -235,7 +235,7 @@ function ClassCard({ klass }: { klass: Klass }) {
           </dl>
           {data.mistakes.length > 0 && (
             <>
-              <h4 className="mt-6 font-semibold">O čem si promluvit</h4>
+              <h4 className="mt-6 font-bold">O čem si promluvit</h4>
               <ul className="mt-2 space-y-1">
                 {data.mistakes.map((m) => {
                   const label = choiceLabel(m.event, m.choice);
@@ -246,7 +246,7 @@ function ClassCard({ klass }: { klass: Klass }) {
           )}
         </>
       )}
-      <button type="button" className="btn btn-outline mt-6" onClick={() => void load()}>
+      <button type="button" className="btn btn-line mt-6" onClick={() => void load()}>
         Aktualizovat výsledky
       </button>
     </article>

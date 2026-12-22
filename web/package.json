@@ -11,15 +11,14 @@
     "test": "vitest run",
     "e2e": "playwright test --trace off",
     "icons": "node scripts/icons.mjs",
+    "texty": "node scripts/texty.mjs",
     "og": "node scripts/og.mjs",
     "pdf": "node scripts/pdf.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
     "@react-router/node": "^7.18.8",
     "@supabase/supabase-js": "^2.121.0",
     "isbot": "^5.2.6",
-    "lucide-react": "^1.95.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router": "^7.18.8",

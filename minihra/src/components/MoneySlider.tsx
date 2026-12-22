@@ -14,11 +14,11 @@ export function MoneySlider({ id, label, swatch, value, amount, note, onChange }
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="flex items-center gap-2 font-semibold">
-          <span aria-hidden className={`h-3 w-3 rounded-sm ${swatch}`} />
+        <label htmlFor={id} className="flex items-center gap-2 font-bold">
+          <span aria-hidden className={`h-5 w-5 ${swatch}`} />
           {label}
         </label>
-        <output htmlFor={id} className="tnum font-display text-lg font-bold">
+        <output htmlFor={id} className="tight tnum text-xl">
           {kc(amount)}
         </output>
       </div>
@@ -34,7 +34,7 @@ export function MoneySlider({ id, label, swatch, value, amount, note, onChange }
         aria-describedby={`${id}-note`}
         onChange={(e) => onChange(Number(e.target.value))}
       />
-      <p id={`${id}-note`} className="text-sm text-muted">
+      <p id={`${id}-note`} className="small text-muted">
         {note}
       </p>
     </div>

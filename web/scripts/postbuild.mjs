@@ -27,7 +27,7 @@ function withCsp(html) {
     "base-uri 'self'",
     "form-action 'self'",
   ].join("; ");
-  return html.replace(/<meta charSet="utf-8"\/>/i, (m) => `${m}<meta http-equiv="Content-Security-Policy" content="${csp}"/>`);
+  return html.replace("__CSP__", csp);
 }
 
 // Vercel vrací 404.html se stavem 404 pro libovolnou adresu, proto je bez hydratace.
@@ -40,9 +40,9 @@ await rm(`${out}404`, { recursive: true });
 
 const files = (await readdir(out, { recursive: true })).filter((f) => f.endsWith(".html"));
 for (const file of files) {
-  const html = withCsp(await readFile(out + file, "utf8"));
-  if (!html.includes("Content-Security-Policy")) throw new Error(`Do ${file} se nepodařilo vložit CSP.`);
-  await writeFile(out + file, html);
+  const html = await readFile(out + file, "utf8");
+  if (!html.includes("__CSP__")) throw new Error(`V ${file} chybí místo pro CSP.`);
+  await writeFile(out + file, withCsp(html));
 }
 
 const urls = Object.values(PAGES).filter((p) => !("noindex" in p));

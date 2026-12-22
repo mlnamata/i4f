@@ -75,11 +75,12 @@ export function StandardGame({ setup, saved, onProgress, onDone }: Props) {
 
   return (
     <Page
+      tone={game.phase !== "allocate" && !closing ? "event" : "plain"}
       header={
         <>
           <div className="flex items-center justify-between gap-4">
             <Logo />
-            <p className="tnum text-sm">
+            <p className="tnum small">
               Rok {year} z {STANDARD.years}, je ti {STANDARD.startAge + game.year}
             </p>
           </div>
@@ -167,7 +168,7 @@ function Allocate(props: {
           <MoneySlider
             id="fun"
             label="Zábava"
-            swatch="bg-border ring-1 ring-muted"
+            swatch="bg-pink"
             value={shares.fun}
             amount={split.fun}
             note={
@@ -180,7 +181,7 @@ function Allocate(props: {
           <MoneySlider
             id="reserve"
             label="Rezerva"
-            swatch="bg-primary"
+            swatch="bg-green"
             value={shares.reserve}
             amount={split.reserve}
             note={`Spořicí účet, 3 % ročně. Pokryje ${reserveMonths.toFixed(1).replace(".", ",")} měsíce výdajů, cíl je 6.`}
@@ -189,7 +190,7 @@ function Allocate(props: {
           <MoneySlider
             id="invest"
             label="Investice"
-            swatch="bg-lime ring-1 ring-ink"
+            swatch="bg-orange"
             value={shares.invest}
             amount={split.invest}
             note="Fiktivní ETF Svět 100. Někdy roste, někdy padá."
@@ -197,7 +198,7 @@ function Allocate(props: {
           />
         </div>
       )}
-      <button type="button" className="btn btn-primary mt-8 w-full sm:w-auto" onClick={props.onConfirm}>
+      <button type="button" className="btn btn-main mt-8 w-full sm:w-auto" onClick={props.onConfirm}>
         {b.free > 0 ? "Rozdělit peníze" : "Pokračovat"}
       </button>
     </Step>
@@ -234,7 +235,7 @@ function YearEnd({ game, onNext }: { game: GameState; onNext: () => void }) {
   return (
     <Step title={`Konec ${game.year + 1}. roku`}>
       <p className="mt-6 text-muted">Tvoje čisté jmění</p>
-      <p className="tnum font-display text-5xl font-extrabold leading-none sm:text-6xl">{kc(worth)}</p>
+      <p className="tnum tight text-6xl leading-none sm:text-8xl">{kc(worth)}</p>
       <p className="mt-2 text-muted">
         {worth === before
           ? "Stejně jako loni."
@@ -245,12 +246,12 @@ function YearEnd({ game, onNext }: { game: GameState; onNext: () => void }) {
           {rows.map((r) => (
             <div key={r.label} className="flex justify-between gap-4 border-b border-border py-3">
               <dt>{r.label}</dt>
-              <dd className="tnum font-semibold">{r.value}</dd>
+              <dd className="tnum font-bold">{r.value}</dd>
             </div>
           ))}
         </dl>
       )}
-      <button type="button" className="btn btn-primary mt-8 w-full sm:w-auto" onClick={onNext}>
+      <button type="button" className="btn btn-main mt-8 w-full sm:w-auto" onClick={onNext}>
         {last ? "Ukázat výsledek" : "Další rok"}
       </button>
     </Step>

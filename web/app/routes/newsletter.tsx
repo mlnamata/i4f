@@ -34,7 +34,7 @@ export default function NewsletterAction() {
   }
 
   return (
-    <section className="wrap section">
+    <section className="wrap py-14 md:py-24">
       <h1 className="h1">{text.title}</h1>
       <div aria-live="polite" className="mt-6">
         {ready && (!token || !hasForms) && (
@@ -47,11 +47,11 @@ export default function NewsletterAction() {
           </p>
         )}
         {ready && token && hasForms && state !== "done" && (
-          <button type="button" className="btn btn-primary" disabled={state === "busy"} onClick={() => void confirm()}>
+          <button type="button" className="btn btn-main" disabled={state === "busy"} onClick={() => void confirm()}>
             {text.button}
           </button>
         )}
-        {state === "done" && <p className="text-lg font-semibold">{text.done}</p>}
+        {state === "done" && <p className="lead font-bold">{text.done}</p>}
         {state === "failed" && (
           <p className="mt-3 text-error">Odkaz už neplatí, nebo vypadlo spojení. Zkus to znovu.</p>
         )}

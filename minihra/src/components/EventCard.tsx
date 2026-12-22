@@ -1,4 +1,3 @@
-import { ArrowRight, Check, Info, TriangleAlert } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Step } from "./Screen";
 
@@ -20,9 +19,9 @@ interface Props {
 }
 
 const TONE = {
-  good: { Icon: Check, className: "border-primary", label: "Dobrá volba" },
-  bad: { Icon: TriangleAlert, className: "border-error", label: "Tohle něco stálo" },
-  neutral: { Icon: Info, className: "border-muted", label: "Co se stalo" },
+  good: { className: "on-green bg-green text-paper", label: "Vyšlo to" },
+  bad: { className: "on-dark bg-error text-paper", label: "Tohle něco stálo" },
+  neutral: { className: "on-dark bg-ink text-paper", label: "Co se stalo" },
 };
 
 export function EventCard({ title, text, choices, outcome, next, onChoose, onNext }: Props) {
@@ -43,15 +42,10 @@ export function EventCard({ title, text, choices, outcome, next, onChoose, onNex
                 type="button"
                 disabled={c.blocked !== null}
                 onClick={() => onChoose(c.id)}
-                className="group flex min-h-16 w-full items-center justify-between gap-4 rounded-card border-[1.5px] border-ink bg-surface px-5 py-3 text-left transition-colors duration-150 hover:bg-ink hover:text-bg disabled:cursor-not-allowed disabled:border-border disabled:bg-bg disabled:text-muted"
+                className="flex min-h-16 w-full flex-wrap items-baseline justify-between gap-x-4 rounded border-2 border-ink bg-paper px-4 py-4 text-left transition-colors duration-150 hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:border-muted disabled:bg-border disabled:text-ink"
               >
-                <span>
-                  <span className="block font-semibold">{c.label}</span>
-                  <span className="block text-sm text-muted group-enabled:group-hover:text-border">
-                    {c.blocked ?? c.hint}
-                  </span>
-                </span>
-                {c.blocked === null && <ArrowRight aria-hidden strokeWidth={1.5} className="shrink-0" />}
+                <span className="text-lg font-bold">{c.label}</span>
+                <span className="small">{c.blocked ?? c.hint}</span>
               </button>
             </li>
           ))}
@@ -59,7 +53,7 @@ export function EventCard({ title, text, choices, outcome, next, onChoose, onNex
       ) : (
         <div ref={result} tabIndex={-1} className="rise mt-6 outline-none">
           <Outcome tone={outcome.tone} choice={chosen.label} message={outcome.message} />
-          <button type="button" className="btn btn-primary mt-6 w-full sm:w-auto" onClick={onNext}>
+          <button type="button" className="btn btn-main mt-6 w-full sm:w-auto" onClick={onNext}>
             {next}
           </button>
         </div>
@@ -69,15 +63,12 @@ export function EventCard({ title, text, choices, outcome, next, onChoose, onNex
 }
 
 function Outcome(props: { tone: keyof typeof TONE; choice: string; message: string }) {
-  const { Icon, className, label } = TONE[props.tone];
+  const { className, label } = TONE[props.tone];
   return (
-    <div className={`rounded-card border-2 bg-surface p-5 ${className}`}>
-      <p className="flex items-center gap-2 font-semibold">
-        <Icon aria-hidden strokeWidth={1.5} />
-        {label}
-      </p>
-      <p className="mt-1 text-sm text-muted">Tvoje volba: {props.choice}</p>
-      <p className="mt-3 max-w-prose">{props.message}</p>
+    <div className={`p-5 sm:p-6 ${className}`}>
+      <p className="tight text-2xl">{label}</p>
+      <p className="mt-2 max-w-prose text-lg leading-snug">{props.message}</p>
+      <p className="small mt-3">Tvoje volba: {props.choice}</p>
     </div>
   );
 }

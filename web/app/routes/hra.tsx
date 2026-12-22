@@ -1,96 +1,110 @@
 import { PageHero } from "../components/PageHero";
-import { LESSON_PLAN } from "../content/site";
+import { TryEvent } from "../components/TryEvent";
 import { PAGES } from "../content/pages";
+import { LESSON_PLAN } from "../content/site";
 import { GAME_URL } from "../lib/config";
 import { pageMeta } from "../lib/seo";
 
 export const meta = () => pageMeta(PAGES.hra);
 
-const STEPS = [
-  { title: "Rozděl výplatu", text: "Bydlení, život, zábava, rezerva, investice." },
-  {
-    title: "Přežij rok",
-    text: "Každý rok přijde událost. Rozbitý mobil, půjčka „bez dokladů“, nová práce, propad trhu.",
-  },
-  {
-    title: "Podívej se na skóre",
-    text: "Finanční zdraví ukáže, co ti vyšlo a co tě stálo nejvíc peněz.",
-  },
-];
-
 const MODES = [
-  { title: "Junior", who: "9. třída", text: "Kapesné a brigáda, jeden rok po měsících. Bez registrace." },
-  { title: "Standard", who: "SŠ a VŠ", text: "Plat, nájem, investice, úvěry a deset let života." },
-  { title: "Liga", who: "Celé třídy", text: "Třída proti třídě. Nejlepší třídy jedou na I4F Summit." },
+  {
+    title: "Junior",
+    who: "devátá třída",
+    text: "Máš kapesné, v létě brigádu a rok na to našetřit 12 000 Kč. Hraje se po měsících.",
+  },
+  {
+    title: "Standard",
+    who: "střední a vysoká",
+    text: "Vybereš si práci nebo vysokou, bydlení a pak deset let rozhoduješ o výplatě, dluzích a investicích.",
+  },
+  {
+    title: "Liga",
+    who: "celé třídy",
+    text: "Učitel vytvoří kód, třída hraje a sbírá průměrné skóre. Nejlepší třídy pojedou na I4F Summit.",
+  },
 ];
 
 export default function Game() {
   return (
     <>
-      <PageHero title="Prvních 10 let" lead="Hra o penězích, ve které můžeš chybovat. Na rozdíl od života.">
+      <PageHero
+        tone="green"
+        title="Prvních 10 let"
+        lead="Je ti osmnáct a přišla první výplata. Rozděl ji, přežij deset let událostí a zjisti, kolik ti zůstane."
+      >
         {GAME_URL ? (
-          <a href={GAME_URL} className="btn btn-lime">
-            Hrát teď
+          <a href={GAME_URL} className="btn btn-main">
+            Spustit hru
           </a>
         ) : (
-          <p className="font-semibold">Hru otevřeme na podzim 2027.</p>
+          <p className="lead font-bold">Hru otevřeme na podzim 2027.</p>
         )}
       </PageHero>
 
-      <section className="wrap section">
-        <h2 className="h2">Jak se hraje</h2>
-        <ol className="mt-10 grid gap-10 md:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <li key={s.title}>
-              <span aria-hidden className="font-display text-5xl font-extrabold text-primary">
-                {i + 1}
-              </span>
-              <h3 className="h3 mt-3">{s.title}</h3>
-              <p className="mt-2">{s.text}</p>
-            </li>
-          ))}
-        </ol>
+      <section className="wrap grid gap-10 py-14 md:py-20 lg:grid-cols-[5fr_7fr] lg:gap-16">
+        <div>
+          <h2 className="h2">Jeden rok, jedno kolo</h2>
+          <p className="lead mt-5">
+            Na začátku roku rozdělíš, co zbylo po nájmu a jídle. Pak přijde událost, třeba rozbitý
+            mobil nebo půjčka bez dokladů. Nakonec se pohne trh a připíšou se úroky.
+          </p>
+          <p className="mt-4">
+            Po desátém roce dostaneš skóre od 0 do 100. Skládá se z rezervy, investic, jmění, dluhů a
+            spokojenosti, takže se nedá vyhrát tím, že jen šetříš.
+          </p>
+        </div>
+        <div className="self-start border-[12px] border-green">
+          <TryEvent />
+        </div>
       </section>
 
-      <section className="border-y border-border bg-surface">
-        <div className="wrap section">
-          <h2 className="h2">Režimy</h2>
-          <ul className="mt-8 border-t border-border">
+      <section className="bg-mist">
+        <div className="wrap py-14 md:py-20">
+          <h2 className="h2">Tři režimy</h2>
+          <dl className="mt-10 space-y-8">
             {MODES.map((m) => (
-              <li
-                key={m.title}
-                className="grid gap-x-8 gap-y-1 border-b border-border py-6 md:grid-cols-[1fr_1fr_2fr] md:items-baseline"
-              >
-                <h3 className="h3">{m.title}</h3>
-                <p className="text-muted">{m.who}</p>
-                <p>{m.text}</p>
-              </li>
+              <div key={m.title} className="grid gap-x-10 gap-y-1 md:grid-cols-[1fr_2fr]">
+                <dt className="h3 tight">
+                  {m.title}
+                  <span className="block text-lg font-normal [font-stretch:100%]">{m.who}</span>
+                </dt>
+                <dd className="lead max-w-prose">{m.text}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
       </section>
 
-      <section className="wrap section">
-        <h2 className="h2">Pro učitele</h2>
-        <p className="mt-5 max-w-prose">
-          Hra se vejde do jedné vyučovací hodiny. Vytvořte kód třídy, žáci hrají v mobilu a vy vidíte
-          výsledky třídy (bez jmen). Metodiku s otázkami do diskuze si stáhněte zdarma.
-        </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          {GAME_URL && (
-            <a href={`${GAME_URL}/#/ucitel`} className="btn btn-primary">
-              Vytvořit kód třídy
-            </a>
-          )}
-          <a href={LESSON_PLAN} className="btn btn-outline">
-            Stáhnout metodiku (PDF)
-          </a>
+      <section className="bg-pink">
+        <div className="wrap grid gap-8 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
+          <h2 className="h2">Učíte? Hra vyplní jednu hodinu.</h2>
+          <div>
+            <p className="lead">
+              Napíšete na tabuli kód třídy, žáci hrají na mobilech a vy pak vidíte souhrn za celou
+              třídu. Jména ani přezdívky se vám nezobrazí. V metodice najdete časový plán a otázky do
+              diskuze.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+              <a href={LESSON_PLAN} className="btn btn-main">
+                Stáhnout metodiku (PDF)
+              </a>
+              {GAME_URL && (
+                <a href={`${GAME_URL}/#/ucitel`} className="link inline-flex min-h-11 items-center font-bold">
+                  Vytvořit kód třídy
+                </a>
+              )}
+            </div>
+          </div>
         </div>
-        <p className="small mt-12 max-w-prose border-l-4 border-ink pl-4">
+      </section>
+
+      <p className="wrap small py-10 text-muted">
+        <span className="block max-w-prose">
           Hra používá fiktivní produkty a zjednodušený model. Nejde o investiční doporučení. Výnosy z
           minulosti nezaručují výnosy v budoucnu.
-        </p>
-      </section>
+        </span>
+      </p>
     </>
   );
 }

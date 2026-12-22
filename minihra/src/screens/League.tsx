@@ -14,7 +14,7 @@ export default function League() {
       header={
         <div className="flex items-center justify-between">
           <Logo />
-          <a href="#/" className="inline-flex min-h-11 items-center underline underline-offset-4">
+          <a href="#/" className="inline-flex min-h-11 items-center link">
             Zpět do hry
           </a>
         </div>
@@ -34,14 +34,14 @@ export default function League() {
             <ol>
               {rows.map((r, i) => (
                 <li key={i} className="flex items-baseline gap-4 border-b border-border py-4">
-                  <span className="tnum w-8 font-display text-2xl font-extrabold">{i + 1}</span>
+                  <span className="tnum w-8 tight text-2xl font-extrabold">{i + 1}</span>
                   <span className="flex-1">
-                    <span className="block font-semibold">{r.school_name}</span>
-                    <span className="text-sm text-muted">
+                    <span className="block font-bold">{r.school_name}</span>
+                    <span className="small text-muted">
                       {[r.grade, plural(r.games, "hra", "hry", "her")].filter(Boolean).join(", ")}
                     </span>
                   </span>
-                  <span className="tnum font-display text-2xl font-extrabold">
+                  <span className="tnum tight text-2xl font-extrabold">
                     {r.avg_score.toLocaleString("cs-CZ")}
                   </span>
                 </li>

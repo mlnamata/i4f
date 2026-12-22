@@ -25,7 +25,7 @@ export function WealthChart({ mine, balanced }: { mine: number[]; balanced: numb
   return (
     <figure>
       <figcaption className="space-y-1">
-        <span className="tnum block text-sm text-muted">Na konci {shown + 1}. roku</span>
+        <span className="tnum block small text-muted">Na konci {shown + 1}. roku</span>
         <Key label="Ty" value={mine[shown]} dashed={false} />
         <Key label="Vyváženě: nejdřív rezerva na 6 měsíců, zbytek pravidelně investovat" value={balanced[shown]} dashed />
       </figcaption>
@@ -42,9 +42,9 @@ export function WealthChart({ mine, balanced }: { mine: number[]; balanced: numb
           <line x1={x(active)} x2={x(active)} y1={PAD.top} y2={H - PAD.bottom} className="stroke-muted" />
         )}
         <path d={path(balanced)} className="fill-none stroke-muted" strokeWidth={2} strokeDasharray="6 5" />
-        <path d={path(mine)} className="fill-none stroke-primary" strokeWidth={2.5} strokeLinejoin="round" />
-        <circle cx={x(shown)} cy={y(balanced[shown])} r={5} className="fill-muted stroke-surface" strokeWidth={2} />
-        <circle cx={x(shown)} cy={y(mine[shown])} r={6} className="fill-primary stroke-surface" strokeWidth={2} />
+        <path d={path(mine)} className="fill-none stroke-green" strokeWidth={4} strokeLinejoin="round" />
+        <circle cx={x(shown)} cy={y(balanced[shown])} r={5} className="fill-muted stroke-paper" strokeWidth={2} />
+        <circle cx={x(shown)} cy={y(mine[shown])} r={6} className="fill-green stroke-paper" strokeWidth={2} />
         <text x={PAD.left} y={H - 6} className="fill-muted text-[13px]">
           1. rok
         </text>
@@ -53,10 +53,10 @@ export function WealthChart({ mine, balanced }: { mine: number[]; balanced: numb
         </text>
       </svg>
       <details>
-        <summary className="flex min-h-11 cursor-pointer items-center text-sm underline underline-offset-4">
+        <summary className="flex min-h-11 cursor-pointer items-center small link">
           Zobrazit čísla v tabulce
         </summary>
-        <table className="tnum w-full text-left text-sm">
+        <table className="tnum w-full text-left small">
           <thead>
             <tr className="border-b border-border">
               <th className="py-2 font-medium">Rok</th>
@@ -84,9 +84,9 @@ function Key({ label, value, dashed }: { label: string; value: number; dashed: b
     <span className="flex items-baseline gap-3">
       <span
         aria-hidden
-        className={`w-6 shrink-0 self-center border-t-[3px] ${dashed ? "border-dashed border-muted" : "border-primary"}`}
+        className={`w-6 shrink-0 self-center border-t-4 ${dashed ? "border-dashed border-muted" : "border-green"}`}
       />
-      <span className="flex-1 text-sm">{label}</span>
+      <span className="flex-1 small">{label}</span>
       <strong className="tnum whitespace-nowrap">{kc(value)}</strong>
     </span>
   );

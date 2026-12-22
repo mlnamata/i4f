@@ -1,4 +1,4 @@
-"""Vygeneruje logo I4F v křivkách (SVG) z písma Manrope 800 podle design briefu.
+"""Vygeneruje logo I4F v křivkách (SVG) z písma Archivo podle design briefu.
 
 Použití:  pip install fonttools brotli && python3 web/tools/logo.py
 Výstup:   web/public/brand/*.svg, web/public/favicon.svg, minihra/public/favicon.svg
@@ -13,27 +13,36 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parents[2]
-FONTS = ROOT / "node_modules/@fontsource-variable"
-INK, LIME, PRIMARY, BG = "#0B1F1A", "#C6F432", "#127A5A", "#F6F8F5"
+FONT = ROOT / "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"
+INK, ORANGE, PAPER = "#26174A", "#F79321", "#FFFFFF"
 
 
-def load(name: str, weight: int) -> TTFont:
-    font = TTFont(FONTS / f"{name}/files/{name}-latin-wght-normal.woff2")
-    return instantiateVariableFont(font, {"wght": weight})
+def load(weight: int, width: int) -> TTFont:
+    return instantiateVariableFont(TTFont(FONT), {"wght": weight, "wdth": width})
 
 
-def outline(font: TTFont, text: str, size: float, x: float, y: float, tracking: float = 0.0):
-    """Vrátí cesty jednotlivých znaků a pravý okraj textu."""
+def outline(font: TTFont, text: str, size: float, x: float, y: float) -> tuple[str, float]:
+    """Vrátí cestu textu a jeho pravý okraj."""
     glyphs, cmap = font.getGlyphSet(), font.getBestCmap()
     scale = size / font["head"].unitsPerEm
-    paths = []
+    path = ""
     for ch in text:
         glyph = glyphs[cmap[ord(ch)]]
         pen = SVGPathPen(glyphs, ntos=lambda v: f"{v:.2f}".rstrip("0").rstrip("."))
         glyph.draw(TransformPen(pen, (scale, 0, 0, -scale, x, y)))
-        paths.append(pen.getCommands())
-        x += glyph.width * scale + size * tracking
-    return paths, x - size * tracking
+        path += pen.getCommands()
+        x += glyph.width * scale
+    return path, x
+
+
+def centered(font: TTFont, ch: str, size: float, cx: float, cy: float) -> str:
+    """Znak vystředěný podle skutečných obrysů, ne podle šířky písmene."""
+    glyphs = font.getGlyphSet()
+    pen = BoundsPen(glyphs)
+    glyphs[font.getBestCmap()[ord(ch)]].draw(pen)
+    x0, y0, x1, y1 = pen.bounds
+    k = size / font["head"].unitsPerEm
+    return outline(font, ch, size, cx - (x0 + x1) / 2 * k, cy + (y0 + y1) / 2 * k)[0]
 
 
 def svg(width: float, height: float, body: str, title: str) -> str:
@@ -43,34 +52,36 @@ def svg(width: float, height: float, body: str, title: str) -> str:
     )
 
 
-manrope, inter = load("manrope", 800), load("inter", 600)
+# Písmena I a F, mezi nimi „bankovka“ s čtyřkou.
+heavy, name_font = load(800, 78), load(700, 100)
 brand = ROOT / "web/public/brand"
 brand.mkdir(parents=True, exist_ok=True)
+SIZE, NOTE_W, NOTE_H = 100, 62, 96
+cap = heavy["OS/2"].sCapHeight / heavy["head"].unitsPerEm * SIZE
+BASE = NOTE_H / 2 + cap / 2
 
-for name, base, accent in [
-    ("svetla", BG, LIME),  # na tmavé pozadí
-    ("tmava", INK, PRIMARY),  # na světlé pozadí
-    ("jednobarevna", INK, INK),
+for variant, letters, note, digit in [
+    ("svetla", PAPER, ORANGE, INK),  # na tmavé pozadí
+    ("tmava", INK, ORANGE, INK),  # na světlé pozadí
+    ("jednobarevna", INK, INK, PAPER),
 ]:
-    (i, four, f), right = outline(manrope, "I4F", 120, 0, 90, -0.02)
-    word = f'<path fill="{base}" d="{i}{f}"/><path fill="{accent}" d="{four}"/>'
-    (brand / f"i4f-{name}.svg").write_text(svg(right, 96, word, "I4F"))
-    full, full_right = outline(inter, "Invest4Future", 28, 7, 130, 0.04)
-    body = word + f'<path fill="{base}" d="{"".join(full)}"/>'
-    (brand / f"i4f-plna-{name}.svg").write_text(svg(max(right, full_right) + 4, 140, body, "Invest4Future"))
+    i_path, right = outline(heavy, "I", SIZE, -4, BASE)
+    note_x = right + 4
+    four = centered(heavy, "4", SIZE, note_x + NOTE_W / 2, NOTE_H / 2)
+    f_path, end = outline(heavy, "F", SIZE, note_x + NOTE_W + 4, BASE)
+    mark = (
+        f'<path fill="{letters}" d="{i_path}{f_path}"/>'
+        f'<rect x="{note_x:.1f}" width="{NOTE_W}" height="{NOTE_H}" fill="{note}"/>'
+        f'<path fill="{digit}" d="{four}"/>'
+    )
+    (brand / f"i4f-{variant}.svg").write_text(svg(end, NOTE_H, mark, "I4F"))
+    label, label_end = outline(name_font, "Invest4Future", 27, 2, 126)
+    full = mark + f'<path fill="{letters}" d="{label}"/>'
+    (brand / f"i4f-plna-{variant}.svg").write_text(svg(max(end, label_end) + 2, 134, full, "Invest4Future"))
 
-# Favicon: jen „4“ v kruhu, vystředěná podle skutečných obrysů znaku.
-glyphs = manrope.getGlyphSet()
-bounds = BoundsPen(glyphs)
-glyphs[manrope.getBestCmap()[ord("4")]].draw(bounds)
-x0, y0, x1, y1 = bounds.bounds
-size = 44
-k = size / manrope["head"].unitsPerEm
-(four,), _ = outline(manrope, "4", size, 32 - (x0 + x1) / 2 * k - 0.5, 32 + (y0 + y1) / 2 * k)
-icon = f'<circle cx="32" cy="32" r="32" fill="{INK}"/><path fill="{LIME}" d="{four}"/>'
-square = f'<rect width="64" height="64" fill="{INK}"/><path fill="{LIME}" d="{four}"/>'
+icon = svg(64, 64, f'<rect width="64" height="64" fill="{ORANGE}"/><path fill="{INK}" d="{centered(heavy, "4", 66, 32, 32)}"/>', "I4F")
+(brand / "ikona.svg").write_text(icon)
 for target in ("web/public", "minihra/public"):
     (ROOT / target).mkdir(parents=True, exist_ok=True)
-    (ROOT / target / "favicon.svg").write_text(svg(64, 64, icon, "I4F"))
-(brand / "ikona-ctverec.svg").write_text(svg(64, 64, square, "I4F"))
+    (ROOT / target / "favicon.svg").write_text(icon)
 print("Hotovo:", ", ".join(sorted(p.name for p in brand.glob("*.svg"))))

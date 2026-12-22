@@ -10,60 +10,62 @@ export default function About() {
   return (
     <>
       <PageHero
-        title="Proč vzniklo I4F"
-        lead="Žádný student by neměl odejít ze školy bez základních finančních dovedností."
+        tone="orange"
+        title="Kdo jsme a proč to děláme"
+        lead="Chceme, aby nikdo neodcházel ze školy bez základů: rozpočet, rezerva, dluhy, investice a podvody."
       />
-      <section className="wrap section grid gap-10 lg:grid-cols-[2fr_1fr]">
-        <div className="max-w-prose space-y-5">
+      <section className="wrap grid gap-12 py-14 md:py-20 lg:grid-cols-[7fr_5fr] lg:gap-20">
+        <div className="lead max-w-prose space-y-5">
           {site.founderStory && <p>{site.founderStory}</p>}
           <p>
-            Mladí mají o penězích základní povědomí, ale chybí jim praxe. Jako nejpřínosnější formát
-            hodnotí setkání s lidmi z oboru, skutečné příběhy a praktická cvičení. Na tom I4F stojí.
+            Když se mladých zeptáte, co by jim s penězi nejvíc pomohlo, chtějí lidi z praxe, skutečné
+            příběhy a možnost si věci vyzkoušet. Podle toho jsme I4F poskládali: workshopy vedou
+            studenti, hra nechá každého udělat chyby nanečisto a na Summitu se dá zeptat přímo šéfů.
           </p>
           <p>
-            Děláme workshopy ve školách, vyvíjíme hru Prvních 10 let a chystáme I4F Summit, kde si
-            studenti sednou ke stolu s řediteli bank, fondů a velkých firem.
-          </p>
-          <p>
-            Do roku 2030 chceme být nejznámější studentskou platformou pro finance a podnikání v Česku.
+            Projekt začíná v roce 2027. Do roku 2030 chceme, aby nás znal každý student v Česku, kterého
+            zajímají finance nebo podnikání.
           </p>
         </div>
         <div>
-          <h2 className="h3">Cíle pro první rok</h2>
-          <dl className="mt-4 space-y-4">
+          <h2 className="h3">Co chceme stihnout v roce 2027</h2>
+          <ul className="mt-4">
             {[
-              ["15", "zapojených škol"],
-              ["1 500", "studentů na workshopech"],
-              ["3 000", "odehraných her"],
-              ["300", "účastníků Summitu"],
-            ].map(([n, label]) => (
-              <div key={label} className="flex flex-row-reverse items-baseline justify-end gap-3">
-                <dt>{label}</dt>
-                <dd className="font-display text-3xl font-extrabold">{n}</dd>
-              </div>
+              "workshopy na 15 školách",
+              "1 500 studentů ve třídách",
+              "3 000 odehraných her",
+              "300 lidí na prvním Summitu",
+            ].map((goal) => (
+              <li key={goal} className="border-t-2 border-ink py-3 text-xl">
+                {goal}
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </section>
 
-      <section className="border-y border-border bg-surface">
-        <div className="wrap section space-y-14">
-          <People title="Tým" people={site.team} empty="Tým právě skládáme. Hledáme lidi na obsah, sítě i produkci konference." />
+      <section className="bg-mist">
+        <div className="wrap grid gap-14 py-14 md:py-20">
           <People
-            title="Rada patronů a odborný garant"
-            people={[...(site.guarantor ? [site.guarantor] : []), ...site.patrons]}
-            empty="Jména zveřejníme, až je potvrdíme. Garant bude kontrolovat věcnou správnost workshopů i hry."
+            title="Tým"
+            people={site.team}
+            empty="Tým se právě skládá. Hledáme lidi na obsah workshopů, sociální sítě a produkci Summitu."
           />
-          <Link to="/zapoj-se" className="btn btn-primary">
-            Chci se zapojit
+          <People
+            title="Patroni a odborný garant"
+            people={[...(site.guarantor ? [site.guarantor] : []), ...site.patrons]}
+            empty="Zatím je hledáme. Garant bude kontrolovat, že workshopy i hra odpovídají skutečnosti."
+          />
+          <Link to="/zapoj-se" className="btn btn-main justify-self-start">
+            Přidat se do týmu
           </Link>
         </div>
       </section>
 
-      <section className="wrap section">
-        <h2 className="h2">Transparentnost</h2>
+      <section className="wrap grid gap-6 py-14 md:py-20 lg:grid-cols-[5fr_7fr] lg:gap-16">
+        <h2 className="h2">Kam jdou peníze</h2>
         {site.association ? (
-          <p className="mt-5 max-w-prose">
+          <p className="lead max-w-prose">
             {site.association.name}, IČO {site.association.ico}, {site.association.address}.{" "}
             {site.association.accountUrl && (
               <a href={site.association.accountUrl} className="link">
@@ -72,9 +74,9 @@ export default function About() {
             )}
           </p>
         ) : (
-          <p className="mt-5 max-w-prose">
-            Zakládáme spolek s transparentním účtem, aby bylo vidět, kam jdou peníze partnerů. Údaje
-            tu zveřejníme po zápisu do rejstříku.
+          <p className="lead max-w-prose">
+            Zakládáme spolek s transparentním účtem, aby partneři i školy viděli každou platbu. Název,
+            IČO a odkaz na účet tu budou hned po zápisu do rejstříku.
           </p>
         )}
       </section>
@@ -93,9 +95,9 @@ function People({ title, people, empty }: { title: string; people: Person[]; emp
           {people.map((p) => (
             <li key={p.name}>
               {p.photo && (
-                <img src={p.photo} alt="" width={280} height={350} loading="lazy" className="w-full rounded-card" />
+                <img src={p.photo} alt="" width={280} height={350} loading="lazy" className="w-full" />
               )}
-              <h3 className="mt-4 font-display text-xl font-bold">{p.name}</h3>
+              <h3 className="mt-4 text-2xl">{p.name}</h3>
               <p>{[p.role, p.school].filter(Boolean).join(", ")}</p>
             </li>
           ))}

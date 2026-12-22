@@ -17,7 +17,8 @@ Hlavní cílovka: 3.–4. ročník SŠ a VŠ. Vstupní brána: 9. třídy ZŠ.
 | [`web/02-texty-webu.md`](web/02-texty-webu.md) | hotové texty všech stránek včetně meta tagů |
 | [`web/03-design-brief.md`](web/03-design-brief.md) | vizuální identita: barvy (ověřené kontrasty), typografie, komponenty, logo, fotky, tokeny pro Tailwind |
 | [`web/04-technicka-specifikace.md`](web/04-technicka-specifikace.md) | stack, struktura projektu, formuláře, GDPR, SEO, výkon, bezpečnost, akceptační kritéria |
-| [`web/schema.sql`](web/schema.sql) | databázové schéma pro Supabase (formuláře, minihra, liga) – otestované na Postgres 16 |
+| [`web/05-sablony.md`](web/05-sablony.md) | rešerše šablon pro web a Summit: licence, technologie, doporučení |
+| [`web/supabase/migrations/`](web/supabase/migrations) | databázové schéma pro Supabase (formuláře, minihra, liga) – otestované na Postgres 16 |
 | [`web/tools/contrast.py`](web/tools/contrast.py) | výpočet kontrastu barev podle WCAG |
 | [`minihra/01-game-design.md`](minihra/01-game-design.md) | herní návrh minihry: pravidla, události, skóre, Junior režim, liga, metodika |
 | [`minihra/tools/simulace.py`](minihra/tools/simulace.py) | simulace vyváženosti skóre pro různé styly hraní |

@@ -24,13 +24,12 @@ interface Props {
   consent?: string;
   submit: string;
   success: string;
-  dark?: boolean;
 }
 
 const control =
-  "mt-1.5 block w-full rounded-field border border-muted bg-surface px-4 text-base text-ink aria-[invalid=true]:border-2 aria-[invalid=true]:border-error";
+  "mt-1.5 block w-full rounded border-2 border-ink bg-paper px-3 text-base text-ink aria-[invalid=true]:border-error";
 
-export function Form({ form, fields, consent, submit, success, dark = false }: Props) {
+export function Form({ form, fields, consent, submit, success }: Props) {
   const id = useId();
   const element = useRef<HTMLFormElement>(null);
   const done = useRef<HTMLParagraphElement>(null);
@@ -85,13 +84,13 @@ export function Form({ form, fields, consent, submit, success, dark = false }: P
         ref={done}
         tabIndex={-1}
         role="status"
-        className="rounded-card border-2 border-primary bg-surface p-6 text-lg font-semibold text-ink"
+        className="lead bg-green p-6 font-bold text-paper outline-none"
       >
         {success}
       </p>
     );
 
-  const errorClass = dark ? "mt-1.5 text-sm font-semibold text-bg" : "mt-1.5 text-sm text-error";
+  const errorClass = "mt-1.5 w-fit bg-error px-2 py-1 text-[0.9375rem] font-bold text-paper";
 
   return (
     <form
@@ -124,7 +123,7 @@ export function Form({ form, fields, consent, submit, success, dark = false }: P
         const notes = (
           <>
             {f.hint && (
-              <span id={`${fieldId}-hint`} className={`mt-1.5 block text-sm ${dark ? "text-border" : "text-muted"}`}>
+              <span id={`${fieldId}-hint`} className="small mt-1.5 block">
                 {f.hint}
               </span>
             )}
@@ -139,11 +138,11 @@ export function Form({ form, fields, consent, submit, success, dark = false }: P
         if (f.type === "radio")
           return (
             <fieldset key={f.name} className={f.wide ? "sm:col-span-2" : ""} aria-describedby={described || undefined}>
-              <legend className="text-sm font-medium">{label}</legend>
+              <legend className="font-bold">{label}</legend>
               <div className="mt-1 flex flex-wrap gap-x-6">
                 {f.options!.map((o) => (
                   <label key={o.value} className="flex min-h-11 items-center gap-2">
-                    <input type="radio" name={f.name} value={o.value} className="h-5 w-5 accent-primary" />
+                    <input type="radio" name={f.name} value={o.value} className="h-5 w-5 accent-ink" />
                     {o.label}
                   </label>
                 ))}
@@ -154,7 +153,7 @@ export function Form({ form, fields, consent, submit, success, dark = false }: P
 
         return (
           <div key={f.name} className={f.wide || f.type === "textarea" ? "sm:col-span-2" : ""}>
-            <label htmlFor={fieldId} className="text-sm font-medium">
+            <label htmlFor={fieldId} className="font-bold">
               {label}
             </label>
             {f.type === "textarea" ? (
@@ -200,9 +199,9 @@ export function Form({ form, fields, consent, submit, success, dark = false }: P
               name="consent"
               aria-invalid={Boolean(errors.consent)}
               aria-describedby={errors.consent ? `${id}-consent-error` : undefined}
-              className="mt-0.5 h-6 w-6 shrink-0 accent-primary"
+              className="mt-0.5 h-6 w-6 shrink-0 accent-ink"
             />
-            <span className="text-base">{consent}</span>
+            <span>{consent}</span>
           </label>
           <PrivacyLink prefix="Podrobnosti:" />
           {errors.consent && (
@@ -224,7 +223,7 @@ export function Form({ form, fields, consent, submit, success, dark = false }: P
       )}
 
       <div className="sm:col-span-2">
-        <button type="submit" aria-disabled={state === "busy"} className={`btn ${dark ? "btn-lime" : "btn-primary"} w-full sm:w-auto`}>
+        <button type="submit" aria-disabled={state === "busy"} className="btn btn-main w-full sm:w-auto">
           {state === "busy" ? "Odesílám…" : submit}
         </button>
         <p role="alert" className={failure ? errorClass : ""}>
@@ -237,7 +236,7 @@ export function Form({ form, fields, consent, submit, success, dark = false }: P
 
 function PrivacyLink({ prefix }: { prefix: string }) {
   return (
-    <p className="mt-1 text-sm">
+    <p className="small mt-1">
       {prefix}{" "}
       <Link to="/ochrana-osobnich-udaju" className="link">
         zásady ochrany osobních údajů

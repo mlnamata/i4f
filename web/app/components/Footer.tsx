@@ -7,27 +7,38 @@ const socials = [
   { label: "LinkedIn", href: site.linkedin },
 ].filter((s) => s.href);
 
-const link = "inline-flex min-h-11 items-center underline underline-offset-4 hover:text-lime";
+const link = "link inline-flex min-h-11 items-center";
 
 export function Footer() {
   return (
-    <footer className="on-dark bg-ink text-bg">
-      <div className="wrap grid gap-10 py-16 md:grid-cols-[2fr_1fr_1fr]">
+    <footer className="on-dark bg-ink text-paper">
+      <div className="wrap flex flex-col gap-8 py-12 md:flex-row md:items-end md:justify-between">
         <div>
-          <img src="/brand/i4f-plna-svetla.svg" alt="Invest4Future" width={210} height={130} loading="lazy" className="h-20 w-auto" />
-          <p className="mt-6 max-w-sm">Studentský projekt finančního vzdělávání.</p>
+          <img
+            src="/brand/i4f-plna-svetla.svg"
+            alt="Invest4Future"
+            width={122}
+            height={96}
+            loading="lazy"
+            className="h-24 w-auto"
+          />
           {site.association && (
-            <p className="small mt-2 text-border">
+            <p className="small mt-4">
               {site.association.name}, IČO {site.association.ico}
             </p>
           )}
+        </div>
+        <nav aria-label="Patička" className="flex flex-wrap gap-x-8">
           {site.email && (
             <a href={`mailto:${site.email}`} className={link}>
               {site.email}
             </a>
           )}
-        </div>
-        <nav aria-label="Patička" className="flex flex-col items-start">
+          {socials.map((s) => (
+            <a key={s.label} href={s.href!} className={link}>
+              {s.label}
+            </a>
+          ))}
           <Link to="/kontakt" className={link}>
             Kontakt
           </Link>
@@ -38,15 +49,6 @@ export function Footer() {
             Ochrana osobních údajů
           </Link>
         </nav>
-        {socials.length > 0 && (
-          <nav aria-label="Sociální sítě" className="flex flex-col items-start">
-            {socials.map((s) => (
-              <a key={s.label} href={s.href!} className={link}>
-                {s.label}
-              </a>
-            ))}
-          </nav>
-        )}
       </div>
     </footer>
   );

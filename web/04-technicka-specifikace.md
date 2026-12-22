@@ -13,8 +13,7 @@ Specifikace pro web `invest4future.cz` [DOPLNIT doménu] a sdílený backend s m
 | E-maily | transakční e-mailová služba s EU daty (např. Resend nebo Brevo) přes Edge Function | potvrzení formulářů, double opt-in |
 | Ochrana proti spamu | honeypot pole + Cloudflare Turnstile | bez otravných captcha obrázků |
 | Analytika | bez cookies (Plausible nebo Vercel Web Analytics) | není potřeba cookie lišta |
-| Písma | `@fontsource-variable/manrope`, `@fontsource-variable/inter` (self-host) | žádné volání na Google |
-| Ikony | `lucide-react` | |
+| Písma | Archivo, zmenšené na češtinu v `web/design/fonts/` | žádné volání na Google, 42 kB |
 | Hosting | Vercel (náhledy pro každý pull request) | |
 | Kvalita | ESLint, Prettier, Vitest, Playwright (smoke testy) | |
 
@@ -87,13 +86,13 @@ Všechny formuláře posílají data na **jednu Edge Function `submit-form`**. P
 1. Formulář odešle `{ form: "workshop", data: {...}, turnstileToken, website: "" }` (`website` je honeypot – musí být prázdné).
 2. Funkce ověří Turnstile token, honeypot a limit (max. 5 odeslání z jedné IP za 10 minut).
 3. Zvaliduje data podle schématu (Zod) – stejné schéma používá i frontend.
-4. Uloží záznam do tabulky (viz [`schema.sql`](schema.sql)).
+4. Uloží záznam do tabulky (viz [`init.sql`](supabase/migrations/20270101000000_init.sql)).
 5. Pošle potvrzení odesílateli a upozornění týmu.
 6. Vrátí `{ ok: true }` nebo `{ ok: false, error: "srozumitelná česká hláška" }`.
 
 **Newsletter = double opt-in:** po odeslání přijde e-mail s odkazem `/.../confirm-newsletter?token=…`. Odběr platí až po kliknutí (`confirmed_at`). Každý e-mail má odkaz na odhlášení.
 
-**Tabulky** (detail v [`schema.sql`](schema.sql)):
+**Tabulky** (detail v [`init.sql`](supabase/migrations/20270101000000_init.sql)):
 
 | Tabulka | Obsah | Doba uchování |
 | --- | --- | --- |
@@ -133,7 +132,7 @@ Shrnutí pro vývoj. Nejde o právní radu – texty zásad nechat před spušt�
 - Lighthouse (mobil) ≥ 90 ve všech čtyřech kategoriích; LCP < 2,5 s, CLS < 0,1.
 - Obrázky WebP/AVIF, `width`/`height` vždy uvedené, lazy loading mimo první obrazovku.
 - Písma: jen potřebné řezy, `font-display: swap`, preload hlavního řezu.
-- JS na úvodní stránce do 100 kB (gzip). Odpočet a FAQ fungují i bez JS (FAQ přes `<details>`).
+- JS na úvodní stránce do 100 kB (gzip). Odpočet a FAQ fungují i bez JS.
 - WCAG 2.2 AA: kontrasty viz [design brief](03-design-brief.md), viditelný fokus, ovládání klávesnicí, popisky u všech polí, chyby oznámené čtečce (`aria-live`), `prefers-reduced-motion`.
 
 ## 8. Bezpečnost
@@ -157,8 +156,8 @@ Shrnutí pro vývoj. Nejde o právní radu – texty zásad nechat před spušt�
 
 ## 10. Vývojový postup
 
-- Větev `main` = produkce. Každá změna přes pull request s náhledem na Vercelu.
-- GitHub Actions při PR: `lint`, `typecheck`, `test`, `build`.
+- Větev `main` = produkce. Hotové změny jdou rovnou do `main` (rozhodnutí z 22. 12. 2026), předtím musí projít `npm run check`.
+- GitHub Actions při každém pushi: `lint`, `typecheck`, `test`, `build`.
 - Playwright smoke test: všechny stránky vrátí 200, formulář workshopu jde odeslat (s testovacím Turnstile klíčem), 404 funguje.
 
 ## 11. Akceptační kritéria MVP (do 31. 8. 2027)

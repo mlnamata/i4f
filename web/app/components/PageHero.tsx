@@ -1,12 +1,29 @@
 import type { ReactNode } from "react";
 
-export function PageHero({ title, lead, children }: { title: string; lead?: string; children?: ReactNode }) {
+/** Každá část projektu má barvu jedné bankovky. */
+const TONES = {
+  orange: "bg-orange text-ink",
+  green: "on-green bg-green text-paper",
+  pink: "bg-pink text-ink",
+  ink: "on-dark bg-ink text-paper",
+};
+
+export function PageHero(props: {
+  title: string;
+  lead?: string;
+  tone: keyof typeof TONES;
+  children?: ReactNode;
+}) {
   return (
-    <section className="on-dark bg-ink text-bg">
-      <div className="wrap pb-14 pt-10 md:pb-20 md:pt-16">
-        <h1 className="h1 max-w-3xl">{title}</h1>
-        {lead && <p className="mt-5 max-w-xl text-lg md:text-xl">{lead}</p>}
-        {children && <div className="mt-8">{children}</div>}
+    <section className={TONES[props.tone]}>
+      <div className="wrap pb-12 pt-10 md:pb-16 md:pt-14">
+        <h1 className="h1 max-w-5xl">{props.title}</h1>
+        {(props.lead || props.children) && (
+          <div className="mt-6 grid gap-8 md:mt-10 md:grid-cols-2 md:items-end">
+            {props.lead && <p className="lead max-w-xl">{props.lead}</p>}
+            {props.children && <div className="md:justify-self-end">{props.children}</div>}
+          </div>
+        )}
       </div>
     </section>
   );

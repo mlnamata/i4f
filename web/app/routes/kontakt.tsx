@@ -7,7 +7,7 @@ import { pageMeta } from "../lib/seo";
 export const meta = () => pageMeta(PAGES.kontakt);
 
 const CONTACTS = [
-  { label: "Obecně", email: site.email },
+  { label: "Obecné dotazy", email: site.email },
   { label: "Školy a workshopy", email: site.schoolsEmail },
   { label: "Partneři a média", email: site.partnersEmail },
 ].filter((c) => c.email);
@@ -15,12 +15,12 @@ const CONTACTS = [
 export default function Contact() {
   return (
     <>
-      <PageHero title="Napište nám" lead="Školy, partneři, média i studenti." />
-      <section className="wrap section grid gap-14 lg:grid-cols-[2fr_1fr]">
+      <PageHero tone="orange" title="Napište nám" />
+      <section className="wrap grid gap-14 py-14 md:py-20 lg:grid-cols-[2fr_1fr] lg:gap-20">
         <Form
           form="contact"
           submit="Odeslat zprávu"
-          success="Děkujeme, zpráva dorazila. Odpovíme na zadaný e-mail."
+          success="Zpráva dorazila. Odpovíme na e-mail, který jste zadali."
           fields={[
             { name: "full_name", label: "Jméno", autoComplete: "name" },
             { name: "email", label: "E-mail", type: "email", autoComplete: "email" },
@@ -67,7 +67,7 @@ export default function Contact() {
           )}
           <div id="media">
             <h2 className="h3">Pro média</h2>
-            <p className="mt-2">Logo v křivkách ke stažení:</p>
+            <p className="mt-2">Logo si můžete stáhnout ve vektorech.</p>
             <ul className="mt-2">
               {[
                 ["na světlé pozadí", "/brand/i4f-plna-tmava.svg"],

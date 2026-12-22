@@ -55,16 +55,15 @@ Aplikace minihry běží zvlášť na `hra.<domena>` (viz [game design](../minih
 ## 5. Obsah stránek (sekce shora dolů)
 
 ### Domů `/`
-1. **Hero** – nadpis, podnadpis, 2 CTA (Zahrát si · Summit 2027), fotka studentů (skutečná, ne stock).
-2. **Problém v číslech** – 3 karty s čísly a zdroji (PISA 15 %, 30 % odpoví na 3 otázky, 3/4 chtějí víc).
-3. **Co děláme** – 3 pilíře: Učit se · Hrát · Potkat se.
-4. **Minihra** – náhled obrazovky hry, „10 minut, 10 let života“, CTA Zahrát si.
-5. **Summit 2027** – datum, místo, „300 studentů, 20 lídrů“, odpočet, CTA (MVP: Chci vědět první → newsletter).
-6. **Pro školy** – workshop zdarma, 45/90 min, CTA Objednat.
-7. **Partneři** – loga (zatím prázdné: „Staňte se prvním partnerem“).
-8. **FAQ** – 5 otázek.
-9. **Newsletter** – e-mail + souhlas.
-10. **Patička** – kontakty, sítě, odkazy na GDPR, „Projekt studentů z Plzeňského kraje“ [DOPLNIT ověřit formulaci].
+1. **Hero** – nadpis přes celou šířku, kdo jsme a co děláme, tlačítko Zahrát si hru, odkaz Pozvat nás do školy.
+2. **Výplata** – 26 000 Kč rozdělených v přesném poměru, návštěvník táhne za předěly a vidí jmění po deseti letech.
+3. **Třída o dvaceti lidech** – tři čísla z průzkumů jako lavice, u každého zdroj.
+4. **Workshop** – průběh 90 minut v měřítku, tlačítko Objednat workshop.
+5. **Hra** – hratelná ukázka událostí přímo na stránce.
+6. **Summit** – speed-mentoring, stav termínu, den v měřítku.
+7. **Otázky a partneři** – pět otázek s odpověďmi, vedle výzva partnerům.
+8. **Newsletter** – e-mail, kdo jsi, souhlas.
+9. **Patička** – kontakty, sítě, ochrana osobních údajů.
 
 ### Hra `/hra`
 Popis hry, 3 kroky „jak se hraje“, režimy (Junior, Standard, Liga), CTA Hrát, sekce Pro učitele (kód třídy, metodika ke stažení), upozornění „nejde o investiční doporučení“.

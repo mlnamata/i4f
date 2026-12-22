@@ -15,7 +15,7 @@ export function Step({ title, children }: { title: string; children: ReactNode }
       <h2
         ref={heading}
         tabIndex={-1}
-        className="text-[1.75rem] font-extrabold leading-tight outline-none sm:text-4xl"
+        className="text-[2.25rem] leading-none outline-none sm:text-5xl"
       >
         {title}
       </h2>
@@ -24,13 +24,16 @@ export function Step({ title, children }: { title: string; children: ReactNode }
   );
 }
 
-export function Page({ header, children }: { header: ReactNode; children: ReactNode }) {
+/** Barva pozadí říká, v jaké části kola hráč je. */
+const TONES = { plain: "bg-paper", event: "bg-pink" };
+
+export function Page(props: { header: ReactNode; tone?: keyof typeof TONES; children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="on-dark bg-ink text-bg">
-        <div className="mx-auto max-w-2xl px-4 py-4 sm:px-6">{header}</div>
+    <div className={`flex min-h-dvh flex-col transition-colors duration-200 ${TONES[props.tone ?? "plain"]}`}>
+      <header className="on-dark bg-ink text-paper">
+        <div className="mx-auto max-w-2xl px-4 py-4 sm:px-6">{props.header}</div>
       </header>
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6 sm:py-10">{children}</main>
+      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6 sm:py-10">{props.children}</main>
     </div>
   );
 }
@@ -49,7 +52,7 @@ export function Progress({ now, total, label }: { now: number; total: number; la
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
-          className={`h-1.5 flex-1 rounded-full ${i < now - 1 ? "bg-bg" : i === now - 1 ? "bg-lime" : "bg-muted"}`}
+          className={`h-2 flex-1 ${i < now - 1 ? "bg-paper" : i === now - 1 ? "bg-orange" : "bg-muted"}`}
         />
       ))}
     </div>
@@ -61,8 +64,8 @@ export function Stats({ items }: { items: { label: string; value: string; alert?
     <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
       {items.map((i) => (
         <div key={i.label}>
-          <dt className="text-sm text-border">{i.label}</dt>
-          <dd className={`tnum font-display text-lg font-bold ${i.alert ? "underline decoration-2 underline-offset-4" : ""}`}>
+          <dt className="small text-border">{i.label}</dt>
+          <dd className={`tight tnum text-xl ${i.alert ? "underline decoration-2 underline-offset-4" : ""}`}>
             {i.value}
           </dd>
         </div>

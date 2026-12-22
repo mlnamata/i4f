@@ -1,31 +1,49 @@
-/* Společný základ pro web i hru: typografie, fokus, tlačítka. */
+/* Společný základ pro web i hru: písmo, nadpisy, fokus, tlačítka. */
+@font-face {
+  font-family: Archivo;
+  src: url("./fonts/archivo-zaklad.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 70% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: Archivo;
+  src: url("./fonts/archivo-cestina.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 70% 100%;
+  font-display: swap;
+  unicode-range: U+0100-017F;
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-bg font-sans text-base text-ink antialiased;
-    line-height: 1.6;
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.5;
   }
   h1,
   h2,
   h3 {
-    @apply font-display;
+    @apply font-extrabold;
+    font-stretch: 78%;
+    letter-spacing: -0.005em;
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 2px solid theme("colors.primary.DEFAULT");
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline: 3px solid theme("colors.ink");
+    outline-offset: 3px;
   }
   .on-dark :focus-visible {
-    outline-color: theme("colors.lime");
+    outline-color: theme("colors.orange");
   }
-  .tnum {
-    font-variant-numeric: tabular-nums;
+  .on-green :focus-visible {
+    outline-color: theme("colors.paper");
   }
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -39,23 +57,37 @@
 }
 
 @layer components {
+  /* Zúžený řez pro čísla a krátké nadpisy mimo h1–h3 */
+  .tight {
+    @apply font-extrabold;
+    font-stretch: 78%;
+  }
+  .small {
+    @apply text-[0.9375rem] leading-normal;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-base font-semibold leading-none no-underline transition-colors duration-150;
+    @apply inline-flex min-h-[3.25rem] items-center justify-center rounded px-6 py-3 text-center text-lg font-bold leading-none no-underline transition-colors duration-150;
   }
-  .btn-primary {
-    @apply bg-primary text-white hover:bg-primary-hover;
+  .btn-main {
+    @apply bg-ink text-paper hover:bg-green;
   }
-  .btn-lime {
-    @apply bg-lime text-ink hover:bg-bg;
+  .on-dark .btn-main {
+    @apply bg-orange text-ink hover:bg-paper;
   }
-  .btn-outline {
-    @apply border-[1.5px] border-ink bg-transparent text-ink hover:bg-ink hover:text-bg;
+  .on-green .btn-main {
+    @apply bg-paper text-ink hover:bg-orange;
   }
-  .on-dark .btn-outline {
-    @apply border-bg text-bg hover:bg-bg hover:text-ink;
+  .btn-line {
+    @apply border-2 border-current bg-transparent hover:bg-ink hover:text-paper;
   }
   .btn:disabled {
-    @apply cursor-not-allowed border-border bg-border text-muted;
+    @apply cursor-not-allowed bg-border text-muted;
+  }
+  .link {
+    @apply underline decoration-2 underline-offset-4 hover:decoration-4;
   }
 
   /* Posuvník pro dělení peněz */
@@ -63,15 +95,16 @@
     @apply h-11 w-full cursor-pointer appearance-none bg-transparent;
   }
   .money-range::-webkit-slider-runnable-track {
-    @apply h-2 rounded-full bg-border;
+    @apply h-1 bg-ink;
   }
   .money-range::-moz-range-track {
-    @apply h-2 rounded-full bg-border;
+    @apply h-1 bg-ink;
   }
   .money-range::-webkit-slider-thumb {
-    @apply -mt-2.5 h-7 w-7 appearance-none rounded-full border-2 border-solid border-ink bg-surface;
+    @apply h-9 w-4 appearance-none rounded-sm bg-ink;
+    margin-top: -1rem;
   }
   .money-range::-moz-range-thumb {
-    @apply h-6 w-6 rounded-full border-2 border-solid border-ink bg-surface;
+    @apply h-9 w-4 rounded-sm border-0 bg-ink;
   }
 }

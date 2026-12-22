@@ -38,29 +38,30 @@ export function Results({ log, onAgain }: Props) {
   return (
     <Page header={<Logo />}>
       <Step title={result.rating}>
-        <p className="mt-6 flex items-baseline gap-3">
-          <span className="tnum font-display text-[7rem] font-extrabold leading-[0.85] tracking-tight sm:text-[10rem]">
+        {/* Oranžový pruh přes celou šířku obrazovky, i když je obsah užší. */}
+        <p className="mx-[calc(50%-50vw)] mt-6 flex items-end gap-4 bg-orange px-[calc(50vw-50%)] py-6">
+          <span className="tnum tight text-[9rem] leading-[0.75] sm:text-[13rem]">
             {result.score}
           </span>
-          <span className="text-muted">ze 100 bodů finančního zdraví</span>
+          <span className="max-w-40 pb-2 text-lg leading-tight">ze 100 bodů finančního zdraví</span>
         </p>
         <Saved log={log} />
         <Parts result={result} />
         {log.mode === "standard" ? <StandardReview log={log} /> : <JuniorReview log={log} result={result} />}
 
         <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <button type="button" className="btn btn-primary" onClick={onAgain}>
+          <button type="button" className="btn btn-main" onClick={onAgain}>
             Hrát znovu
           </button>
           <button
             type="button"
-            className="btn btn-outline"
+            className="btn btn-line"
             onClick={() => shareResult(result, log.mode).then(() => setShareFailed(false), () => setShareFailed(true))}
           >
             Sdílet výsledek
           </button>
           {WEB_URL && (
-            <a className="btn btn-outline" href={`${WEB_URL}/summit`}>
+            <a className="btn btn-line" href={`${WEB_URL}/summit`}>
               Chci na I4F Summit
             </a>
           )}
@@ -70,7 +71,7 @@ export function Results({ log, onAgain }: Props) {
             Obrázek se nepodařilo vytvořit. Udělej si snímek obrazovky.
           </p>
         )}
-        <p className="mt-10 max-w-prose text-sm text-muted">
+        <p className="mt-10 max-w-prose small text-muted">
           Hra používá fiktivní produkty a zjednodušený model. Nejde o investiční doporučení. Výnosy z
           minulosti nezaručují výnosy v budoucnu.
         </p>
@@ -101,7 +102,7 @@ function Saved({ log }: { log: GameLog }) {
 
   if (!hasBackend || !klass) return null;
   return (
-    <p role="status" className="mt-4 text-sm">
+    <p role="status" className="mt-4 small">
       {status === "sending" && `Ukládám výsledek pro třídu ${klass.code}…`}
       {status === "saved" && `Výsledek je uložený pro třídu ${klass.code}.`}
       {status === "failed" && "Výsledek se nepodařilo uložit. Ukaž učiteli tuhle obrazovku."}
@@ -112,7 +113,7 @@ function Saved({ log }: { log: GameLog }) {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-12">
-      <h3 className="text-2xl font-bold">{title}</h3>
+      <h3 className="text-3xl">{title}</h3>
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -125,14 +126,14 @@ function Parts({ result }: { result: GameResult }) {
         {result.parts.map((p) => (
           <li key={p.key}>
             <div className="flex justify-between gap-4">
-              <span className="font-semibold">{p.label}</span>
+              <span className="font-bold">{p.label}</span>
               <span className="tnum text-muted">
                 {Math.round(p.points)} z {p.max}
               </span>
             </div>
             {/* Délka dráhy odpovídá váze složky, takže pruhy jdou porovnat mezi sebou. */}
-            <div className="mt-1 h-3 rounded-r-sm bg-border" style={{ width: `${p.max * 2}%` }}>
-              <div className="h-full rounded-r-sm bg-primary" style={{ width: `${(p.points / p.max) * 100}%` }} />
+            <div className="mt-1 h-5 bg-border" style={{ width: `${p.max * 2}%` }}>
+              <div className="h-full bg-green" style={{ width: `${(p.points / p.max) * 100}%` }} />
             </div>
           </li>
         ))}
@@ -146,8 +147,8 @@ function InsightRow({ insight }: { insight: Insight }) {
   return (
     <li className="border-b border-border py-4">
       <div className="flex items-baseline justify-between gap-4">
-        <h4 className="font-semibold">{insight.title}</h4>
-        <span className={`tnum whitespace-nowrap font-display text-lg font-bold ${gain ? "text-primary" : "text-error"}`}>
+        <h4 className="font-bold">{insight.title}</h4>
+        <span className={`tnum whitespace-nowrap tight text-xl ${gain ? "text-green" : "text-error"}`}>
           {gain ? "+" : ""}
           {kc(insight.impact)}
         </span>
@@ -209,16 +210,16 @@ function JuniorReview({ log, result }: { log: JuniorLog; result: GameResult }) {
       ? "Úrok na účtu přidal jen pár korun. Za rok nehraje velkou roli, za deset let už ano."
       : "V prasátku peníze nerostou. Spořicí účet by přidal pár korun a nikdo ho neztratí v autobuse.",
     result.happiness < 30
-      ? "Šetřit na všem se nedá dlouho vydržet. Nech si každý měsíc něco pro radost."
+      ? "Šetřit úplně na všem dlouho nevydržíš. Nech si každý měsíc něco pro radost."
       : result.debt > 0
         ? "Dluh u rodičů nemá úrok, ale banka by si ho naúčtovala. Rezerva tě toho ušetří."
-        : "Žádný dluh a nálada drží. Přesně tak má rozpočet vypadat.",
+        : "Nemáš dluh a spokojenost ti nespadla. Tenhle rozpočet se dá udržet i další rok.",
   ];
   return (
     <Section title="Co si z toho vzít">
       <ul className="max-w-prose space-y-3">
         {tips.map((t) => (
-          <li key={t} className="border-l-4 border-primary pl-4">
+          <li key={t} className="bg-mist px-4 py-3">
             {t}
           </li>
         ))}

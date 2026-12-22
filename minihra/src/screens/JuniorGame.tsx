@@ -80,7 +80,7 @@ export function JuniorGame({ setup, saved, onProgress, onDone }: Props) {
         <>
           <div className="flex items-center justify-between gap-4">
             <Logo />
-            <p className="tnum text-sm">
+            <p className="tnum small">
               {JUNIOR_MONTHS[game.month]}, měsíc {month} z {JUNIOR.months}
             </p>
           </div>
@@ -121,7 +121,7 @@ export function JuniorGame({ setup, saved, onProgress, onDone }: Props) {
             <MoneySlider
               id="fun"
               label="Utratím"
-              swatch="bg-border ring-1 ring-muted"
+              swatch="bg-pink"
               value={fun}
               amount={spent}
               note={
@@ -134,7 +134,7 @@ export function JuniorGame({ setup, saved, onProgress, onDone }: Props) {
               onChange={setFun}
             />
           </div>
-          <button type="button" className="btn btn-primary mt-8 w-full sm:w-auto" onClick={confirm}>
+          <button type="button" className="btn btn-main mt-8 w-full sm:w-auto" onClick={confirm}>
             {event ? "Rozdělit peníze" : "Další měsíc"}
           </button>
         </Step>

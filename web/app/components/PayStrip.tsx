@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { kc } from "../../../minihra/engine/format.ts";
+import { kc, plural } from "../../../minihra/engine/format.ts";
 import { decade, FREE, PAY, verdict } from "../lib/decade";
 
 const STEP = 5;
@@ -58,7 +58,7 @@ export function PayStrip() {
       aria-valuenow={value}
       aria-valuetext={kc((FREE * value) / 100)}
       style={{ left: `${left}%` }}
-      className="absolute inset-y-0 -ml-[22px] flex w-11 cursor-ew-resize touch-none items-center justify-center"
+      className="group absolute inset-y-0 -ml-[22px] flex w-11 cursor-ew-resize touch-none items-center justify-center"
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId);
         e.currentTarget.focus();
@@ -66,58 +66,57 @@ export function PayStrip() {
       onPointerMove={drag(kind)}
       onKeyDown={keys(kind)}
     >
-      <span aria-hidden className="h-14 w-3 rounded-full border-2 border-ink bg-surface" />
+      <span aria-hidden className="h-full w-1.5 bg-ink transition-[width] duration-150 group-hover:w-2.5" />
+      <span aria-hidden className="absolute bottom-3 h-9 w-5 rounded-sm bg-ink" />
     </div>
   );
 
   const { worth, reserveMonths } = decade(fun, invest);
+  const months = plural(Math.round(reserveMonths), "měsíc", "měsíce", "měsíců");
   const share = (v: number) => (v / PAY.salary) * 100;
   const fixed = [
     { label: "Bydlení", value: PAY.housing },
-    { label: "Jídlo, doprava, mobil", value: PAY.living },
+    { label: "Běžný život", value: PAY.living },
   ];
 
   return (
     <div>
-      <h2 className="h3">První výplata je {kc(PAY.salary)}. Rozděl, co zbyde.</h2>
-      <div className="mt-5 flex h-14 gap-0.5">
+      <div className="flex h-14 md:h-16">
         {fixed.map((f) => (
           <div
             key={f.label}
             style={{ width: `${share(f.value)}%` }}
-            className="overflow-hidden bg-muted px-2 py-1.5 text-sm leading-tight first:rounded-l-field md:px-3"
+            className="overflow-hidden border-r-2 border-paper bg-ink px-2 py-2 text-[0.9375rem] leading-tight text-paper md:px-4"
           >
             <span className="block truncate">{f.label}</span>
-            <span className="tnum block truncate font-semibold">{kc(f.value)}</span>
+            <span className="tnum block truncate font-bold">{kc(f.value)}</span>
           </div>
         ))}
-        <div className="flex-1 rounded-tr-field bg-bg px-2 py-1.5 text-sm leading-tight text-ink md:px-3">
+        <div className="flex-1 bg-border px-2 py-2 text-[0.9375rem] leading-tight md:px-4">
           <span className="block truncate">Zbývá</span>
-          <span className="tnum block truncate font-semibold">{kc(FREE)}</span>
+          <span className="tnum block truncate font-bold">{kc(FREE)}</span>
         </div>
       </div>
-      <svg aria-hidden viewBox="0 0 100 10" preserveAspectRatio="none" className="block h-8 w-full fill-bg/15">
+      <svg aria-hidden viewBox="0 0 100 10" preserveAspectRatio="none" className="block h-10 w-full fill-border md:h-14">
         <path d={`M${share(PAY.housing + PAY.living)},0 L100,0 L100,10 L0,10 Z`} />
       </svg>
-      <div ref={track} className="relative flex h-32 select-none overflow-hidden rounded-b-field md:h-40">
-        <Part label="Zábava" share={fun} className="bg-border text-ink" />
-        <Part label="Rezerva" share={reserve} className="bg-primary text-white" />
-        <Part label="Investice" share={invest} className="bg-lime text-ink" />
+      <div ref={track} className="relative flex h-36 select-none overflow-hidden md:h-52">
+        <Part label="Zábava" share={fun} className="bg-pink text-ink" />
+        <Part label="Rezerva" share={reserve} className="bg-green text-paper" />
+        <Part label="Investice" share={invest} className="bg-orange text-ink" />
         {handle("fun", fun, fun, "Zábava")}
         {handle("invest", 100 - invest, invest, "Investice")}
       </div>
-      <p aria-live="polite" className="mt-5 max-w-prose md:text-lg">
-        Za deset let z toho je{" "}
-        <strong className="tnum whitespace-nowrap font-display text-2xl font-extrabold md:text-3xl">
-          {kc(worth)}
-        </strong>{" "}
-        a rezerva na {Math.round(reserveMonths)} {reserveMonths < 1.5 && reserveMonths >= 0.5 ? "měsíc" : reserveMonths >= 1.5 && reserveMonths < 4.5 ? "měsíce" : "měsíců"}.{" "}
-        {verdict(fun, invest)}
-      </p>
-      <p className="small mt-3 max-w-prose text-border">
-        Počítáno podle pravidel naší hry, s fiktivním trhem a bez nečekaných výdajů. Nejde o
-        investiční doporučení.
-      </p>
+      <div className="mt-6 grid gap-x-12 gap-y-3 md:grid-cols-2">
+        <p aria-live="polite" className="lead">
+          Po deseti letech máš <strong className="tnum whitespace-nowrap">{kc(worth)}</strong>, z toho
+          rezervu na {months}. {verdict(fun, invest)}
+        </p>
+        <p className="small max-w-prose text-muted">
+          Táhni za předěly mezi barvami. Počítáme podle pravidel naší hry, s vymyšleným trhem a bez
+          nečekaných výdajů. Nejde o investiční doporučení.
+        </p>
+      </div>
     </div>
   );
 }
@@ -126,9 +125,9 @@ function Part({ label, share, className }: { label: string; share: number; class
   return (
     <div style={{ width: `${share}%` }} className={`overflow-hidden ${className}`}>
       {share >= 15 && (
-        <div className="px-3 py-3 leading-tight md:px-5 md:py-4">
-          <span className="block truncate text-sm font-medium md:text-base">{label}</span>
-          <span className="tnum mt-1 block truncate font-display text-lg font-extrabold md:text-3xl">
+        <div className="px-2.5 py-3 leading-tight md:px-5 md:py-4">
+          <span className="block truncate md:text-xl">{label}</span>
+          <span className="tight tnum block truncate text-2xl md:text-5xl">
             {kc((FREE * share) / 100)}
           </span>
         </div>

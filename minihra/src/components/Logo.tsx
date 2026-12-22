@@ -1,9 +1,9 @@
 /** Wordmark pro použití v textu. Křivky pro tisk jsou ve web/public/brand. */
 export function Logo() {
   return (
-    <span className="font-display text-2xl font-extrabold leading-none tracking-tight" aria-label="I4F">
+    <span className="tight text-3xl leading-none" aria-label="I4F">
       <span aria-hidden>
-        I<span className="text-lime">4</span>F
+        I<span className="mx-0.5 inline-block bg-orange px-1 py-1.5 text-ink">4</span>F
       </span>
     </span>
   );

@@ -1,3 +1,4 @@
+import { colors } from "../../../web/design/tokens";
 import type { GameResult } from "../../engine/index.ts";
 
 /** Nakreslí obrázek s výsledkem. Žádné jméno, třída ani jiný osobní údaj. */
@@ -7,49 +8,44 @@ async function drawCard(result: GameResult, mode: "standard" | "junior"): Promis
   canvas.width = 1080;
   canvas.height = 1350;
   const c = canvas.getContext("2d")!;
-  const display = (px: number) => `800 ${px}px "Manrope Variable", sans-serif`;
-  const text = (px: number) => `500 ${px}px "Inter Variable", sans-serif`;
+  const { ink, orange, paper } = colors;
+  const font = (px: number, weight: 400 | 800) => {
+    c.font = `${weight === 800 ? "800 condensed" : "400"} ${px}px Archivo, Arial, sans-serif`;
+  };
 
-  c.fillStyle = "#0B1F1A";
+  c.fillStyle = orange;
   c.fillRect(0, 0, 1080, 1350);
 
-  c.font = display(72);
-  let x = 80;
-  for (const [ch, color] of [
-    ["I", "#F6F8F5"],
-    ["4", "#C6F432"],
-    ["F", "#F6F8F5"],
-  ]) {
-    c.fillStyle = color;
-    c.fillText(ch, x, 140);
-    x += c.measureText(ch).width;
-  }
+  // Logo: čtyřka v bankovce
+  c.fillStyle = ink;
+  font(92, 800);
+  c.fillText("I", 72, 150);
+  c.fillRect(106, 74, 62, 92);
+  c.fillText("F", 176, 150);
+  c.fillStyle = orange;
+  c.textAlign = "center";
+  c.fillText("4", 137, 150);
+  c.textAlign = "left";
 
-  c.fillStyle = "#F6F8F5";
-  c.font = text(40);
-  c.fillText(mode === "junior" ? "Můj první rozpočet, Junior" : "Mých prvních 10 let", 80, 400);
-  c.font = display(420);
-  c.fillText(String(result.score), 60, 770);
-  c.font = display(76);
-  c.fillText(result.rating, 80, 890, 920);
+  c.fillStyle = ink;
+  font(44, 400);
+  c.fillText(mode === "junior" ? "Prvních 10 let, režim Junior" : "Prvních 10 let", 72, 290);
+  font(640, 800);
+  c.fillText(String(result.score), 52, 790);
+  font(92, 800);
+  c.fillText(result.rating, 72, 930, 936);
 
-  // Pásek: z čeho se skóre skládá
-  const fills = ["#127A5A", "#C6F432", "#F6F8F5", "#D9E0DC", "#4A5A55"];
-  const total = result.parts.reduce((s, p) => s + p.points, 0) || 1;
-  let left = 80;
-  result.parts.forEach((p, i) => {
-    const width = (p.points / total) * 920 * (result.score / 100);
-    c.fillStyle = fills[i];
-    c.fillRect(left, 980, Math.max(0, width - 6), 80);
-    left += width;
-  });
+  // Pásek dlouhý 100 bodů
+  c.fillStyle = paper;
+  c.fillRect(72, 1000, 936, 90);
+  c.fillStyle = ink;
+  c.fillRect(72, 1000, result.score * 9.36, 90);
 
-  c.fillStyle = "#F6F8F5";
-  c.font = text(36);
-  c.fillText("Finanční zdraví ze 100 bodů. Zkus mě překonat.", 80, 1140);
-  c.font = text(28);
-  c.fillStyle = "#D9E0DC";
-  c.fillText("Fiktivní hra, nejde o investiční doporučení.", 80, 1270);
+  c.fillStyle = ink;
+  font(44, 400);
+  c.fillText("bodů finančního zdraví ze 100. Dáš víc?", 72, 1190);
+  font(30, 400);
+  c.fillText("Fiktivní hra, nejde o investiční doporučení.", 72, 1280);
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Obrázek se nevytvořil"))), "image/png"),

@@ -56,10 +56,12 @@ export default function Privacy() {
   return (
     <>
       <PageHero
+        tone="ink"
         title="Ochrana osobních údajů"
         lead="Sbíráme jen to, co potřebujeme. Partneři od nás žádné údaje studentů nedostávají."
       />
-      <div className="wrap section max-w-prose space-y-12 lg:ml-[max(0px,calc((100vw-1200px)/2))]">
+      <div className="wrap py-14 md:py-20">
+        <div className="max-w-prose space-y-12">
         <section>
           <h2 className="h3">Kdo za údaje odpovídá</h2>
           <p className="mt-3">
@@ -74,9 +76,9 @@ export default function Privacy() {
           <h2 className="h3">Jaké údaje, proč a jak dlouho</h2>
           <ul className="mt-4 space-y-6">
             {PURPOSES.map((p) => (
-              <li key={p.what} className="border-t border-border pt-4">
-                <h3 className="font-semibold">{p.what}</h3>
-                <dl className="mt-2 grid gap-x-4 gap-y-1 text-base sm:grid-cols-[9rem_1fr]">
+              <li key={p.what} className="border-t-2 border-ink pt-4">
+                <h3 className="text-xl">{p.what}</h3>
+                <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[11rem_1fr]">
                   <dt className="text-muted">Údaje</dt>
                   <dd>{p.data}</dd>
                   <dt className="text-muted">Proč je smíme mít</dt>
@@ -128,6 +130,7 @@ export default function Privacy() {
             .
           </p>
         </section>
+        </div>
       </div>
     </>
   );

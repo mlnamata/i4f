@@ -3,22 +3,22 @@ import { site } from "./site";
 export const FAQ = [
   {
     q: "Kolik to stojí?",
-    a: "Pro studenty a školy nic. Workshopy, hra i konference jsou zdarma. Platí to partneři.",
+    a: "Studenti a školy neplatí nic, ani za workshop, ani za Summit. Náklady hradí partneři.",
   },
   {
-    q: "Kdo za projektem stojí?",
-    a: `Studenti, kteří chtěli, aby se o penězích ve škole mluvilo prakticky.${site.guarantor ? ` Obsah kontroluje odborný garant ${site.guarantor.name}.` : ""}`,
+    q: "Kdo za tím je?",
+    a: `Studenti, kteří chtějí, aby se o penězích ve škole mluvilo prakticky.${site.guarantor ? ` Odbornou správnost hlídá ${site.guarantor.name}.` : ""}`,
   },
   {
-    q: "Prodáváte něco? Nebo partneři?",
-    a: "Ne. Partneři podepisují etický kodex: na akcích I4F nic neprodávají a nezískávají kontakty na studenty.",
+    q: "Budete nám něco prodávat?",
+    a: "Nebudeme a partneři taky ne. Podepisují etický kodex, který jim na našich akcích zakazuje prodej i sbírání kontaktů na studenty.",
   },
   {
-    q: "Je mi 15. Můžu se zapojit?",
-    a: "Jasně. Hra má Junior režim pro deváťáky a na Summitu je Junior zóna. Na konferenci potřebuješ souhlas rodičů, nebo přijedeš se školou.",
+    q: "Je mi patnáct. Můžu přijít?",
+    a: "Můžeš. Ve hře je režim Junior a na Summitu Junior zóna. Na Summit potřebuješ souhlas rodičů, nebo přijeď se školou.",
   },
   {
     q: "Jak se dostanu na Summit?",
-    a: "Se školou, přes ligu minihry, přes soutěž I4F Challenge, nebo přes otevřenou registraci. Kapacita je 300 míst.",
+    a: "Přijede tvoje třída, vyhrajete ligu ve hře, postoupíte v soutěži I4F Challenge, nebo se přihlásíš v registraci. Míst je 300.",
   },
 ];

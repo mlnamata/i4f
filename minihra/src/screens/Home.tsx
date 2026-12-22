@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "../components/Logo";
 import { classExists } from "../lib/api";
@@ -16,51 +15,53 @@ const MODES = [
     mode: "standard" as const,
     title: "Standard",
     who: "Střední a vysoká škola",
-    text: "Plat, nájem, dluhy a investice. Deset let po rocích.",
-    className: "bg-lime text-ink",
+    text: "Je ti osmnáct. Deset let řešíš výplatu, nájem, dluhy a investice.",
+    className: "bg-orange text-ink",
   },
   {
     mode: "junior" as const,
     title: "Junior",
     who: "Devátá třída",
-    text: "Kapesné, brigáda a jeden velký cíl. Rok po měsících.",
-    className: "bg-bg text-ink",
+    text: "Máš kapesné, v létě brigádu a rok na to našetřit si na velkou věc.",
+    className: "bg-paper text-ink",
   },
 ];
 
 export function Home({ saved, onContinue, onMode }: Props) {
   return (
-    <div className="on-dark flex min-h-dvh flex-col bg-ink text-bg">
+    <div className="on-green flex min-h-dvh flex-col bg-green text-paper">
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 py-6 sm:px-6">
         <Logo />
-        <h1 className="mt-14 text-6xl font-extrabold leading-[1.05] tracking-tight sm:mt-20 sm:text-8xl">
-          Prvních 10&nbsp;let
+        <h1 className="mt-10 text-[clamp(4.5rem,24vw,10.5rem)] leading-[0.85] sm:mt-14">
+          Prvních
+          <br />
+          10&nbsp;let
         </h1>
-        <p className="mt-4 max-w-md text-lg">
-          Hra o penězích, ve které můžeš chybovat. Na rozdíl od života.
+        <p className="mt-6 max-w-md text-xl leading-snug">
+          Každý rok rozdělíš výplatu a pak se něco stane. Na konci uvidíš, kolik ti zůstalo a co tě
+          stálo nejvíc.
         </p>
 
         {saved && (
-          <button type="button" className="btn btn-outline mt-8 self-start" onClick={onContinue}>
+          <button type="button" className="btn btn-line mt-8 self-start" onClick={onContinue}>
             Pokračovat v rozehrané hře
           </button>
         )}
 
-        <h2 className="mt-10 text-xl font-bold">Vyber si režim</h2>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+        <h2 className="sr-only">Režim hry</h2>
+        <ul className="mt-8 space-y-2">
           {MODES.map((m) => (
             <li key={m.mode}>
               <button
                 type="button"
                 onClick={() => onMode(m.mode)}
-                className={`flex h-full w-full flex-col rounded-card p-5 text-left ${m.className}`}
+                className={`w-full rounded p-5 text-left transition-colors duration-150 hover:bg-ink hover:text-paper ${m.className}`}
               >
-                <span className="flex w-full items-center justify-between font-display text-2xl font-extrabold">
-                  {m.title}
-                  <ArrowRight aria-hidden strokeWidth={1.5} />
+                <span className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <span className="tight text-3xl leading-tight">{m.title}</span>
+                  <span className="font-bold">{m.who}</span>
                 </span>
-                <span className="font-semibold">{m.who}</span>
-                <span className="mt-2">{m.text}</span>
+                <span className="mt-1 block">{m.text}</span>
               </button>
             </li>
           ))}
@@ -68,7 +69,7 @@ export function Home({ saved, onContinue, onMode }: Props) {
 
         {hasBackend && <ClassForm />}
 
-        <footer className="mt-auto space-y-3 pt-12 text-sm text-border">
+        <footer className="mt-auto space-y-3 pt-12 small">
           <p>
             Hra používá fiktivní produkty a zjednodušený model. Nejde o investiční doporučení. Výnosy
             z minulosti nezaručují výnosy v budoucnu.
@@ -89,7 +90,7 @@ export function Home({ saved, onContinue, onMode }: Props) {
 
 function FooterLink({ href, children }: { href: string; children: string }) {
   return (
-    <a href={href} className="inline-flex min-h-11 items-center underline underline-offset-4">
+    <a href={href} className="inline-flex min-h-11 items-center link">
       {children}
     </a>
   );
@@ -108,7 +109,7 @@ function ClassForm() {
         Hraješ za třídu <strong>{joined.code}</strong> jako {joined.nickname}.{" "}
         <button
           type="button"
-          className="min-h-11 underline underline-offset-4"
+          className="min-h-11 link"
           onClick={() => {
             saveClass(null);
             setJoined(null);
@@ -138,10 +139,10 @@ function ClassForm() {
   }
 
   const field =
-    "mt-1 h-12 w-full rounded-field border border-muted bg-surface px-4 text-base text-ink";
+    "mt-1 h-12 w-full rounded border-2 border-ink bg-paper px-3 text-base text-ink";
   return (
     <details className="mt-6">
-      <summary className="flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">
+      <summary className="flex min-h-11 cursor-pointer items-center font-bold link">
         Mám kód třídy
       </summary>
       <form
@@ -152,7 +153,7 @@ function ClassForm() {
           void join();
         }}
       >
-        <label className="text-sm font-medium">
+        <label className="font-bold">
           Kód třídy
           <input
             className={`${field} uppercase tracking-widest`}
@@ -162,7 +163,7 @@ function ClassForm() {
             onChange={(e) => setCode(e.target.value)}
           />
         </label>
-        <label className="text-sm font-medium">
+        <label className="font-bold">
           Přezdívka (ne celé jméno)
           <input
             className={field}
@@ -175,7 +176,7 @@ function ClassForm() {
         <p role="alert" className="empty:hidden sm:col-span-2">
           {error}
         </p>
-        <button type="submit" disabled={busy} className="btn btn-outline sm:justify-self-start">
+        <button type="submit" disabled={busy} className="btn btn-line sm:justify-self-start">
           Připojit se ke třídě
         </button>
       </form>

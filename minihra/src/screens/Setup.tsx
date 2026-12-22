@@ -20,7 +20,7 @@ function SetupHeader({ onBack }: { onBack: () => void }) {
   return (
     <div className="flex items-center justify-between">
       <Logo />
-      <button type="button" className="min-h-11 px-2 underline underline-offset-4" onClick={onBack}>
+      <button type="button" className="min-h-11 px-2 link" onClick={onBack}>
         Zpět
       </button>
     </div>
@@ -83,12 +83,12 @@ export function StandardSetupScreen(props: {
               detail: `${kc(STANDARD.housing[h])} měsíčně`,
             }))}
           />
-          <p aria-live="polite" className="rounded-card bg-ink px-5 py-4 text-bg">
+          <p aria-live="polite" className="bg-mist px-5 py-4">
             {left >= 0
               ? `Po bydlení a jídle, dopravě a mobilu (${kc(livingCost)}) ti první rok zbyde ${kc(left)} měsíčně.`
               : `Pozor: s jídlem, dopravou a mobilem (${kc(livingCost)}) ti první rok bude chybět ${kc(-left)} měsíčně. Co chybí, si půjčuješ s úrokem 25 % ročně.`}
           </p>
-          <button type="submit" className="btn btn-primary w-full sm:w-auto">
+          <button type="submit" className="btn btn-main w-full sm:w-auto">
             Začít první rok
           </button>
         </form>
@@ -138,7 +138,7 @@ export function JuniorSetupScreen(props: {
               { value: "prasatko", label: "Prasátko", detail: "peníze doma, bez úroku" },
             ]}
           />
-          <button type="submit" className="btn btn-primary w-full sm:w-auto">
+          <button type="submit" className="btn btn-main w-full sm:w-auto">
             Začít v září
           </button>
         </form>

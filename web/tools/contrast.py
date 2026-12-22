@@ -5,33 +5,34 @@ Při změně palety uprav slovník COLORS a páry v PAIRS.
 """
 
 COLORS = {
-    "ink": "#0B1F1A",
-    "primary": "#127A5A",
-    "primary-hover": "#0E6249",
-    "lime": "#C6F432",
-    "bg": "#F6F8F5",
-    "surface": "#FFFFFF",
-    "muted": "#4A5A55",
-    "border": "#D9E0DC",
+    "orange": "#F79321",
+    "green": "#0F7364",
+    "pink": "#F2A9B8",
+    "ink": "#26174A",
+    "paper": "#FFFFFF",
+    "mist": "#F1EEF6",
+    "muted": "#5C5270",
+    "border": "#CFC7DC",
     "error": "#B42318",
-    "warning": "#B54708",
-    "white": "#FFFFFF",
 }
 
 # (text, pozadí)
 PAIRS = [
-    ("ink", "bg"),
-    ("muted", "bg"),
-    ("muted", "surface"),
-    ("white", "primary"),
-    ("white", "primary-hover"),
-    ("primary", "surface"),
-    ("primary", "bg"),
-    ("ink", "lime"),
-    ("lime", "ink"),
-    ("bg", "ink"),
-    ("error", "surface"),
-    ("warning", "surface"),
+    ("ink", "paper"),
+    ("ink", "mist"),
+    ("ink", "orange"),
+    ("ink", "pink"),
+    ("ink", "border"),
+    ("muted", "paper"),
+    ("muted", "mist"),
+    ("paper", "ink"),
+    ("paper", "green"),
+    ("green", "paper"),
+    ("orange", "ink"),
+    ("pink", "ink"),
+    ("border", "ink"),
+    ("error", "paper"),
+    ("paper", "error"),
 ]
 
 
