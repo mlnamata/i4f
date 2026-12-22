@@ -46,8 +46,8 @@ export default function Game() {
         <div>
           <h2 className="h2">Jeden rok, jedno kolo</h2>
           <p className="lead mt-5">
-            Na začátku roku rozdělíš, co zbylo po nájmu a jídle. Pak přijde událost, třeba rozbitý
-            mobil nebo půjčka bez dokladů. Nakonec se pohne trh a připíšou se úroky.
+            Na začátku roku rozdělíš, co zbylo po nájmu a jídle. Pak přijde událost, třeba rozbitý mobil nebo
+            půjčka bez dokladů. Nakonec se pohne trh a připíšou se úroky.
           </p>
           <p className="mt-4">
             Po desátém roce dostaneš skóre od 0 do 100. Skládá se z rezervy, investic, jmění, dluhů a
@@ -81,9 +81,8 @@ export default function Game() {
           <h2 className="h2">Učíte? Hra vyplní jednu hodinu.</h2>
           <div>
             <p className="lead">
-              Napíšete na tabuli kód třídy, žáci hrají na mobilech a vy pak vidíte souhrn za celou
-              třídu. Jména ani přezdívky se vám nezobrazí. V metodice najdete časový plán a otázky do
-              diskuze.
+              Napíšete na tabuli kód třídy, žáci hrají na mobilech a vy pak vidíte souhrn za celou třídu.
+              Jména ani přezdívky se vám nezobrazí. V metodice najdete časový plán a otázky do diskuze.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
               <a href={LESSON_PLAN} className="btn btn-main">

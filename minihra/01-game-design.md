@@ -68,6 +68,20 @@ U událostí s výdajem: pokud rezerva nestačí, chybějící část jde automa
 - Zábava ≥ 15 % ročního příjmu: +6 za rok · 5–15 %: +2 · pod 5 %: −8.
 - Události ji mění podle tabulky výše.
 
+### Upřesnění pravidel (platí pro engine)
+
+- **Dělení peněz:** hráč nastavuje zábavu a investice v procentech volných peněz po 5 %, zbytek jde do rezervy. Procenta zůstávají i na další rok.
+- **Pořadí plateb:** bydlení a běžný život, splátky, půjčka bez dokladů, dluh z nouze, penzijko a teprve potom volné peníze.
+- **Příjem nestačí:** chybějící část zaplatí rezerva. Když nestačí ani ta, vznikne dluh z nouze s úrokem 25 %.
+- **Mobil na splátky:** 10 800 Kč se strhne následující rok, další úrok už nenabíhá.
+- **Propad trhu** přijde jen v roce, kdy je trh ve scénáři v minusu, a nikdy v prvním roce. Trh se pohne nejdřív, hráč pak prodá vše, drží, nebo přikoupí za 20 000 Kč z rezervy.
+- **Nová práce** (+20 % příjmu, +4 000 Kč měsíčně za bydlení) platí od dalšího roku.
+- **Penzijko:** ročně 12 000 Kč od hráče a 12 000 Kč od zaměstnavatele, výnos 3 %. Počítá se mezi investice i do jmění. V roce, kdy na něj nezbývá, se přeskočí.
+- Nová práce ani penzijko nepřijdou v posledním roce, protože by se nestihly projevit.
+- Částky událostí nerostou s inflací.
+- Každá událost má vlastní náhodu odvozenou ze `seed`, takže jedna volba nezmění výsledek ostatních.
+- **Výhled na 30 let** je v dnešních cenách. ETF v něm roste průměrným tempem scénáře po započtení propadů, to je nižší než prostý průměr v tabulce výše.
+
 ## 3. Skóre „Finanční zdraví“ (0–100)
 
 | Složka | Body | Výpočet |
@@ -92,6 +106,24 @@ U událostí s výdajem: pokud rezerva nestačí, chybějící část jde automa
 
 Pořadí odpovídá tomu, co má hra učit. Cesta přes VŠ vychází v 10letém horizontu hůř, protože se zatím nestihla vrátit. Proto obrazovka výsledků ukáže i **projekci na 30 let**, kde vyšší příjem VŠ cestu dožene. Při ladění parametrů vždy znovu spusť simulaci.
 
+**Celá hra s událostmi** (`npm run simulace -w minihra`, 1 000 her na styl, hlídá ji i test `minihra/tests/balance.test.ts`):
+
+| Styl hraní | Průměrné skóre | Většina her |
+| --- | --- | --- |
+| Vyvážený | 95 | 91–98 |
+| Vyvážený, VŠ u rodičů | 90 | 88–92 |
+| Panikář | 88 | 80–96 |
+| Vyvážený, VŠ ve spolubydlení | 84 | 81–86 |
+| Asketa | 80 | 79–80 |
+| Jen spořicí účet | 77 | 75–78 |
+| Naletí na každý podvod a půjčku | 69 | 68–70 |
+| Všechno do ETF, bez rezervy | 64 | 60–68 |
+| Utrácí vše za zábavu | 46 | 37–60 |
+
+Sloupec „Většina her“ je rozmezí od 10. do 90. percentilu.
+
+**Co se nám na vyvážení nelíbí:** kdo naletí na každý podvod, ale jinak hospodaří dobře, skončí lépe než ten, kdo nemá rezervu. A panikář ztrácí málo, protože propad přijde jen v některých hrách. Rozhodneme po testu s třídami v červnu 2027, jestli zvýšit ztráty u podvodů.
+
 **Hodnocení:** 85–100 Finanční ninja · 70–84 Na dobré cestě · 50–69 Ještě to chce trénink · pod 50 Restart doporučen.
 
 ## 4. Obrazovka výsledků
@@ -108,7 +140,22 @@ Pořadí odpovídá tomu, co má hra učit. Cesta přes VŠ vychází v 10letém
 - **Cíl:** našetřit 12 000 Kč na vlastní věc (kolo, mobil, výlet – hráč si vybere).
 - **Události:** nákup ve hře za 499 Kč, ztracená peněženka (−300 Kč), dárek k narozeninám (+2 000 Kč), SMS s výhrou (phishing), kamarád chce půjčit 500 Kč, sleva „jen dnes“ na mikinu.
 - **Skóre:** cíl splněn (50 b.), zbylá rezerva (20 b.), žádný dluh u rodičů (20 b.), spokojenost (10 b.).
-- Bez registrace a bez investic do akcií. Místo toho jednoduché „prasátko vs. spořicí účet“.
+- Bez registrace a bez investic do akcií. Místo toho si hráč na začátku vybere prasátko (0 %) nebo spořicí účet (3 % ročně, připisuje se měsíčně).
+
+**Upřesnění pravidel:**
+
+- Hra začíná v září. Hráč dělí peníze jedním posuvníkem mezi útratu a odkládání.
+- Událostí je šest, přicházejí v sudých měsících v náhodném pořadí. Skin 499 Kč, mikina 899 Kč, dárek 2 000 Kč, výhra v SMS stojí 1 000 Kč. Kdo po ztrátě peněženky kartu nezablokuje, přijde místo 300 Kč o 800 Kč. Kamarád vrátí půjčených 500 Kč v 60 % her.
+- Co hráči chybí, půjčí rodiče bez úroku. Dluh se splatí sám z dalších peněz.
+- Spokojenost: útrata aspoň 20 % příjmu +3 za měsíc, 5–20 % beze změny, pod 5 % −5.
+- Skóre za cíl roste poměrně podle toho, kolik peněz hráč má. Rezerva navíc se počítá do 2 000 Kč, body za dluh u rodičů zmizí při 1 000 Kč.
+
+| Styl hraní | Průměrné skóre | Většina her |
+| --- | --- | --- |
+| Rozumný | 100 | 100–100 |
+| Skrblík | 90 | 90–90 |
+| Půl na půl | 64 | 63–65 |
+| Utrácí vše | 18 | 9–29 |
 
 ## 6. Liga a učitelský panel
 
@@ -128,33 +175,29 @@ Pořadí odpovídá tomu, co má hra učit. Cesta přes VŠ vychází v 10letém
 | Analytika | anonymní: počet her, dokončení, průměrné skóre, nejčastější volby u událostí |
 | Testy | Vitest pro `engine/` (výpočty, skóre); simulace strategií jako test vyváženosti |
 
-**Struktura `engine/`:**
+**Struktura:**
 
 ```
-engine/
-  params.ts        # všechny konstanty z tohoto dokumentu na jednom místě
-  scenarios.ts     # výnosy ETF A/B/C
-  events.ts        # 12 událostí: text, volby, efekty
-  state.ts         # typ GameState
-  step.ts          # applyAllocation, applyEvent, endOfYear
-  score.ts         # Finanční zdraví 0–100
-  rng.ts           # deterministický generátor (seed)
+minihra/
+  engine/          # pravidla: params, scenarios, events, draw, step, score, junior, insights, mistakes, replay
+  src/             # obrazovky a komponenty
+  tests/           # pravidla, vyváženost, rozdělování peněz
+  e2e/             # průchod celou hrou v prohlížeči, klávesnice, přístupnost
+  tools/           # simulace.py (zjednodušený model), simulace.ts (celá hra)
 ```
+
+Server má vlastní kopii enginu, po změně pravidel ji obnoví `npm run sync:engine`.
 
 ## 8. MVP (6–8 týdnů)
 
-- [ ] Režim Standard, 10 kol, 8 z 12 událostí
-- [ ] Skóre a obrazovka výsledků (bez projekce na 30 let)
-- [ ] Kód třídy a jednoduchý učitelský přehled
-- [ ] Uložení výsledku přes Edge Function
+- [x] Režim Standard, 10 kol, všech 12 událostí
+- [x] Skóre a obrazovka výsledků, včetně výhledu na 30 let
+- [x] Kód třídy, učitelský přehled a liga (kód hotový, čeká na Supabase projekt)
+- [x] Uložení výsledku přes Edge Function (kód hotový, čeká na Supabase projekt)
+- [x] Režim Junior a sdílení výsledku
 - [ ] Texty zkontrolované odborným garantem
 - [ ] Otestováno s 1–2 třídami v červnu 2027, před spuštěním na podzim
 
-Fáze 2: Junior režim, liga, projekce na 30 let, sdílení výsledku, zbylé události.
+## 9. Metodika pro učitele
 
-## 9. Metodika pro učitele (osnova PDF, 1 vyučovací hodina)
-
-1. **Úvod (5 min):** Kolik stojí měsíc života po maturitě? Odhady žáků na tabuli.
-2. **Hra (20 min):** každý hraje sám v mobilu, kód třídy na tabuli.
-3. **Rozbor (15 min):** učitel ukáže výsledky třídy. Otázky: Kdo měl rezervu? Kdo prodal při propadu a proč? Kdo vzal půjčku bez dokladů?
-4. **Pravidla do života (5 min):** rezerva 3–6 měsíců, RPSN, investovat dlouhodobě a rozložit riziko, ověřovat rady ze sítí, užít si i část peněz.
+Hotová metodika na jednu vyučovací hodinu je v [02-metodika-pro-ucitele.md](02-metodika-pro-ucitele.md), PDF pro učitele generuje `npm run pdf -w web`.

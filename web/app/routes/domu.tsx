@@ -45,9 +45,8 @@ export default function Home() {
           </h1>
           <div className="mt-6 grid gap-6 md:mt-10 md:grid-cols-[3fr_2fr] md:items-end">
             <p className="lead max-w-2xl">
-              Jsme studenti a učíme studenty zacházet s penězi. Připravujeme workshopy do škol,
-              hru o prvních deseti letech s výplatou a na podzim 2027 konferenci s řediteli bank, fondů
-              a firem.
+              Jsme studenti a učíme studenty zacházet s penězi. Připravujeme workshopy do škol, hru o prvních
+              deseti letech s výplatou a na podzim 2027 konferenci s řediteli bank, fondů a firem.
             </p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3 md:justify-self-end">
               <PlayLink className="btn btn-main">Zahrát si hru</PlayLink>
@@ -110,9 +109,8 @@ export default function Home() {
           <div>
             <h2 className="h2">Každý rok se něco stane</h2>
             <p className="lead mt-5 max-w-lg">
-              Ve hře Prvních 10 let ti je osmnáct a každý rok se něco stane. Tady máš ukázku z
-              dvanácti událostí. Celá hra zabere asi čtvrt hodiny a na konci uvidíš, které rozhodnutí
-              tě stálo nejvíc.
+              Ve hře Prvních 10 let ti je osmnáct a každý rok se něco stane. Tady máš ukázku z dvanácti
+              událostí. Celá hra zabere asi čtvrt hodiny a na konci uvidíš, které rozhodnutí tě stálo nejvíc.
             </p>
             <PlayLink className="btn btn-main mt-8">Zahrát si celou hru</PlayLink>
           </div>
@@ -125,13 +123,11 @@ export default function Home() {
       <section className="on-dark bg-ink text-paper">
         <div className="wrap py-14 md:py-20">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
-            <h2 className="h2">
-              U stolu sedí šest studentů a jeden ředitel. Máte patnáct minut.
-            </h2>
+            <h2 className="h2">U stolu sedí šest studentů a jeden ředitel. Máte patnáct minut.</h2>
             <div className="lg:justify-self-end">
               <p className="lead max-w-md">
-                Speed-mentoring je hlavní část I4F Summitu. Čekáme 300 studentů a 20 lidí z vedení
-                bank, fondů a velkých firem.
+                Speed-mentoring je hlavní část I4F Summitu. Čekáme 300 studentů a 20 lidí z vedení bank, fondů
+                a velkých firem.
               </p>
               <div className="mt-4">
                 <SummitFacts />
@@ -160,8 +156,8 @@ export default function Home() {
         <div className="self-start border-t-[12px] border-orange pt-6">
           <h2 className="h3">Hledáme první partnery</h2>
           <p className="mt-3">
-            Potřebujeme peníze na sál a jídlo, lidi z vedení na jeden den a zadání pro soutěž. Partner
-            od nás dostane setkání se studenty, kteří si zrovna vybírají první banku, školu a práci.
+            Potřebujeme peníze na sál a jídlo, lidi z vedení na jeden den a zadání pro soutěž. Partner od nás
+            dostane setkání se studenty, kteří si zrovna vybírají první banku, školu a práci.
           </p>
           <Link to="/partneri" className="link mt-4 inline-flex min-h-11 items-center font-bold">
             Co nabízíme partnerům
@@ -195,7 +191,17 @@ function Lesson() {
   );
 }
 
-const BLOCK_COLORS = ["bg-border", "bg-pink", "bg-paper", "bg-green text-paper", "bg-border", "bg-orange", "bg-pink", "bg-paper", "bg-border"];
+const BLOCK_COLORS = [
+  "bg-border",
+  "bg-pink",
+  "bg-paper",
+  "bg-green text-paper",
+  "bg-border",
+  "bg-orange",
+  "bg-pink",
+  "bg-paper",
+  "bg-border",
+];
 
 /** Den Summitu jako pásek od 9 do 17 hodin, šířka bloku odpovídá délce. */
 function DayStrip() {

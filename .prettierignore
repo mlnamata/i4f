@@ -1,0 +1,12 @@
+node_modules
+build
+dist
+.react-router
+test-results
+playwright-report
+package-lock.json
+*.md
+web/public
+minihra/public
+web/supabase/functions/_shared/engine
+deno.lock

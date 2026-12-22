@@ -1,10 +1,9 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const heading = (page: Page) => page.getByRole("heading", { level: 2 });
+const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 const noOverflow = async (page: Page) =>
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
-  ).toBeLessThanOrEqual(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
 async function playStandardYear(page: Page, last: boolean) {
   await page.getByRole("button", { name: /Rozdělit peníze|Pokračovat/ }).click();
@@ -68,4 +67,25 @@ test("hra jde ovládat jen klávesnicí", async ({ page }) => {
   await expect(heading(page)).toBeFocused();
   await page.getByRole("slider", { name: "Zábava" }).press("ArrowRight");
   await expect(page.getByRole("slider", { name: "Rezerva" })).toHaveValue("35");
+});
+
+test("obrazovky hry nemají chyby přístupnosti", async ({ page }) => {
+  const check = async (name: string) => {
+    // Animace příchodu obrazovky by jinak zkreslila měření kontrastu.
+    await page.waitForTimeout(400);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map((v) => `${name}, ${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+  };
+  await page.goto("/");
+  await check("úvod");
+  await page.getByRole("button", { name: /Standard/ }).click();
+  await check("výběr");
+  await page.getByRole("button", { name: "Začít první rok" }).click();
+  await check("rozdělení");
+  await page.getByRole("button", { name: "Rozdělit peníze" }).click();
+  await check("událost");
+  await page.locator("main li button:enabled").first().click();
+  await check("výsledek události");
+  await page.getByRole("button", { name: "Uzavřít rok" }).click();
+  await check("konec roku");
 });

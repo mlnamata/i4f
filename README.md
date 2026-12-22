@@ -13,19 +13,57 @@ Hlavní cílovka: 3.–4. ročník SŠ a VŠ. Vstupní brána: 9. třídy ZŠ.
 | [`docs/01-projektove-podklady.md`](docs/01-projektove-podklady.md) | celý projekt: problém v číslech, cílovky, aktivity, minihra, konference, partneři, konkurence, tým, harmonogram, rozpočet, KPI, rizika, další kroky |
 | [`docs/02-partnersky-one-pager.md`](docs/02-partnersky-one-pager.md) | jednostránková nabídka pro partnery (podklad pro PDF) |
 | [`docs/03-sablony-e-mailu.md`](docs/03-sablony-e-mailu.md) | e-maily pro partnery, lídry, školy, follow-up |
+| [`docs/04-scenar-workshopu.md`](docs/04-scenar-workshopu.md) | scénář workshopu na 90 a 45 minut, aktivity k sedmi tématům, pravidla pro lektora |
+| [`docs/05-test-znalosti.md`](docs/05-test-znalosti.md) | pět otázek před workshopem a po něm, s řešením |
+| [`docs/06-eticky-kodex-partnera.md`](docs/06-eticky-kodex-partnera.md) | kodex k podpisu pro partnery |
+| [`docs/07-souhlasy.md`](docs/07-souhlasy.md) | souhlas zákonného zástupce a souhlas s focením |
+| [`docs/pdf/`](docs/pdf) | dokumenty 02 a 04 až 07 v PDF k tisku |
 | [`web/01-brief-a-struktura-webu.md`](web/01-brief-a-struktura-webu.md) | cíle webu, mapa stránek, obsah sekcí, formuláře, fáze, co dodat |
-| [`web/02-texty-webu.md`](web/02-texty-webu.md) | hotové texty všech stránek včetně meta tagů |
-| [`web/03-design-brief.md`](web/03-design-brief.md) | vizuální identita: barvy (ověřené kontrasty), typografie, komponenty, logo, fotky, tokeny pro Tailwind |
+| [`web/02-texty-webu.md`](web/02-texty-webu.md) | texty všech stránek, vypsané z hotového webu |
+| [`web/03-design-brief.md`](web/03-design-brief.md) | vizuální identita: barvy, písmo, komponenty, logo a seznam, co nedělat |
 | [`web/04-technicka-specifikace.md`](web/04-technicka-specifikace.md) | stack, struktura projektu, formuláře, GDPR, SEO, výkon, bezpečnost, akceptační kritéria |
 | [`web/05-sablony.md`](web/05-sablony.md) | rešerše šablon pro web a Summit: licence, technologie, doporučení |
-| [`web/supabase/migrations/`](web/supabase/migrations) | databázové schéma pro Supabase (formuláře, minihra, liga) – otestované na Postgres 16 |
-| [`web/tools/contrast.py`](web/tools/contrast.py) | výpočet kontrastu barev podle WCAG |
-| [`minihra/01-game-design.md`](minihra/01-game-design.md) | herní návrh minihry: pravidla, události, skóre, Junior režim, liga, metodika |
-| [`minihra/tools/simulace.py`](minihra/tools/simulace.py) | simulace vyváženosti skóre pro různé styly hraní |
+| [`web/app/`](web/app) | hotový web: stránky, komponenty, texty |
+| [`web/design/`](web/design) | barvy, písma a společné styly pro web i hru |
+| [`web/supabase/`](web/supabase) | databáze a serverové funkce: formuláře, newsletter, výsledky hry, liga |
+| [`web/tools/`](web/tools) | kontrast barev, logo, zmenšení písma |
+| [`minihra/01-game-design.md`](minihra/01-game-design.md) | herní návrh: pravidla, události, skóre, Junior režim, liga |
+| [`minihra/02-metodika-pro-ucitele.md`](minihra/02-metodika-pro-ucitele.md) | metodika na jednu vyučovací hodinu ([PDF](web/public/materialy/metodika-prvnich-10-let.pdf)) |
+| [`minihra/engine/`](minihra/engine), [`minihra/src/`](minihra/src) | hotová hra: pravidla a obrazovky |
+| [`minihra/tools/`](minihra/tools) | simulace vyváženosti skóre |
 
 Živá verze projektového dokumentu (s grafem harmonogramu): https://claude.ai/artifact/UiGw8P3hrQK6o96wk6mtGF
 
+## Jak to spustit
+
+Potřebuješ Node 22 nebo novější.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev:web
+```
+
+```bash
+npm run dev:hra
+```
+
+| Příkaz | Co udělá |
+| --- | --- |
+| `npm run check` | lint, typy, testy a sestavení, pustit před každým pushem |
+| `npm run e2e -w web`, `npm run e2e -w minihra` | testy v prohlížeči (před webem spusť `npm run build -w web`) |
+| `npm run test:db -w web` | testy databáze, potřebuje běžící Postgres |
+| `npm run sync:engine` | po změně pravidel zkopíruje engine pro server |
+| `npm run texty -w web`, `npm run pdf -w web`, `npm run og -w web` | vygeneruje přehled textů, PDF a náhledy pro sdílení |
+| `npm run chybi -w web` | vypíše údaje, které před spuštěním chybí |
+
+Nasazení krok za krokem je v [technické specifikaci](web/04-technicka-specifikace.md#11-spuštění-krok-za-krokem).
+
 ## Stav a nejbližší kroky
+
+Web, hra i serverová část jsou naprogramované a otestované na počítači. Nasazené zatím nejsou, chybí doména a účty u Supabase, Vercelu, Cloudflare a Brevo.
 
 Spuštění projektu: **září nebo říjen 2027** (přesný termín zatím otevřený).
 
@@ -35,11 +73,13 @@ Spuštění projektu: **září nebo říjen 2027** (přesný termín zatím ote
 - [ ] One-pager deseti partnerům – do 31. 3. 2027
 - [ ] Založení spolku – do 30. 6. 2027
 - [ ] Test hry a workshopu s 1–2 třídami – červen 2027
-- [ ] Web a MVP minihry – do 31. 8. 2027
+- [x] Web a hra naprogramované
+- [ ] Nasazení webu a hry, doplnění údajů – do 31. 8. 2027
 
 ## Konvence
 
 - Vše česky. Údaje, které zatím chybí, jsou označené `[DOPLNIT]`.
 - Každé číslo o světě má zdroj (odkaz). Odhady jsou jako odhady označené.
 - Čísla v rozpočtu a partnerských balíčcích jsou návrh – měnit na jednom místě a pak upravit odkazující soubory.
+- Texty webu se mění v `web/app/`, ne ve `web/02-texty-webu.md`.
 - Při změně barev spusť `python3 web/tools/contrast.py`, při změně pravidel hry `python3 minihra/tools/simulace.py`.

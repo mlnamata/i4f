@@ -154,7 +154,12 @@ function Allocate(props: {
         <Strip
           label="Roční příjem"
           segments={[
-            { key: "costs", label: "Výdaje", value: Math.min(b.housing + b.living, b.income), className: SEGMENT.costs },
+            {
+              key: "costs",
+              label: "Výdaje",
+              value: Math.min(b.housing + b.living, b.income),
+              className: SEGMENT.costs,
+            },
             { key: "payments", label: "Splátky", value: b.payments, className: SEGMENT.payments },
             { key: "pension", label: "Penzijko", value: b.pension, className: SEGMENT.pension },
             { key: "fun", label: "Zábava", value: split.fun, className: SEGMENT.fun },

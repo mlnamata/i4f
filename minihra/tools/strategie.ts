@@ -22,10 +22,7 @@ const withChoice =
   (s) =>
     overrides[currentEvent(s).id] ?? SENSIBLE[currentEvent(s).id];
 
-export const STANDARD_STYLES: Record<
-  string,
-  { career: Career; housing: Housing; player: Player }
-> = {
+export const STANDARD_STYLES: Record<string, { career: Career; housing: Housing; player: Player }> = {
   vyvazeny: { career: "prace", housing: "spolubydleni", player: balancedPlayer },
   vyvazenyVs: { career: "vs", housing: "spolubydleni", player: balancedPlayer },
   vyvazenyVsRodice: { career: "vs", housing: "rodice", player: balancedPlayer },

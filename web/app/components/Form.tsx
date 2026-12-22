@@ -106,7 +106,9 @@ export function Form({ form, fields, consent, submit, success }: Props) {
       {fields.map((f) => {
         const fieldId = `${id}-${f.name}`;
         const error = errors[f.name];
-        const described = [f.hint && `${fieldId}-hint`, error && `${fieldId}-error`].filter(Boolean).join(" ");
+        const described = [f.hint && `${fieldId}-hint`, error && `${fieldId}-error`]
+          .filter(Boolean)
+          .join(" ");
         const shared = {
           id: fieldId,
           name: f.name,
@@ -137,7 +139,11 @@ export function Form({ form, fields, consent, submit, success }: Props) {
 
         if (f.type === "radio")
           return (
-            <fieldset key={f.name} className={f.wide ? "sm:col-span-2" : ""} aria-describedby={described || undefined}>
+            <fieldset
+              key={f.name}
+              className={f.wide ? "sm:col-span-2" : ""}
+              aria-describedby={described || undefined}
+            >
               <legend className="font-bold">{label}</legend>
               <div className="mt-1 flex flex-wrap gap-x-6">
                 {f.options!.map((o) => (

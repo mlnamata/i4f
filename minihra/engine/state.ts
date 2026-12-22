@@ -87,7 +87,6 @@ export function pay(s: GameState, amount: number): GameState {
     ...s,
     reserve: s.reserve - fromReserve,
     debt: s.debt + missing,
-    happiness:
-      missing > 0 ? clampHappiness(s.happiness + STANDARD.shortfallHappiness) : s.happiness,
+    happiness: missing > 0 ? clampHappiness(s.happiness + STANDARD.shortfallHappiness) : s.happiness,
   };
 }

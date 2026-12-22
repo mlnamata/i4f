@@ -2,14 +2,7 @@ import { STANDARD } from "./params.ts";
 import { averageReturn } from "./scenarios.ts";
 import { currentEvent, splitFree } from "./step.ts";
 import { autoPlay, balancedPlayer, replayStandard, type Player, type StandardLog } from "./replay.ts";
-import {
-  inflationAt,
-  monthlyCosts,
-  monthlyIncome,
-  netWorth,
-  totalDebt,
-  type GameState,
-} from "./state.ts";
+import { inflationAt, monthlyCosts, monthlyIncome, netWorth, totalDebt, type GameState } from "./state.ts";
 
 export interface Insight {
   /** Rok hry 1–10, null = rozhodnutí za celou hru */
@@ -94,8 +87,7 @@ export function balancedHistory(log: StandardLog): number[] {
  * způsob dělení peněz jako ve hře, ETF roste průměrným tempem scénáře.
  */
 export function projection(end: GameState, log: StandardLog): number {
-  const mean = (key: "fun" | "invest") =>
-    log.years.reduce((sum, y) => sum + y[key], 0) / log.years.length;
+  const mean = (key: "fun" | "invest") => log.years.reduce((sum, y) => sum + y[key], 0) / log.years.length;
   const share = { fun: mean("fun"), invest: mean("invest") };
   const etfRate = averageReturn(end.scenario);
   let { reserve, etf, pension } = end;
@@ -121,7 +113,5 @@ export function projection(end: GameState, log: StandardLog): number {
     pension *= 1 + STANDARD.pensionRate;
     debt *= 1 + STANDARD.debtRate;
   }
-  return Math.round(
-    (reserve + etf + pension - debt) / inflationAt(STANDARD.projectionYears),
-  );
+  return Math.round((reserve + etf + pension - debt) / inflationAt(STANDARD.projectionYears));
 }

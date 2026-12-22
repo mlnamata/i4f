@@ -72,8 +72,8 @@ export default function Partners() {
             <p>Obsah workshopů a hry můžete připomínkovat. Schvaluje ho odborný garant.</p>
             <p>Z každého oboru zveme víc firem, exkluzivitu na celý obor nedáváme.</p>
             <p>
-              Díky těmhle pravidlům nás školy pustí do tříd. Po akci od nás dostanete zprávu s počty
-              studentů a s výsledky testu před workshopem a po něm.
+              Díky těmhle pravidlům nás školy pustí do tříd. Po akci od nás dostanete zprávu s počty studentů
+              a s výsledky testu před workshopem a po něm.
             </p>
           </div>
         </div>

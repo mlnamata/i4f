@@ -18,8 +18,7 @@ export function decade(funShare: number, investShare: number) {
     monthly = (PAY.housing + PAY.living) * (1 + STANDARD.inflation) ** y;
     const income = PAY.salary * (1 + STANDARD.careers.prace.growth) ** y;
     const free = (income - monthly) * 12;
-    reserve =
-      (reserve + (free * (100 - funShare - investShare)) / 100) * (1 + STANDARD.savingsRate);
+    reserve = (reserve + (free * (100 - funShare - investShare)) / 100) * (1 + STANDARD.savingsRate);
     etf = (etf + (free * investShare) / 100) * (1 + SCENARIOS.A[y]);
   }
   return { worth: Math.round((reserve + etf) / 1000) * 1000, reserveMonths: reserve / monthly };
@@ -27,8 +26,7 @@ export function decade(funShare: number, investShare: number) {
 
 export function verdict(funShare: number, investShare: number): string {
   const { reserveMonths } = decade(funShare, investShare);
-  if ((funShare / 100) * FREE < PAY.salary * STANDARD.fun.low)
-    return "Deset let bez zábavy vydrží málokdo.";
+  if ((funShare / 100) * FREE < PAY.salary * STANDARD.fun.low) return "Deset let bez zábavy vydrží málokdo.";
   if (reserveMonths < 3) return "Stačí rozbitý mobil a půjčuješ si.";
   if (investShare === 0) return "Úrok ze spořicího účtu ti celý sní inflace.";
   if (funShare > 60) return "Většinu výplaty přitom utratíš hned.";

@@ -16,7 +16,7 @@ export const PAGES = {
     og: "domu",
     title: "Invest4Future – finance pro studenty, hra a konference",
     description:
-      "Studentský projekt, který učí mladé hospodařit s penězi. Workshopy zdarma, minihra „Prvních 10 let“ a konference s řediteli bank a firem.",
+      "Studenti učí studenty zacházet s penězi. Workshopy zdarma, hra Prvních 10 let a na podzim 2027 konference s řediteli bank a firem.",
     headline: "Tvoje peníze. Tvoje budoucnost.",
   },
   hra: {
@@ -24,8 +24,8 @@ export const PAGES = {
     og: "hra",
     title: "Minihra Prvních 10 let – Invest4Future",
     description:
-      "Prožij prvních deset let dospělého života za deset minut. Rozpočet, spoření, investice a nástrahy. Zdarma, v mobilu, bez instalace.",
-    headline: "10 minut. 10 let života.",
+      "Je ti osmnáct a přišla první výplata. Rozděl ji, přežij deset let událostí a zjisti, kolik ti zůstane. Zdarma, v mobilu, bez instalace.",
+    headline: "Prvních 10 let",
   },
   summit: {
     path: "/summit",
@@ -41,15 +41,15 @@ export const PAGES = {
     title: "Workshopy finanční gramotnosti zdarma – I4F pro školy",
     description:
       "Praktické workshopy pro 9. třídy ZŠ, SŠ i VŠ. Rozpočet, investování, dluhy, podvody na sítích. Zdarma, bez prodeje, s minihrou pro celou třídu.",
-    headline: "Workshopy financí zdarma",
+    headline: "Hodina o penězích, kterou k vám přivezeme",
   },
   partneri: {
     path: "/partneri",
     og: "partneri",
     title: "Partnerství s Invest4Future – podpořte finanční vzdělání",
     description:
-      "Podpořte studentský projekt finančního vzdělávání. Kontakt s generací, která si vybírá první banku a zaměstnavatele. Bez prodeje.",
-    headline: "Buďte u toho, když se rozhoduje",
+      "Podpořte I4F penězi, časem lidí z vedení nebo sálem. Potkáte studenty, kteří si vybírají první banku a práci. Bez prodeje.",
+    headline: "Potkejte studenty dřív, než si vyberou banku a práci",
   },
   zapojSe: {
     path: "/zapoj-se",

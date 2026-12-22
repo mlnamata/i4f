@@ -25,8 +25,7 @@ describe("junior", () => {
     while (s.phase !== "done") {
       incomes.push(s.income);
       s = allocateMonth(s, 0);
-      if (s.phase === "event")
-        s = applyJuniorEvent(s, JUNIOR_EVENTS[s.events[s.month]!].choices[0].id).state;
+      if (s.phase === "event") s = applyJuniorEvent(s, JUNIOR_EVENTS[s.events[s.month]!].choices[0].id).state;
       s = endOfMonth(s);
     }
     expect(incomes).toEqual([...Array(10).fill(1_000), 4_000, 4_000]);

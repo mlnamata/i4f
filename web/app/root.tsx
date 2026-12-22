@@ -47,7 +47,10 @@ export function Layout({ children }: { children: ReactNode }) {
 export default function App() {
   return (
     <>
-      <a href="#obsah" className="btn btn-main absolute left-4 top-2 z-20 -translate-y-24 focus:translate-y-0">
+      <a
+        href="#obsah"
+        className="btn btn-main absolute left-4 top-2 z-20 -translate-y-24 focus:translate-y-0"
+      >
         Přeskočit na obsah
       </a>
       <Header />

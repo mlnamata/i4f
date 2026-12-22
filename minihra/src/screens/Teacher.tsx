@@ -75,8 +75,8 @@ function Login() {
   return (
     <Step title="Hra pro vaši třídu">
       <p className="mt-3 max-w-prose">
-        Vytvoříte kód třídy, žáci ho zadají ve hře a vy uvidíte souhrnné výsledky. Jména ani přezdívky
-        žáků neuvidíte.
+        Vytvoříte kód třídy, žáci ho zadají ve hře a vy uvidíte souhrnné výsledky. Jména ani přezdívky žáků
+        neuvidíte.
       </p>
       <form
         className="mt-6 max-w-md space-y-4"
@@ -205,10 +205,10 @@ function ClassCard({ klass }: { klass: Klass }) {
 
   return (
     <article className="border-t-2 border-ink pt-5">
-      <h3 className="text-2xl">
+      <h2 className="text-2xl">
         {klass.school_name}
         {klass.grade && `, ${klass.grade}`}
-      </h3>
+      </h2>
       <p className="mt-4 small text-muted">Kód pro žáky</p>
       <p className="tight text-5xl font-extrabold tracking-widest">{klass.code}</p>
       {failed && <p className="mt-4 text-error">Výsledky se nepodařilo načíst.</p>}
@@ -235,7 +235,7 @@ function ClassCard({ klass }: { klass: Klass }) {
           </dl>
           {data.mistakes.length > 0 && (
             <>
-              <h4 className="mt-6 font-bold">O čem si promluvit</h4>
+              <h3 className="mt-6 font-bold">O čem si promluvit</h3>
               <ul className="mt-2 space-y-1">
                 {data.mistakes.map((m) => {
                   const label = choiceLabel(m.event, m.choice);

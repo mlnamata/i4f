@@ -47,7 +47,12 @@ export default function NewsletterAction() {
           </p>
         )}
         {ready && token && hasForms && state !== "done" && (
-          <button type="button" className="btn btn-main" disabled={state === "busy"} onClick={() => void confirm()}>
+          <button
+            type="button"
+            className="btn btn-main"
+            disabled={state === "busy"}
+            onClick={() => void confirm()}
+          >
             {text.button}
           </button>
         )}

@@ -19,10 +19,7 @@ export const STANDARD = {
   careers: {
     prace: { salary: 26_000, growth: 0.04, studyYears: 0, studySalary: 0 },
     vs: { salary: 36_000, growth: 0.05, studyYears: 3, studySalary: 12_000 },
-  } satisfies Record<
-    Career,
-    { salary: number; growth: number; studyYears: number; studySalary: number }
-  >,
+  } satisfies Record<Career, { salary: number; growth: number; studyYears: number; studySalary: number }>,
   reserveTargetMonths: 6,
   startHappiness: 60,
   /** Zaměstnavatel přidá stejnou částku. */

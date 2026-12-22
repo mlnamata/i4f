@@ -101,12 +101,12 @@ Všechny formuláře: ochrana proti spamu (honeypot + limit odeslání), srozumi
 ## 7. Co je potřeba dodat (checklist)
 
 - [ ] Doména (invest4future.cz nebo i4f.cz – ověřit dostupnost) a e-mail (např. ahoj@…)
-- [ ] Logo (wordmark I4F) ve SVG, světlá a tmavá verze, favicon
+- [x] Logo ve SVG, světlá, tmavá a jednobarevná verze, favicon
 - [ ] Fotky týmu a studentů (s písemným souhlasem; u nezletilých souhlas zákonného zástupce)
 - [ ] Datum a místo Summitu
 - [ ] Jména a fotky lídrů (až po potvrzení a jejich souhlasu)
 - [ ] Loga partnerů (po podpisu smlouvy)
-- [ ] Metodika k minihře (PDF) pro učitele
-- [ ] Partnerský one-pager jako PDF (zdroj: [docs/02-partnersky-one-pager.md](../docs/02-partnersky-one-pager.md))
+- [x] Metodika k minihře (PDF) pro učitele
+- [ ] Partnerský one-pager: PDF je v `docs/pdf/`, chybí potvrdit ceny a doplnit kontakt
 - [ ] Údaje spolku (název, IČO, sídlo) do patičky a zásad GDPR – po zápisu do rejstříku
 - [ ] Odkazy na Instagram, TikTok, LinkedIn

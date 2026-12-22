@@ -1,12 +1,6 @@
 // Simulace plného enginu: tisíc náhodných her pro každý styl hraní.
 // Použití: npm run simulace -w minihra
-import {
-  averageScore,
-  JUNIOR_STYLES,
-  playJunior,
-  playStandard,
-  STANDARD_STYLES,
-} from "./strategie.ts";
+import { averageScore, JUNIOR_STYLES, playJunior, playStandard, STANDARD_STYLES } from "./strategie.ts";
 
 const N = 1000;
 

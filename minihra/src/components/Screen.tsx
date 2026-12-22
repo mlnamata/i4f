@@ -12,13 +12,9 @@ export function Step({ title, children }: { title: string; children: ReactNode }
   }, []);
   return (
     <section className="rise">
-      <h2
-        ref={heading}
-        tabIndex={-1}
-        className="text-[2.25rem] leading-none outline-none sm:text-5xl"
-      >
+      <h1 ref={heading} tabIndex={-1} className="text-[2.25rem] leading-none outline-none sm:text-5xl">
         {title}
-      </h2>
+      </h1>
       {children}
     </section>
   );

@@ -1,22 +1,18 @@
 # Invest4Future (I4F) – nabídka partnerství
 
-*Podklad pro jednostránkové PDF. Ceny jsou návrh – před rozesláním potvrdit.*
+Podklad pro PDF na jednu stranu. Ceny jsou návrh, před rozesláním je potvrďte. `[DOPLNIT: potvrzené ceny]`
 
----
+Jsme studenti a učíme studenty zacházet s penězi. Připravujeme workshopy do škol, hru „Prvních 10 let“ a na podzim 2027 **I4F Summit**, konferenci pro 300 studentů a 20 lidí z vedení bank, fondů a velkých firem.
 
-## Tvoje peníze. Tvoje budoucnost.
+### Proč je to potřeba
 
-**Invest4Future je studentský projekt, který učí mladé lidi hospodařit s penězi a propojuje je s lidmi, kteří o penězích rozhodují.** Workshopy ve školách, online minihra „Prvních 10 let“ a vrchol roku: **I4F Summit 2027** – konference pro 300 studentů a 20 lídrů z bank, investičních fondů a velkých firem.
-
-### Proč to dává smysl
-
-- **15 %** patnáctiletých nedosahuje základní úrovně finanční gramotnosti (PISA 2022).
-- **Jen 30 %** mladých správně odpoví na tři základní otázky o penězích (Ipsos pro Nadaci ČS, 2024).
-- **3 ze 4** mladých říkají, že se škola financím nevěnuje dost. Jako nejužitečnější formát výuky uvádějí **lidi z praxe**.
+- **15 %** patnáctiletých nemá ani základní finanční gramotnost (PISA 2022).
+- **30 %** lidí od 15 do 25 let odpoví správně na tři základní otázky o penězích (Ipsos pro Nadaci ČS, 2024).
+- **Asi 3/4** z nich říkají, že se škola penězům nevěnuje dost. Nejvíc by jim pomohli **lidé z praxe**.
 
 ### Koho oslovíme
 
-Studenty **3. a 4. ročníků SŠ a vysokoškoláky** – generaci, která si právě vybírá první banku, obor a zaměstnavatele. Doplňkově žáky 9. tříd ZŠ.
+Hlavně studenty **3. a 4. ročníků SŠ a vysokoškoláky**, kteří si právě vybírají první banku, obor a zaměstnavatele. K tomu žáky 9. tříd.
 
 **Cíle 2027:** 15 škol · 1 500 studentů na workshopech · 3 000 odehraných her · 300 účastníků Summitu.
 
@@ -38,7 +34,7 @@ Vítáme i **věcné partnery** (prostory, catering, tisk, technika) a **mediál
 
 ### Etický kodex
 
-Na akcích I4F partneři **neprodávají finanční produkty a nezískávají kontakty na studenty**. Obsah je nezávislý – partner ho může připomínkovat, ne schvalovat. Žádný partner nemá exkluzivitu na celý obor. Díky tomu nám školy věří – a díky tomu má vaše přítomnost hodnotu.
+Partneři na akcích I4F **neprodávají finanční produkty a nezískávají kontakty na studenty**. Obsah můžou připomínkovat, schvaluje ho odborný garant. Z každého oboru zveme víc firem. Bez těchhle pravidel by nás školy do tříd nepustily.
 
 ### Kontakt
 

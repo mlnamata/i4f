@@ -18,9 +18,9 @@ export default function About() {
         <div className="lead max-w-prose space-y-5">
           {site.founderStory && <p>{site.founderStory}</p>}
           <p>
-            Když se mladých zeptáte, co by jim s penězi nejvíc pomohlo, chtějí lidi z praxe, skutečné
-            příběhy a možnost si věci vyzkoušet. Podle toho jsme I4F poskládali: workshopy vedou
-            studenti, hra nechá každého udělat chyby nanečisto a na Summitu se dá zeptat přímo šéfů.
+            Když se mladých zeptáte, co by jim s penězi nejvíc pomohlo, chtějí lidi z praxe, skutečné příběhy
+            a možnost si věci vyzkoušet. Podle toho jsme I4F poskládali: workshopy vedou studenti, hra nechá
+            každého udělat chyby nanečisto a na Summitu se dá zeptat přímo šéfů.
           </p>
           <p>
             Projekt začíná v roce 2027. Do roku 2030 chceme, aby nás znal každý student v Česku, kterého
@@ -75,8 +75,8 @@ export default function About() {
           </p>
         ) : (
           <p className="lead max-w-prose">
-            Zakládáme spolek s transparentním účtem, aby partneři i školy viděli každou platbu. Název,
-            IČO a odkaz na účet tu budou hned po zápisu do rejstříku.
+            Zakládáme spolek s transparentním účtem, aby partneři i školy viděli každou platbu. Název, IČO a
+            odkaz na účet tu budou hned po zápisu do rejstříku.
           </p>
         )}
       </section>

@@ -1,0 +1,6 @@
+{
+  "imports": {
+    "zod/mini": "npm:zod@^4.0.0/mini",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@^2.121.0"
+  }
+}

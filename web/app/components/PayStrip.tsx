@@ -97,7 +97,12 @@ export function PayStrip() {
           <span className="tnum block truncate font-bold">{kc(FREE)}</span>
         </div>
       </div>
-      <svg aria-hidden viewBox="0 0 100 10" preserveAspectRatio="none" className="block h-10 w-full fill-border md:h-14">
+      <svg
+        aria-hidden
+        viewBox="0 0 100 10"
+        preserveAspectRatio="none"
+        className="block h-10 w-full fill-border md:h-14"
+      >
         <path d={`M${share(PAY.housing + PAY.living)},0 L100,0 L100,10 L0,10 Z`} />
       </svg>
       <div ref={track} className="relative flex h-36 select-none overflow-hidden md:h-52">
@@ -109,12 +114,12 @@ export function PayStrip() {
       </div>
       <div className="mt-6 grid gap-x-12 gap-y-3 md:grid-cols-2">
         <p aria-live="polite" className="lead">
-          Po deseti letech máš <strong className="tnum whitespace-nowrap">{kc(worth)}</strong>, z toho
-          rezervu na {months}. {verdict(fun, invest)}
+          Po deseti letech máš <strong className="tnum whitespace-nowrap">{kc(worth)}</strong>, z toho rezervu
+          na {months}. {verdict(fun, invest)}
         </p>
         <p className="small max-w-prose text-muted">
-          Táhni za předěly mezi barvami. Počítáme podle pravidel naší hry, s vymyšleným trhem a bez
-          nečekaných výdajů. Nejde o investiční doporučení.
+          Táhni za předěly mezi barvami. Počítáme podle pravidel naší hry, s vymyšleným trhem a bez nečekaných
+          výdajů. Nejde o investiční doporučení.
         </p>
       </div>
     </div>
@@ -127,9 +132,7 @@ function Part({ label, share, className }: { label: string; share: number; class
       {share >= 15 && (
         <div className="px-2.5 py-3 leading-tight md:px-5 md:py-4">
           <span className="block truncate md:text-xl">{label}</span>
-          <span className="tight tnum block truncate text-2xl md:text-5xl">
-            {kc((FREE * share) / 100)}
-          </span>
+          <span className="tight tnum block truncate text-2xl md:text-5xl">{kc((FREE * share) / 100)}</span>
         </div>
       )}
     </div>

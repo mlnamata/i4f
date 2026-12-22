@@ -10,7 +10,7 @@ Pravidla psaní: studentům tykáme, učitelům a partnerům vykáme. Píšeme k
 
 *Adresa: /*\
 *Titulek: Invest4Future – finance pro studenty, hra a konference*\
-*Popis: Studentský projekt, který učí mladé hospodařit s penězi. Workshopy zdarma, minihra „Prvních 10 let“ a konference s řediteli bank a firem.*
+*Popis: Studenti učí studenty zacházet s penězi. Workshopy zdarma, hra Prvních 10 let a na podzim 2027 konference s řediteli bank a firem.*
 
 Jsme studenti a učíme studenty zacházet s penězi. Připravujeme workshopy do škol, hru o prvních deseti letech s výplatou a na podzim 2027 konferenci s řediteli bank, fondů a firem.
 
@@ -108,7 +108,7 @@ Podrobnosti: zásady ochrany osobních údajů
 
 *Adresa: /hra*\
 *Titulek: Minihra Prvních 10 let – Invest4Future*\
-*Popis: Prožij prvních deset let dospělého života za deset minut. Rozpočet, spoření, investice a nástrahy. Zdarma, v mobilu, bez instalace.*
+*Popis: Je ti osmnáct a přišla první výplata. Rozděl ji, přežij deset let událostí a zjisti, kolik ti zůstane. Zdarma, v mobilu, bez instalace.*
 
 Je ti osmnáct a přišla první výplata. Rozděl ji, přežij deset let událostí a zjisti, kolik ti zůstane.
 
@@ -327,7 +327,7 @@ Podrobnosti: zásady ochrany osobních údajů
 
 *Adresa: /partneri*\
 *Titulek: Partnerství s Invest4Future – podpořte finanční vzdělání*\
-*Popis: Podpořte studentský projekt finančního vzdělávání. Kontakt s generací, která si vybírá první banku a zaměstnavatele. Bez prodeje.*
+*Popis: Podpořte I4F penězi, časem lidí z vedení nebo sálem. Potkáte studenty, kteří si vybírají první banku a práci. Bez prodeje.*
 
 Třeťáci, čtvrťáci a vysokoškoláci právě teď řeší první účet, první smlouvu a první nájem. I4F vás s nimi posadí k jednomu stolu.
 

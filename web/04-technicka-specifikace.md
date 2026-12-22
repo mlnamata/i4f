@@ -10,7 +10,7 @@ Specifikace pro web `invest4future.cz` [DOPLNIT doménu] a sdílený backend s m
 | Routing a předrenderování | React Router v7 (framework mode, `ssr: false` + `prerender`) | každá stránka je statické HTML → dobré SEO a rychlost bez serveru |
 | Backend | Supabase (Postgres, Edge Functions, Auth jen pro admin a učitele) | formuláře, liga minihry, učitelské účty |
 | Region dat | Supabase EU (Frankfurt) | GDPR |
-| E-maily | transakční e-mailová služba s EU daty (např. Resend nebo Brevo) přes Edge Function | potvrzení formulářů, double opt-in |
+| E-maily | Brevo (data v EU) přes Edge Function | potvrzení formulářů, double opt-in |
 | Ochrana proti spamu | honeypot pole + Cloudflare Turnstile | bez otravných captcha obrázků |
 | Analytika | bez cookies (Plausible nebo Vercel Web Analytics) | není potřeba cookie lišta |
 | Písma | Archivo, zmenšené na češtinu v `web/design/fonts/` | žádné volání na Google, 42 kB |
@@ -23,35 +23,17 @@ Specifikace pro web `invest4future.cz` [DOPLNIT doménu] a sdílený backend s m
 web/
   app/
     routes/              # jedna stránka = jeden soubor
-      _index.tsx         # /
-      hra.tsx            # /hra
-      summit.tsx         # /summit
-      skoly.tsx          # /skoly
-      partneri.tsx       # /partneri
-      zapoj-se.tsx       # /zapoj-se
-      o-projektu.tsx     # /o-projektu
-      kontakt.tsx        # /kontakt
-      ochrana-osobnich-udaju.tsx
-      $.tsx              # 404
-    components/          # Button, Card, StatCard, Faq, Countdown, Form/*, Footer…
-    content/             # texty a data stránek (ts soubory), ne natvrdo v komponentách
-      home.ts
-      modules.ts         # moduly workshopů – jediný zdroj pro web i PDF
-      faq.ts
-      stats.ts           # čísla + zdroje (URL) pro sekci „Problém v číslech“
-    lib/
-      submit.ts          # volání Edge Function submit-form
-      seo.ts             # meta tagy, OG, JSON-LD
-  public/
-    og/                  # OG obrázky 1200×630 pro každou stránku
-    robots.txt
+    components/
+    content/             # texty a data: site (kontakty, tým), modules, program, faq, stats, pages
+    lib/                 # odesílání formulářů, SEO, výpočet výplaty
+  design/                # barvy, písma a společné styly, používá je i hra
+  public/                # logo, náhledy pro sdílení, materiály v PDF
+  scripts/               # úpravy po sestavení, náhledy, PDF, texty, kontrola chybějících údajů
   supabase/
-    schema.sql           # = ../schema.sql
-    functions/
-      submit-form/       # ověří Turnstile, zvaliduje, uloží, pošle e-mail
-      confirm-newsletter/
-  react-router.config.ts
-  tailwind.config.ts
+    migrations/          # databáze
+    functions/           # submit-form, confirm-newsletter, submit-game a společné _shared
+    tests/               # testy databáze
+  tests/  e2e/           # testy funkcí a webu v prohlížeči
 ```
 
 Texty jsou v `content/`, aby je mohl upravit i neprogramátor přes GitHub bez zásahu do komponent.
@@ -90,7 +72,7 @@ Všechny formuláře posílají data na **jednu Edge Function `submit-form`**. P
 5. Pošle potvrzení odesílateli a upozornění týmu.
 6. Vrátí `{ ok: true }` nebo `{ ok: false, error: "srozumitelná česká hláška" }`.
 
-**Newsletter = double opt-in:** po odeslání přijde e-mail s odkazem `/.../confirm-newsletter?token=…`. Odběr platí až po kliknutí (`confirmed_at`). Každý e-mail má odkaz na odhlášení.
+**Newsletter = double opt-in:** po odeslání přijde e-mail s odkazem na stránku `/newsletter?token=…&akce=potvrdit`. Odběr platí až po kliknutí na tlačítko na té stránce (`confirmed_at`), aby ho nepotvrdil antivirový program, který odkazy v e-mailech otevírá. Každý e-mail má odkaz na odhlášení.
 
 **Tabulky** (detail v [`init.sql`](supabase/migrations/20270101000000_init.sql)):
 
@@ -102,7 +84,8 @@ Všechny formuláře posílají data na **jednu Edge Function `submit-form`**. P
 | `volunteers` | jméno, e-mail, škola, role, 18+ | do konce ročníku + 1 rok |
 | `summit_registrations` | účastník, škola, 18+, souhlas zákonného zástupce, souhlas s focením | 6 měsíců po akci, pak jen anonymní statistika |
 | `contact_messages` | zprávy z kontaktního formuláře | 1 rok |
-| `classes`, `game_results` | minihra (kód třídy, přezdívka, skóre) | výsledky 2 roky, pak agregace |
+| `classes`, `game_results` | minihra (kód třídy, přezdívka, skóre, rozhodnutí) | výsledky 2 roky, pak agregace |
+| `rate_limits` | otisk IP adresy kvůli limitům | nejvýš 1 den |
 
 Mazání po uplynutí lhůty: naplánovaná úloha (Supabase `pg_cron`) jednou týdně.
 
@@ -137,7 +120,7 @@ Shrnutí pro vývoj. Nejde o právní radu – texty zásad nechat před spušt�
 
 ## 8. Bezpečnost
 
-- Hlavičky přes `vercel.json`: `Content-Security-Policy` (povolit jen vlastní doménu, Supabase, Turnstile, analytiku), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
+- `Content-Security-Policy` vkládá do každé stránky `scripts/postbuild.mjs` (vlastní doména, Supabase, Turnstile), u hry je ve `vercel.json`. Ostatní hlavičky jsou ve `vercel.json`: `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
 - Service role klíč Supabase jen v Edge Functions, nikdy ve frontendu ani v repu. Tajné hodnoty v proměnných prostředí Vercel a Supabase.
 - Zapnuté RLS na všech tabulkách, ověřit přes Supabase Advisors před spuštěním.
 - Admin přístup (tým) přes Supabase Auth s magic linkem, role uložená v tabulce `admins`.
@@ -152,7 +135,13 @@ Shrnutí pro vývoj. Nejde o právní radu – texty zásad nechat před spušt�
 | `SUPABASE_SERVICE_ROLE_KEY` | Edge Functions | **tajná** |
 | `TURNSTILE_SECRET_KEY` | Edge Functions | **tajná** |
 | `EMAIL_API_KEY` | Edge Functions | **tajná** |
+| `EMAIL_FROM` | Edge Functions | odesílatel s ověřenou doménou |
 | `TEAM_NOTIFY_EMAIL` | Edge Functions | kam chodí upozornění |
+| `ALLOWED_ORIGINS` | Edge Functions | adresy webu a hry oddělené čárkou |
+| `HASH_SALT` | Edge Functions | **tajná**, náhodný text pro otisky IP adres |
+| `VITE_SITE_URL`, `VITE_GAME_URL`, `VITE_WEB_URL` | frontend | adresy webu a hry |
+
+Vzory jsou v `web/.env.example`, `web/supabase/.env.example` a `minihra/.env.example`.
 
 ## 10. Vývojový postup
 
@@ -160,7 +149,17 @@ Shrnutí pro vývoj. Nejde o právní radu – texty zásad nechat před spušt�
 - GitHub Actions při každém pushi: `lint`, `typecheck`, `test`, `build`.
 - Playwright smoke test: všechny stránky vrátí 200, formulář workshopu jde odeslat (s testovacím Turnstile klíčem), 404 funguje.
 
-## 11. Akceptační kritéria MVP (do 31. 8. 2027)
+## 11. Spuštění krok za krokem
+
+1. **Supabase:** nový projekt v regionu Frankfurt. Ve složce `web`: `npx supabase link`, `npx supabase db push`, `npx supabase secrets set --env-file supabase/.env`, `npx supabase functions deploy`.
+2. **Přihlášení učitelů:** v Supabase nastavit vlastní SMTP (Brevo) a povolit adresu hry v Auth → URL Configuration.
+3. **Mazání dat:** zapnout `pg_cron` a spustit příkazy na konci migrace.
+4. **Turnstile:** web v Cloudflare, klíče podle tabulky výše.
+5. **Brevo:** ověřit doménu odesílatele (SPF, DKIM).
+6. **Vercel:** dva projekty ze stejného repozitáře, Root Directory `web` a `minihra`, proměnné podle vzorů.
+7. **Kontrola:** `npm run chybi -w web` vypíše, co ještě chybí. Odeslat každý formulář a dohrát jednu hru s kódem třídy.
+
+## 12. Akceptační kritéria MVP (do 31. 8. 2027)
 
 - [ ] Stránky Domů, Hra, Pro školy, Pro partnery, O projektu, Kontakt, Ochrana osobních údajů, 404
 - [ ] Formuláře: newsletter (double opt-in), objednávka workshopu, partnerská poptávka, kontakt – data v Supabase, e-mail týmu odchází

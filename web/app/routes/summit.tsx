@@ -27,7 +27,10 @@ export const meta = () =>
 const WAYS = [
   { title: "Se školou", text: "Učitel přihlásí skupinu a přijede s vámi." },
   { title: "Přes ligu minihry", text: "Nejlepší třídy z týdenních žebříčků dostanou místa přednostně." },
-  { title: "Přes I4F Challenge", text: "Týmové zadání od partnera. Čtyři finálové týmy prezentují na pódiu." },
+  {
+    title: "Přes I4F Challenge",
+    text: "Týmové zadání od partnera. Čtyři finálové týmy prezentují na pódiu.",
+  },
   { title: "Otevřená registrace", text: "Zbylá místa rozdáme podle pořadí přihlášení." },
 ];
 
@@ -50,8 +53,8 @@ export default function Summit() {
           <div>
             <h2 className="h2">Program</h2>
             <p className="mt-5">
-              Zveme hlavně třeťáky a čtvrťáky ze středních škol a vysokoškoláky. Deváťáci mají vlastní
-              Junior zónu s hrou.
+              Zveme hlavně třeťáky a čtvrťáky ze středních škol a vysokoškoláky. Deváťáci mají vlastní Junior
+              zónu s hrou.
             </p>
             <p className="small mt-4 text-muted">
               Je to návrh. Časy a jména hostů potvrdíme, než otevřeme registraci.

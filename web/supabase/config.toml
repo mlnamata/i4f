@@ -1,0 +1,18 @@
+project_id = "i4f"
+
+[auth]
+site_url = "http://localhost:5174"
+additional_redirect_urls = ["http://localhost:5174/**"]
+
+# Funkce volá veřejný web bez přihlášení. Chrání je Turnstile, limity a kontrola dat.
+[functions.submit-form]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.confirm-newsletter]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.submit-game]
+verify_jwt = false
+import_map = "./functions/deno.json"

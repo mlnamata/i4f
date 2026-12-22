@@ -102,8 +102,7 @@ export const EVENTS: Record<EventId, GameEvent> = {
         hint: "12 × 900 Kč, strhne se příští rok",
         apply: (s) => ({
           state: { ...s, installments: s.installments + 10_800 },
-          message:
-            "Zaplatíš 12 × 900 Kč, tedy 10 800 Kč. Za stejný mobil je to o 2 800 Kč víc než hotově.",
+          message: "Zaplatíš 12 × 900 Kč, tedy 10 800 Kč. Za stejný mobil je to o 2 800 Kč víc než hotově.",
           tone: "bad",
         }),
       },
@@ -160,8 +159,7 @@ export const EVENTS: Record<EventId, GameEvent> = {
         hint: "nic se nemění",
         apply: (s) => ({
           state: s,
-          message:
-            "Kdo slibuje jistý zisk, většinou vydělává na tobě. Ověř si ho v seznamech ČNB.",
+          message: "Kdo slibuje jistý zisk, většinou vydělává na tobě. Ověř si ho v seznamech ČNB.",
           tone: "good",
         }),
       },
@@ -182,8 +180,7 @@ export const EVENTS: Record<EventId, GameEvent> = {
         blocked: (s) => (s.etf <= 0 ? "Nemáš co prodat" : null),
         apply: (s) => ({
           state: { ...s, reserve: s.reserve + s.etf, etf: 0 },
-          message:
-            "Ztráta je teď skutečná. Až trh poroste, tyhle peníze už u toho nebudou.",
+          message: "Ztráta je teď skutečná. Až trh poroste, tyhle peníze už u toho nebudou.",
           tone: "bad",
         }),
       },
@@ -207,8 +204,7 @@ export const EVENTS: Record<EventId, GameEvent> = {
         blocked: needsReserve(20_000),
         apply: (s) => ({
           state: { ...s, reserve: s.reserve - 20_000, etf: s.etf + 20_000 },
-          message:
-            "Kupuješ levněji než loni. Dává to smysl jen s penězi, které nebudeš pár let potřebovat.",
+          message: "Kupuješ levněji než loni. Dává to smysl jen s penězi, které nebudeš pár let potřebovat.",
           tone: "good",
         }),
       },
@@ -240,8 +236,7 @@ export const EVENTS: Record<EventId, GameEvent> = {
         hint: "nic se nemění",
         apply: (s) => ({
           state: s,
-          message:
-            "Zůstáváš, kde to znáš. Vyšší příjem by se ale sčítal každý další rok.",
+          message: "Zůstáváš, kde to znáš. Vyšší příjem by se ale sčítal každý další rok.",
           tone: "neutral",
         }),
       },
@@ -356,8 +351,7 @@ export const EVENTS: Record<EventId, GameEvent> = {
         hint: "stačí zadat kartu",
         apply: (s) => ({
           state: pay(s, 15_000),
-          message:
-            "Stránka byla falešná a z účtu zmizelo 15 000 Kč. Kartu hned zablokuj a volej do banky.",
+          message: "Stránka byla falešná a z účtu zmizelo 15 000 Kč. Kartu hned zablokuj a volej do banky.",
           tone: "bad",
         }),
       },
@@ -420,7 +414,11 @@ export const EVENTS: Record<EventId, GameEvent> = {
         label: "Jet",
         hint: "25 000 Kč z rezervy, spokojenost +15",
         apply: (s) => {
-          const out = expense(s, 25_000, "Zážitek na celý život a zaplacený předem. Peníze jsou i pro radost.");
+          const out = expense(
+            s,
+            25_000,
+            "Zážitek na celý život a zaplacený předem. Peníze jsou i pro radost.",
+          );
           return { ...out, state: mood(out.state, 15) };
         },
       },

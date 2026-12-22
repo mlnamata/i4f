@@ -5,18 +5,23 @@ import { AUDIENCES, GRADES, MODULE_KEYS, INTERESTS, ROLE_KEYS, TOPICS } from "./
 const REQUIRED = "Tohle pole potřebujeme vyplnit.";
 
 const text = (max: number, min = 1) =>
-  z.string(REQUIRED).check(
-    z.trim(),
-    z.minLength(min, min > 1 ? "Napište prosím aspoň dva znaky." : REQUIRED),
-    z.maxLength(max, `Text je moc dlouhý, vejde se sem ${max} znaků.`),
-  );
+  z
+    .string(REQUIRED)
+    .check(
+      z.trim(),
+      z.minLength(min, min > 1 ? "Napište prosím aspoň dva znaky." : REQUIRED),
+      z.maxLength(max, `Text je moc dlouhý, vejde se sem ${max} znaků.`),
+    );
 const optional = (max: number) =>
-  z.optional(
-    z.string().check(z.trim(), z.maxLength(max, `Text je moc dlouhý, vejde se sem ${max} znaků.`)),
-  );
+  z.optional(z.string().check(z.trim(), z.maxLength(max, `Text je moc dlouhý, vejde se sem ${max} znaků.`)));
 const email = z
   .string(REQUIRED)
-  .check(z.trim(), z.toLowerCase(), z.email("V e-mailu něco chybí."), z.maxLength(200, "E-mail je moc dlouhý."));
+  .check(
+    z.trim(),
+    z.toLowerCase(),
+    z.email("V e-mailu něco chybí."),
+    z.maxLength(200, "E-mail je moc dlouhý."),
+  );
 const pick = <const T extends readonly string[]>(values: T) => z.enum(values, "Vyberte jednu z možností.");
 const consent = z.literal(true, "Bez souhlasu formulář nemůžeme přijmout.");
 
@@ -30,7 +35,11 @@ export const SCHEMAS = {
     grade: pick(GRADES),
     student_count: z.coerce
       .number("Napište počet číslem.")
-      .check(z.int("Napište počet číslem."), z.gte(1, "Napište počet číslem."), z.lte(200, "Nejvýš 200 žáků na jeden workshop.")),
+      .check(
+        z.int("Napište počet číslem."),
+        z.gte(1, "Napište počet číslem."),
+        z.lte(200, "Nejvýš 200 žáků na jeden workshop."),
+      ),
     module: pick(MODULE_KEYS),
     preferred_date: optional(200),
     note: optional(2000),

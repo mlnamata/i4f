@@ -33,10 +33,7 @@ const PLACES: Record<Housing, string> = {
   najem: "Vlastní nájem",
 };
 
-export function StandardSetupScreen(props: {
-  onBack: () => void;
-  onStart: (setup: StandardSetup) => void;
-}) {
+export function StandardSetupScreen(props: { onBack: () => void; onStart: (setup: StandardSetup) => void }) {
   const [career, setCareer] = useState<Career>("prace");
   const [housing, setHousing] = useState<Housing>("spolubydleni");
   const { careers, livingCost } = STANDARD;
@@ -63,12 +60,12 @@ export function StandardSetupScreen(props: {
               {
                 value: "prace",
                 label: "Jdu pracovat",
-                detail: `${kc(careers.prace.salary)} čistého měsíčně, každý rok o 4 % víc`,
+                detail: `${kc(careers.prace.salary)} čistého měsíčně, každý rok o 4 % víc`,
               },
               {
                 value: "vs",
                 label: "Jdu na vysokou",
-                detail: `3 roky ${kc(careers.vs.studySalary)} z brigády, pak ${kc(careers.vs.salary)} a každý rok o 5 % víc`,
+                detail: `3 roky ${kc(careers.vs.studySalary)} z brigády, pak ${kc(careers.vs.salary)} a každý rok o 5 % víc`,
               },
             ]}
           />
@@ -97,18 +94,15 @@ export function StandardSetupScreen(props: {
   );
 }
 
-export function JuniorSetupScreen(props: {
-  onBack: () => void;
-  onStart: (setup: JuniorSetup) => void;
-}) {
+export function JuniorSetupScreen(props: { onBack: () => void; onStart: (setup: JuniorSetup) => void }) {
   const [goal, setGoal] = useState<Goal>("kolo");
   const [place, setPlace] = useState<SavingPlace>("ucet");
   return (
     <Page header={<SetupHeader onBack={props.onBack} />}>
       <Step title={`Na co si našetříš ${kc(JUNIOR.goal)}?`}>
         <p className="mt-3 max-w-prose text-lg">
-          Máš na to jeden školní rok. Kapesné je {kc(JUNIOR.allowance)} měsíčně, v červenci a srpnu
-          přibyde brigáda za {kc(JUNIOR.summerJob)}.
+          Máš na to jeden školní rok. Kapesné je {kc(JUNIOR.allowance)} měsíčně, v červenci a srpnu přibyde
+          brigáda za {kc(JUNIOR.summerJob)}.
         </p>
         <form
           className="mt-6 space-y-8"

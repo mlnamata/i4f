@@ -27,7 +27,11 @@ export function WealthChart({ mine, balanced }: { mine: number[]; balanced: numb
       <figcaption className="space-y-1">
         <span className="tnum block small text-muted">Na konci {shown + 1}. roku</span>
         <Key label="Ty" value={mine[shown]} dashed={false} />
-        <Key label="Vyváženě: nejdřív rezerva na 6 měsíců, zbytek pravidelně investovat" value={balanced[shown]} dashed />
+        <Key
+          label="Vyváženě: nejdřív rezerva na 6 měsíců, zbytek pravidelně investovat"
+          value={balanced[shown]}
+          dashed
+        />
       </figcaption>
       <svg
         viewBox={`0 0 ${W} ${H}`}
@@ -43,7 +47,13 @@ export function WealthChart({ mine, balanced }: { mine: number[]; balanced: numb
         )}
         <path d={path(balanced)} className="fill-none stroke-muted" strokeWidth={2} strokeDasharray="6 5" />
         <path d={path(mine)} className="fill-none stroke-green" strokeWidth={4} strokeLinejoin="round" />
-        <circle cx={x(shown)} cy={y(balanced[shown])} r={5} className="fill-muted stroke-paper" strokeWidth={2} />
+        <circle
+          cx={x(shown)}
+          cy={y(balanced[shown])}
+          r={5}
+          className="fill-muted stroke-paper"
+          strokeWidth={2}
+        />
         <circle cx={x(shown)} cy={y(mine[shown])} r={6} className="fill-green stroke-paper" strokeWidth={2} />
         <text x={PAD.left} y={H - 6} className="fill-muted text-[13px]">
           1. rok

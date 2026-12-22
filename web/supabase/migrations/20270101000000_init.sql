@@ -115,7 +115,8 @@ create table public.contact_messages (
   id         uuid primary key default gen_random_uuid(),
   full_name  text not null,
   email      text not null,
-  topic      text,
+  topic      text not null
+             check (topic in ('skoly', 'partneri', 'media', 'hra', 'jine')),
   message    text not null check (char_length(message) <= 5000),
   created_at timestamptz not null default now()
 );
@@ -142,12 +143,31 @@ create table public.game_results (
   reserve_months numeric(4, 1),                 -- rezerva v měsících výdajů
   debt           integer not null default 0,    -- Kč dluhu na konci hry
   happiness      integer check (happiness between 0 and 100),
-  decisions      jsonb,                         -- rozhodnutí po kolech (pro učitele a analýzu)
+  decisions      jsonb not null,                -- rozhodnutí po kolech, dají se znovu přehrát
+  mistakes       jsonb not null default '[]',   -- volby, které hráče stály peníze: [{event, choice}]
+  seed           bigint not null,
+  device_hash    text,                          -- otisk náhodného čísla zařízení, jen u her za třídu
+  counts_for_league boolean not null default false,
   game_version   text not null,
-  created_at     timestamptz not null default now()
+  created_at     timestamptz not null default now(),
+  -- stejnou hru nejde za třídu poslat dvakrát
+  unique (class_id, seed, mode)
 );
 
 create index game_results_class_created_idx on public.game_results (class_id, created_at);
+
+create index game_results_device_idx on public.game_results (device_hash, created_at)
+  where device_hash is not null;
+
+-- ---------------------------------------------------------------
+-- Omezení počtu požadavků (otisk IP adresy, maže se do dne)
+-- ---------------------------------------------------------------
+create table public.rate_limits (
+  key        text not null,
+  created_at timestamptz not null default now()
+);
+
+create index rate_limits_key_idx on public.rate_limits (key, created_at);
 
 -- ---------------------------------------------------------------
 -- Row Level Security
@@ -161,6 +181,7 @@ alter table public.summit_registrations   enable row level security;
 alter table public.contact_messages       enable row level security;
 alter table public.classes                enable row level security;
 alter table public.game_results           enable row level security;
+alter table public.rate_limits            enable row level security;
 
 -- Tým čte a upravuje formuláře
 create policy admin_all_newsletter on public.newsletter_subscribers
@@ -178,20 +199,135 @@ create policy admin_all_contact on public.contact_messages
 create policy admin_read_admins on public.admins
   for select to authenticated using (public.is_admin());
 
--- Učitel spravuje své třídy a vidí jejich výsledky
+-- Učitel vidí jen své třídy. Zakládá je přes create_class a výsledky čte přes class_overview,
+-- takže se k přezdívkám ani k jednotlivým hrám nedostane.
 create policy teacher_select_classes on public.classes
-  for select to authenticated using (teacher_user_id = auth.uid() or public.is_admin());
-create policy teacher_insert_classes on public.classes
-  for insert to authenticated with check (teacher_user_id = auth.uid());
-create policy teacher_select_results on public.game_results
-  for select to authenticated using (
-    public.is_admin()
-    or exists (
-      select 1 from public.classes c
-      where c.id = game_results.class_id and c.teacher_user_id = auth.uid()
-    )
-  );
+  for select to authenticated using (teacher_user_id = (select auth.uid()) or public.is_admin());
+create policy admin_read_results on public.game_results
+  for select to authenticated using (public.is_admin());
 -- Výsledky her zapisuje jen Edge Function (service role) po validaci.
+
+-- ---------------------------------------------------------------
+-- Funkce pro hru a učitele
+-- ---------------------------------------------------------------
+create or replace function public.class_exists(p_code text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (select 1 from public.classes where code = upper(trim(p_code)));
+$$;
+
+create or replace function public.create_class(p_school_name text, p_grade text)
+returns text
+language plpgsql
+volatile
+security definer
+set search_path = public, extensions
+as $$
+declare
+  -- bez znaků, které se na tabuli pletou (0/O, 1/I/L)
+  alphabet constant text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  new_code text;
+begin
+  if auth.uid() is null then
+    raise exception 'Přihlaste se.';
+  end if;
+  if char_length(trim(p_school_name)) not between 2 and 200
+     or char_length(trim(p_grade)) not between 1 and 20 then
+    raise exception 'Vyplňte školu a třídu.';
+  end if;
+  if (select count(*) from public.classes where teacher_user_id = auth.uid()) >= 50 then
+    raise exception 'Jeden učitel může mít nejvýš 50 tříd.';
+  end if;
+  loop
+    select string_agg(substr(alphabet, 1 + get_byte(b, i) % length(alphabet), 1), '')
+      into new_code
+      from (select gen_random_bytes(6) as b) r, generate_series(0, 5) as i;
+    begin
+      insert into public.classes (code, school_name, grade, teacher_user_id)
+      values (new_code, trim(p_school_name), trim(p_grade), auth.uid());
+      return new_code;
+    exception when unique_violation then
+      -- kód už existuje, zkusí se další
+    end;
+  end loop;
+end;
+$$;
+
+-- Souhrn za třídu, jen pro učitele, kterému třída patří. Bez přezdívek.
+create or replace function public.class_overview(p_class_id uuid)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if not exists (
+    select 1 from public.classes
+    where id = p_class_id and (teacher_user_id = auth.uid() or public.is_admin())
+  ) then
+    raise exception 'Třída nenalezena.';
+  end if;
+  return (
+    select jsonb_build_object(
+      'games', count(*),
+      'avg_score', round(avg(score), 1),
+      'bands', jsonb_build_array(
+        count(*) filter (where score < 50),
+        count(*) filter (where score between 50 and 69),
+        count(*) filter (where score between 70 and 84),
+        count(*) filter (where score >= 85)
+      ),
+      'mistakes', coalesce((
+        select jsonb_agg(m order by m.count desc, m.event)
+        from (
+          select e ->> 'event' as event, e ->> 'choice' as choice, count(*) as count
+          from public.game_results g, jsonb_array_elements(g.mistakes) e
+          where g.class_id = p_class_id
+          group by 1, 2
+          order by 3 desc, 1
+          limit 5
+        ) m
+      ), '[]'::jsonb)
+    )
+    from public.game_results
+    where class_id = p_class_id
+  );
+end;
+$$;
+
+-- Vrátí true, když je požadavek v limitu, a rovnou ho započítá.
+create or replace function public.allow_request(p_key text, p_max integer, p_minutes integer)
+returns boolean
+language plpgsql
+volatile
+security definer
+set search_path = public
+as $$
+begin
+  perform pg_advisory_xact_lock(hashtext(p_key));
+  delete from public.rate_limits where created_at < now() - interval '1 day';
+  if (select count(*) from public.rate_limits
+      where key = p_key and created_at > now() - make_interval(mins => p_minutes)) >= p_max then
+    return false;
+  end if;
+  insert into public.rate_limits (key) values (p_key);
+  return true;
+end;
+$$;
+
+revoke all on function public.class_exists(text) from public;
+grant execute on function public.class_exists(text) to anon, authenticated;
+revoke all on function public.create_class(text, text) from public, anon;
+grant execute on function public.create_class(text, text) to authenticated;
+revoke all on function public.class_overview(uuid) from public, anon;
+grant execute on function public.class_overview(uuid) to authenticated;
+revoke all on function public.allow_request(text, integer, integer) from public, anon, authenticated;
+grant execute on function public.allow_request(text, integer, integer) to service_role;
 
 -- ---------------------------------------------------------------
 -- Veřejný žebříček ligy (jen agregace, bez přezdívek a kódů tříd)
@@ -211,7 +347,8 @@ as $$
          round(avg(r.score), 1) as avg_score
   from public.game_results r
   join public.classes c on c.id = r.class_id
-  where r.created_at >= p_week_start
+  where r.counts_for_league
+    and r.created_at >= p_week_start
     and r.created_at <  p_week_start + 7
   group by c.id, c.school_name, c.grade
   having count(*) >= 10           -- do žebříčku jen třídy s aspoň 10 hrami
@@ -237,10 +374,12 @@ as $$
   delete from public.partner_leads      where created_at < now() - interval '3 years';
   delete from public.contact_messages   where created_at < now() - interval '1 year';
   delete from public.game_results       where created_at < now() - interval '2 years';
+  delete from public.rate_limits        where created_at < now() - interval '1 day';
   -- summit_registrations a volunteers mazat ručně po vyhodnocení ročníku (viz specifikace)
 $$;
 
 revoke all on function public.purge_expired_data() from public, anon, authenticated;
 
 -- Po zapnutí rozšíření pg_cron:
+-- select cron.schedule('i4f-limity', '30 3 * * *', $$delete from public.rate_limits where created_at < now() - interval '1 day';$$);
 -- select cron.schedule('i4f-purge', '0 3 * * 1', $$select public.purge_expired_data();$$);

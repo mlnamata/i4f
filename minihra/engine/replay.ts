@@ -44,8 +44,7 @@ export function autoPlay(setup: StandardSetup, player: Player): { state: GameSta
     s = applyAllocation(s, a);
     const event = currentEvent(s);
     const wanted = event.choices.find((c) => c.id === player.choose(s));
-    const choice =
-      wanted && !wanted.blocked?.(s) ? wanted : event.choices.find((c) => !c.blocked?.(s))!;
+    const choice = wanted && !wanted.blocked?.(s) ? wanted : event.choices.find((c) => !c.blocked?.(s))!;
     years.push({ fun: a.fun, invest: a.invest, choice: choice.id });
     s = endOfYear(applyEvent(s, choice.id).state);
   }

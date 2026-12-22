@@ -45,16 +45,15 @@ export default function Schools() {
           <div>
             <h2 className="h2">Co bude po objednávce</h2>
             <p className="lead mt-5">
-              Do pěti pracovních dnů se ozveme a domluvíme termín. Lektor přijede s připravenou
-              hodinou, žáci si na konci zahrají hru a vyplní krátký test. Souhrnné výsledky třídy vám
-              pošleme e-mailem.
+              Do pěti pracovních dnů se ozveme a domluvíme termín. Lektor přijede s připravenou hodinou, žáci
+              si na konci zahrají hru a vyplní krátký test. Souhrnné výsledky třídy vám pošleme e-mailem.
             </p>
           </div>
           <div>
             <h2 className="h2">Co budeme potřebovat</h2>
             <p className="lead mt-5">
-              Projektor a žáky s mobilem, nebo počítačovou učebnu. Na střední a vysoké si vyhraďte 90
-              minut, na základní 45.
+              Projektor a žáky s mobilem, nebo počítačovou učebnu. Na střední a vysoké si vyhraďte 90 minut,
+              na základní 45.
             </p>
             <a href={LESSON_PLAN} className="link mt-4 inline-flex min-h-11 items-center font-bold">
               Metodika ke hře (PDF)

@@ -38,8 +38,8 @@ export function Home({ saved, onContinue, onMode }: Props) {
           10&nbsp;let
         </h1>
         <p className="mt-6 max-w-md text-xl leading-snug">
-          Každý rok rozdělíš výplatu a pak se něco stane. Na konci uvidíš, kolik ti zůstalo a co tě
-          stálo nejvíc.
+          Každý rok rozdělíš výplatu a pak se něco stane. Na konci uvidíš, kolik ti zůstalo a co tě stálo
+          nejvíc.
         </p>
 
         {saved && (
@@ -71,8 +71,8 @@ export function Home({ saved, onContinue, onMode }: Props) {
 
         <footer className="mt-auto space-y-3 pt-12 small">
           <p>
-            Hra používá fiktivní produkty a zjednodušený model. Nejde o investiční doporučení. Výnosy
-            z minulosti nezaručují výnosy v budoucnu.
+            Hra používá fiktivní produkty a zjednodušený model. Nejde o investiční doporučení. Výnosy z
+            minulosti nezaručují výnosy v budoucnu.
           </p>
           <p className="flex flex-wrap gap-x-6">
             {hasBackend && <FooterLink href="#/ucitel">Pro učitele</FooterLink>}
@@ -138,13 +138,10 @@ function ClassForm() {
     }
   }
 
-  const field =
-    "mt-1 h-12 w-full rounded border-2 border-ink bg-paper px-3 text-base text-ink";
+  const field = "mt-1 h-12 w-full rounded border-2 border-ink bg-paper px-3 text-base text-ink";
   return (
     <details className="mt-6">
-      <summary className="flex min-h-11 cursor-pointer items-center font-bold link">
-        Mám kód třídy
-      </summary>
+      <summary className="flex min-h-11 cursor-pointer items-center font-bold link">Mám kód třídy</summary>
       <form
         noValidate
         className="mt-3 grid gap-4 sm:grid-cols-2"

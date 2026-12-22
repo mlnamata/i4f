@@ -40,9 +40,7 @@ export function Results({ log, onAgain }: Props) {
       <Step title={result.rating}>
         {/* Oranžový pruh přes celou šířku obrazovky, i když je obsah užší. */}
         <p className="mx-[calc(50%-50vw)] mt-6 flex items-end gap-4 bg-orange px-[calc(50vw-50%)] py-6">
-          <span className="tnum tight text-[9rem] leading-[0.75] sm:text-[13rem]">
-            {result.score}
-          </span>
+          <span className="tnum tight text-[9rem] leading-[0.75] sm:text-[13rem]">{result.score}</span>
           <span className="max-w-40 pb-2 text-lg leading-tight">ze 100 bodů finančního zdraví</span>
         </p>
         <Saved log={log} />
@@ -56,7 +54,12 @@ export function Results({ log, onAgain }: Props) {
           <button
             type="button"
             className="btn btn-line"
-            onClick={() => shareResult(result, log.mode).then(() => setShareFailed(false), () => setShareFailed(true))}
+            onClick={() =>
+              shareResult(result, log.mode).then(
+                () => setShareFailed(false),
+                () => setShareFailed(true),
+              )
+            }
           >
             Sdílet výsledek
           </button>
@@ -113,7 +116,7 @@ function Saved({ log }: { log: GameLog }) {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-12">
-      <h3 className="text-3xl">{title}</h3>
+      <h2 className="text-3xl">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -147,7 +150,7 @@ function InsightRow({ insight }: { insight: Insight }) {
   return (
     <li className="border-b border-border py-4">
       <div className="flex items-baseline justify-between gap-4">
-        <h4 className="font-bold">{insight.title}</h4>
+        <h3 className="font-bold">{insight.title}</h3>
         <span className={`tnum whitespace-nowrap tight text-xl ${gain ? "text-green" : "text-error"}`}>
           {gain ? "+" : ""}
           {kc(insight.impact)}

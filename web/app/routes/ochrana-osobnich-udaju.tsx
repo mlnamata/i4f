@@ -62,74 +62,72 @@ export default function Privacy() {
       />
       <div className="wrap py-14 md:py-20">
         <div className="max-w-prose space-y-12">
-        <section>
-          <h2 className="h3">Kdo za údaje odpovídá</h2>
-          <p className="mt-3">
-            {association
-              ? `Správcem je ${association.name}, IČO ${association.ico}, ${association.address}.`
-              : "[DOPLNIT: správce údajů, tedy název spolku, IČO a sídlo]"}{" "}
-            Kontakt: {site.email ?? "[DOPLNIT: e-mail]"}.
-          </p>
-        </section>
+          <section>
+            <h2 className="h3">Kdo za údaje odpovídá</h2>
+            <p className="mt-3">
+              {association
+                ? `Správcem je ${association.name}, IČO ${association.ico}, ${association.address}.`
+                : "[DOPLNIT: správce údajů, tedy název spolku, IČO a sídlo]"}{" "}
+              Kontakt: {site.email ?? "[DOPLNIT: e-mail]"}.
+            </p>
+          </section>
 
-        <section>
-          <h2 className="h3">Jaké údaje, proč a jak dlouho</h2>
-          <ul className="mt-4 space-y-6">
-            {PURPOSES.map((p) => (
-              <li key={p.what} className="border-t-2 border-ink pt-4">
-                <h3 className="text-xl">{p.what}</h3>
-                <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[11rem_1fr]">
-                  <dt className="text-muted">Údaje</dt>
-                  <dd>{p.data}</dd>
-                  <dt className="text-muted">Proč je smíme mít</dt>
-                  <dd>{p.basis}</dd>
-                  <dt className="text-muted">Jak dlouho</dt>
-                  <dd>{p.keep}</dd>
-                </dl>
-              </li>
-            ))}
-          </ul>
-        </section>
+          <section>
+            <h2 className="h3">Jaké údaje, proč a jak dlouho</h2>
+            <ul className="mt-4 space-y-6">
+              {PURPOSES.map((p) => (
+                <li key={p.what} className="border-t-2 border-ink pt-4">
+                  <h3 className="text-xl">{p.what}</h3>
+                  <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[11rem_1fr]">
+                    <dt className="text-muted">Údaje</dt>
+                    <dd>{p.data}</dd>
+                    <dt className="text-muted">Proč je smíme mít</dt>
+                    <dd>{p.basis}</dd>
+                    <dt className="text-muted">Jak dlouho</dt>
+                    <dd>{p.keep}</dd>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        <section>
-          <h2 className="h3">Děti a studenti</h2>
-          <p className="mt-3">
-            Hra funguje bez účtu a bez jména. Kdo hraje za třídu, zadá jen kód a přezdívku. Učitel vidí
-            souhrn za třídu, ne výsledky jednotlivých žáků. Prosíme, nepoužívejte jako přezdívku celé
-            jméno.
-          </p>
-        </section>
+          <section>
+            <h2 className="h3">Děti a studenti</h2>
+            <p className="mt-3">
+              Hra funguje bez účtu a bez jména. Kdo hraje za třídu, zadá jen kód a přezdívku. Učitel vidí
+              souhrn za třídu, ne výsledky jednotlivých žáků. Prosíme, nepoužívejte jako přezdívku celé jméno.
+            </p>
+          </section>
 
-        <section>
-          <h2 className="h3">Kdo nám s provozem pomáhá</h2>
-          <p className="mt-3">
-            Databáze a formuláře běží u služby Supabase v datovém centru ve Frankfurtu, web u služby
-            Vercel, e-maily posílá Brevo a proti robotům nás chrání Cloudflare Turnstile. Abychom
-            zabránili zneužití formulářů, ukládáme na nejvýš jeden den otisk IP adresy, ze kterého ji
-            nejde běžně přečíst.
-          </p>
-        </section>
+          <section>
+            <h2 className="h3">Kdo nám s provozem pomáhá</h2>
+            <p className="mt-3">
+              Databáze a formuláře běží u služby Supabase v datovém centru ve Frankfurtu, web u služby Vercel,
+              e-maily posílá Brevo a proti robotům nás chrání Cloudflare Turnstile. Abychom zabránili zneužití
+              formulářů, ukládáme na nejvýš jeden den otisk IP adresy, ze kterého ji nejde běžně přečíst.
+            </p>
+          </section>
 
-        <section>
-          <h2 className="h3">Cookies</h2>
-          <p className="mt-3">
-            Web nepoužívá reklamní ani analytické cookies, proto tu není lišta. Hra si v prohlížeči
-            pamatuje rozehranou hru, kód třídy a přihlášení učitele.
-          </p>
-        </section>
+          <section>
+            <h2 className="h3">Cookies</h2>
+            <p className="mt-3">
+              Web nepoužívá reklamní ani analytické cookies, proto tu není lišta. Hra si v prohlížeči pamatuje
+              rozehranou hru, kód třídy a přihlášení učitele.
+            </p>
+          </section>
 
-        <section>
-          <h2 className="h3">Vaše práva</h2>
-          <p className="mt-3">
-            Můžete chtít přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování nebo přenos,
-            můžete vznést námitku a kdykoli odvolat souhlas. Napište nám a odpovíme do jednoho měsíce.
-            Stížnost můžete podat i u{" "}
-            <a href="https://uoou.gov.cz" className="link">
-              Úřadu pro ochranu osobních údajů
-            </a>
-            .
-          </p>
-        </section>
+          <section>
+            <h2 className="h3">Vaše práva</h2>
+            <p className="mt-3">
+              Můžete chtít přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování nebo přenos,
+              můžete vznést námitku a kdykoli odvolat souhlas. Napište nám a odpovíme do jednoho měsíce.
+              Stížnost můžete podat i u{" "}
+              <a href="https://uoou.gov.cz" className="link">
+                Úřadu pro ochranu osobních údajů
+              </a>
+              .
+            </p>
+          </section>
         </div>
       </div>
     </>

@@ -14,6 +14,7 @@ export * from "./score.ts";
 export * from "./replay.ts";
 export * from "./insights.ts";
 export * from "./junior.ts";
+export * from "./mistakes.ts";
 
 export type GameLog = StandardLog | JuniorLog;
 

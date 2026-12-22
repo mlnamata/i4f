@@ -19,8 +19,20 @@ for (const name of PAGES) {
   const file = name === "index" || name === "404" ? `${name}.html` : `${name}/index.html`;
   await page.setContent(await readFile(`${root}build/client/${file}`, "utf8"));
   const lines = await page.evaluate(() => {
-    const clean = (s) => s.replace(/\s+/g, " ").replace(/ ([,.])/g, "$1").trim();
-    const PREFIX = { H1: "## ", H2: "### ", H3: "#### ", DT: "**", LI: "- ", LABEL: "- Pole: ", LEGEND: "- Pole: " };
+    const clean = (s) =>
+      s
+        .replace(/\s+/g, " ")
+        .replace(/ ([,.])/g, "$1")
+        .trim();
+    const PREFIX = {
+      H1: "## ",
+      H2: "### ",
+      H3: "#### ",
+      DT: "**",
+      LI: "- ",
+      LABEL: "- Pole: ",
+      LEGEND: "- Pole: ",
+    };
     const seen = [];
     for (const el of document.querySelectorAll("main :is(h1,h2,h3,p,li,dt,dd,label,legend,button,a.btn)")) {
       if (el.closest("[aria-hidden=true]") || el.closest("p,button,a")?.contains(el) === false) continue;
