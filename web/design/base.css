@@ -1,0 +1,77 @@
+/* Společný základ pro web i hru: typografie, fokus, tlačítka. */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-base text-ink antialiased;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid theme("colors.primary.DEFAULT");
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: theme("colors.lime");
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-base font-semibold leading-none no-underline transition-colors duration-150;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-hover;
+  }
+  .btn-lime {
+    @apply bg-lime text-ink hover:bg-bg;
+  }
+  .btn-outline {
+    @apply border-[1.5px] border-ink bg-transparent text-ink hover:bg-ink hover:text-bg;
+  }
+  .on-dark .btn-outline {
+    @apply border-bg text-bg hover:bg-bg hover:text-ink;
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed border-border bg-border text-muted;
+  }
+
+  /* Posuvník pro dělení peněz */
+  .money-range {
+    @apply h-11 w-full cursor-pointer appearance-none bg-transparent;
+  }
+  .money-range::-webkit-slider-runnable-track {
+    @apply h-2 rounded-full bg-border;
+  }
+  .money-range::-moz-range-track {
+    @apply h-2 rounded-full bg-border;
+  }
+  .money-range::-webkit-slider-thumb {
+    @apply -mt-2.5 h-7 w-7 appearance-none rounded-full border-2 border-solid border-ink bg-surface;
+  }
+  .money-range::-moz-range-thumb {
+    @apply h-6 w-6 rounded-full border-2 border-solid border-ink bg-surface;
+  }
+}

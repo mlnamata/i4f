@@ -1,0 +1,228 @@
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  balancedHistory,
+  biggestDecisions,
+  JUNIOR,
+  kc,
+  projection,
+  replayJunior,
+  replayStandard,
+  STANDARD,
+  type GameLog,
+  type GameResult,
+  type Insight,
+  type JuniorLog,
+  type StandardLog,
+} from "../../engine/index.ts";
+import { Logo } from "../components/Logo";
+import { Page, Step } from "../components/Screen";
+import { WealthChart } from "../components/WealthChart";
+import { submitGame } from "../lib/api";
+import { hasBackend, WEB_URL } from "../lib/config";
+import { GOALS } from "../lib/goals";
+import { shareResult } from "../lib/share";
+import { loadClass } from "../lib/storage";
+
+interface Props {
+  log: GameLog;
+  onAgain: () => void;
+}
+
+export function Results({ log, onAgain }: Props) {
+  const result = useMemo(
+    () => (log.mode === "standard" ? replayStandard(log).result : replayJunior(log).result),
+    [log],
+  );
+  const [shareFailed, setShareFailed] = useState(false);
+
+  return (
+    <Page header={<Logo />}>
+      <Step title={result.rating}>
+        <p className="mt-6 flex items-baseline gap-3">
+          <span className="tnum font-display text-[7rem] font-extrabold leading-[0.85] tracking-tight sm:text-[10rem]">
+            {result.score}
+          </span>
+          <span className="text-muted">ze 100 bodů finančního zdraví</span>
+        </p>
+        <Saved log={log} />
+        <Parts result={result} />
+        {log.mode === "standard" ? <StandardReview log={log} /> : <JuniorReview log={log} result={result} />}
+
+        <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <button type="button" className="btn btn-primary" onClick={onAgain}>
+            Hrát znovu
+          </button>
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={() => shareResult(result, log.mode).then(() => setShareFailed(false), () => setShareFailed(true))}
+          >
+            Sdílet výsledek
+          </button>
+          {WEB_URL && (
+            <a className="btn btn-outline" href={`${WEB_URL}/summit`}>
+              Chci na I4F Summit
+            </a>
+          )}
+        </div>
+        {shareFailed && (
+          <p role="alert" className="mt-3 text-error">
+            Obrázek se nepodařilo vytvořit. Udělej si snímek obrazovky.
+          </p>
+        )}
+        <p className="mt-10 max-w-prose text-sm text-muted">
+          Hra používá fiktivní produkty a zjednodušený model. Nejde o investiční doporučení. Výnosy z
+          minulosti nezaručují výnosy v budoucnu.
+        </p>
+      </Step>
+    </Page>
+  );
+}
+
+/** Odeslání výsledku na server. Každá dohraná hra se pošle jednou. */
+const sent = new WeakMap<GameLog, Promise<void>>();
+
+function Saved({ log }: { log: GameLog }) {
+  const klass = loadClass();
+  const [status, setStatus] = useState<"sending" | "saved" | "failed">("sending");
+  useEffect(() => {
+    if (!hasBackend) return;
+    let active = true;
+    const promise = sent.get(log) ?? submitGame(log, klass);
+    sent.set(log, promise);
+    promise.then(
+      () => active && setStatus("saved"),
+      () => active && setStatus("failed"),
+    );
+    return () => {
+      active = false;
+    };
+  }, [log, klass]);
+
+  if (!hasBackend || !klass) return null;
+  return (
+    <p role="status" className="mt-4 text-sm">
+      {status === "sending" && `Ukládám výsledek pro třídu ${klass.code}…`}
+      {status === "saved" && `Výsledek je uložený pro třídu ${klass.code}.`}
+      {status === "failed" && "Výsledek se nepodařilo uložit. Ukaž učiteli tuhle obrazovku."}
+    </p>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mt-12">
+      <h3 className="text-2xl font-bold">{title}</h3>
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+}
+
+function Parts({ result }: { result: GameResult }) {
+  return (
+    <Section title="Z čeho se skóre skládá">
+      <ul className="space-y-4">
+        {result.parts.map((p) => (
+          <li key={p.key}>
+            <div className="flex justify-between gap-4">
+              <span className="font-semibold">{p.label}</span>
+              <span className="tnum text-muted">
+                {Math.round(p.points)} z {p.max}
+              </span>
+            </div>
+            {/* Délka dráhy odpovídá váze složky, takže pruhy jdou porovnat mezi sebou. */}
+            <div className="mt-1 h-3 rounded-r-sm bg-border" style={{ width: `${p.max * 2}%` }}>
+              <div className="h-full rounded-r-sm bg-primary" style={{ width: `${(p.points / p.max) * 100}%` }} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+function InsightRow({ insight }: { insight: Insight }) {
+  const gain = insight.impact > 0;
+  return (
+    <li className="border-b border-border py-4">
+      <div className="flex items-baseline justify-between gap-4">
+        <h4 className="font-semibold">{insight.title}</h4>
+        <span className={`tnum whitespace-nowrap font-display text-lg font-bold ${gain ? "text-primary" : "text-error"}`}>
+          {gain ? "+" : ""}
+          {kc(insight.impact)}
+        </span>
+      </div>
+      <p className="mt-1 text-muted">
+        {insight.year ? `${insight.year}. rok: ` : "Celá hra: "}
+        {insight.chosen}. Porovnáno s volbou „{insight.alternative}“.
+      </p>
+    </li>
+  );
+}
+
+function StandardReview({ log }: { log: StandardLog }) {
+  const { insights, balanced, state, later } = useMemo(() => {
+    const { state } = replayStandard(log);
+    return {
+      state,
+      insights: biggestDecisions(log),
+      balanced: balancedHistory(log),
+      later: projection(state, log),
+    };
+  }, [log]);
+  return (
+    <>
+      {insights.length > 0 && (
+        <Section title="Tři největší rozhodnutí">
+          <p className="max-w-prose">
+            O kolik se změnilo jmění na konci hry proti tomu, kdyby padla jiná volba.
+          </p>
+          <ul className="mt-2">
+            {insights.map((i) => (
+              <InsightRow key={`${i.year}-${i.title}`} insight={i} />
+            ))}
+          </ul>
+        </Section>
+      )}
+      <Section title="Tvoje jmění rok po roce">
+        <WealthChart mine={state.history} balanced={balanced} />
+      </Section>
+      <Section title={`A co ve ${STANDARD.startAge + STANDARD.projectionYears}?`}>
+        <p className="max-w-prose">
+          Kdybys peníze dělil pořád stejně a nepřišla žádná další událost, bude tvoje jmění{" "}
+          <strong className="tnum whitespace-nowrap">{kc(later)}</strong> v dnešních cenách.
+          {log.career === "vs" && " Právě v delším horizontu se vyplácí vyšší plat po vysoké."}
+        </p>
+      </Section>
+    </>
+  );
+}
+
+function JuniorReview({ log, result }: { log: JuniorLog; result: GameResult }) {
+  const goal = GOALS[log.goal].accusative;
+  const rest = result.netWorth - JUNIOR.goal;
+  const tips = [
+    rest >= 0
+      ? `Na ${goal} máš a ${kc(rest)} ti zbylo navíc. Nech si je jako rezervu.`
+      : `Na ${goal} chybí ${kc(-rest)}. Stačilo by odkládat každý měsíc o ${kc(Math.ceil(-rest / 12 / 10) * 10)} víc.`,
+    log.place === "ucet"
+      ? "Úrok na účtu přidal jen pár korun. Za rok nehraje velkou roli, za deset let už ano."
+      : "V prasátku peníze nerostou. Spořicí účet by přidal pár korun a nikdo ho neztratí v autobuse.",
+    result.happiness < 30
+      ? "Šetřit na všem se nedá dlouho vydržet. Nech si každý měsíc něco pro radost."
+      : result.debt > 0
+        ? "Dluh u rodičů nemá úrok, ale banka by si ho naúčtovala. Rezerva tě toho ušetří."
+        : "Žádný dluh a nálada drží. Přesně tak má rozpočet vypadat.",
+  ];
+  return (
+    <Section title="Co si z toho vzít">
+      <ul className="max-w-prose space-y-3">
+        {tips.map((t) => (
+          <li key={t} className="border-l-4 border-primary pl-4">
+            {t}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}

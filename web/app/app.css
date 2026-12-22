@@ -1,0 +1,41 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/inter";
+@import "../design/base.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @screen md {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-content px-4 md:px-6;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+  .h1 {
+    @apply text-4xl font-extrabold leading-[1.05] tracking-tight md:text-[3.5rem];
+  }
+  .h2 {
+    @apply text-[1.75rem] font-bold leading-[1.15] tracking-tight md:text-[2.5rem];
+  }
+  .h3 {
+    @apply text-xl font-bold leading-tight md:text-2xl;
+  }
+  .link {
+    @apply text-primary underline underline-offset-4 hover:text-primary-hover;
+  }
+  .on-dark .link {
+    @apply text-bg hover:text-lime;
+  }
+  .small {
+    @apply text-sm leading-normal;
+  }
+}

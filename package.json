@@ -1,0 +1,32 @@
+{
+  "name": "i4f",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "web",
+    "minihra"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:web": "npm run dev -w web",
+    "dev:hra": "npm run dev -w minihra",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces",
+    "build": "npm run build --workspaces",
+    "sync:engine": "node web/scripts/sync-engine.mjs",
+    "check": "npm run sync:engine -- --check && npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

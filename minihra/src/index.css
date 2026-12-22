@@ -1,0 +1,18 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/inter";
+@import "../../web/design/base.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .rise {
+    animation: rise 220ms ease-out both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
