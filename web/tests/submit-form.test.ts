@@ -1,3 +1,4 @@
+import { receipt } from "../supabase/functions/_shared/email";
 import { describe, expect, it, vi } from "vitest";
 import { submitForm, type Deps } from "../supabase/functions/submit-form/handler";
 
@@ -79,5 +80,18 @@ describe("submit-form", () => {
     const known = deps({ subscribe: vi.fn(async () => null) });
     expect((await send("newsletter", data, known)).body.ok).toBe(true);
     expect(known.mail).not.toHaveBeenCalled();
+  });
+});
+
+describe("e-mail v HTML", () => {
+  it("má stejný text jako prostá verze, tlačítka místo adres a ošetřené znaky", () => {
+    const html = receipt(
+      "Test",
+      "Ahoj <b>,\n\npotvrď tady:\nhttps://web.test/newsletter?token=1&akce=potvrdit",
+    );
+    expect(html).toContain("Ahoj &lt;b>,");
+    expect(html).toContain('href="https://web.test/newsletter?token=1&amp;akce=potvrdit"');
+    expect(html).toContain(">Potvrdit odběr</a>");
+    expect(html).not.toContain("<b>");
   });
 });

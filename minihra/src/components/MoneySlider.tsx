@@ -18,7 +18,7 @@ export function MoneySlider({ id, label, swatch, value, amount, note, onChange }
           <span aria-hidden className={`h-5 w-5 ${swatch}`} />
           {label}
         </label>
-        <output htmlFor={id} className="tight tnum text-xl">
+        <output htmlFor={id} className="tight tnum text-2xl">
           {kc(amount)}
         </output>
       </div>

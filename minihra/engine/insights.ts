@@ -1,3 +1,4 @@
+import type { EventId } from "./events.ts";
 import { STANDARD } from "./params.ts";
 import { averageReturn } from "./scenarios.ts";
 import { currentEvent, splitFree } from "./step.ts";
@@ -7,6 +8,8 @@ import { inflationAt, monthlyCosts, monthlyIncome, netWorth, totalDebt, type Gam
 export interface Insight {
   /** Rok hry 1–10, null = rozhodnutí za celou hru */
   year: number | null;
+  /** Událost, které se rozhodnutí týká, null = rozdělování výplaty */
+  event: EventId | null;
   title: string;
   chosen: string;
   alternative: string;
@@ -47,6 +50,7 @@ export function biggestDecisions(log: StandardLog, count = 3): Insight[] {
         if (!best || Math.abs(impact) > Math.abs(best.impact))
           best = {
             year: year + 1,
+            event: event.id,
             title: event.title,
             chosen: chosen.label,
             alternative: alt.label,
@@ -64,6 +68,7 @@ export function biggestDecisions(log: StandardLog, count = 3): Insight[] {
     });
     out.push({
       year: null,
+      event: null,
       title: "Pravidelné investování",
       chosen: "Část volných peněz do ETF",
       alternative: "Všechno na spořicí účet",

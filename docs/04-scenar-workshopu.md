@@ -44,7 +44,7 @@ Lektor ukáže šest vymyšlených zpráv: SMS od dopravce, výhru telefonu, „
 ### První práce a daně
 Skupiny dostanou tři příběhy brigádníků a rozhodnou, kdo podepíše prohlášení poplatníka a komu se vyplatí daňové přiznání.
 **Závěr:** prohlášení se podepisuje v jednom měsíci jen u jednoho zaměstnavatele. Kdo ho nepodepsal, může přeplatek dostat zpátky přes přiznání.
-**Před workshopem ověřit:** letošní limity pro odvody z dohod a výši slevy na poplatníka na webu ČSSZ a Finanční správy `[DOPLNIT: čísla pro daný rok]`.
+**Čísla pro rok 2027:** pojistné z DPP se platí od 12 500 Kč měsíčně, z DPČ od 5 000 Kč, sleva na poplatníka je 2 570 Kč měsíčně. V dalším roce je ověř na webu ČSSZ a Finanční správy.
 
 ### Kariéra ve financích a podnikání
 Host z praxe popíše svůj včerejší den po hodinách, bez představování firmy. Skupiny připraví každá tři otázky, na jednu host neodpovídá „záleží na tom“.

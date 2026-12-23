@@ -57,10 +57,10 @@ export default function Privacy() {
     <>
       <PageHero
         tone="ink"
-        title="Ochrana osobních údajů"
+        title="Co o vás víme"
         lead="Sbíráme jen to, co potřebujeme. Partneři od nás žádné údaje studentů nedostávají."
       />
-      <div className="wrap py-14 md:py-20">
+      <div className="wrap sec">
         <div className="max-w-prose space-y-12">
           <section>
             <h2 className="h3">Kdo za údaje odpovídá</h2>
@@ -111,8 +111,9 @@ export default function Privacy() {
           <section>
             <h2 className="h3">Cookies</h2>
             <p className="mt-3">
-              Web nepoužívá reklamní ani analytické cookies, proto tu není lišta. Hra si v prohlížeči pamatuje
-              rozehranou hru, kód třídy a přihlášení učitele.
+              Web nepoužívá reklamní ani analytické cookies, proto tu není lišta. V prohlížeči si pamatujeme
+              hotové lekce, rozehranou hru, kód třídy a přihlášení učitele. Hotové lekce a hra bez kódu třídy
+              se nikam neposílají.
             </p>
           </section>
 

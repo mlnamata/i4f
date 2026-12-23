@@ -18,8 +18,8 @@ export function TryEvent() {
   }, [picked]);
 
   return (
-    <div className="bg-paper p-5 text-ink md:p-8">
-      <h3 className="h3">{event.title}</h3>
+    <div className="tear bg-paper p-5 text-ink md:p-8">
+      <h2 className="h3">{event.title}</h2>
       <p className="mt-2">{event.text(game)}</p>
       <ul className="mt-5 space-y-2">
         {event.choices.map((c) => (
@@ -28,7 +28,7 @@ export function TryEvent() {
               type="button"
               aria-pressed={c.id === picked}
               onClick={() => setPicked(c.id)}
-              className="flex min-h-14 w-full flex-wrap items-baseline justify-between gap-x-4 rounded border-2 border-ink px-4 py-3 text-left transition-colors duration-150 hover:bg-mist aria-pressed:bg-ink aria-pressed:text-paper"
+              className="flex min-h-14 w-full flex-wrap items-baseline justify-between gap-x-4 rounded-lg border-2 border-ink px-4 py-3 text-left transition-colors duration-150 hover:bg-yellow aria-pressed:bg-ink aria-pressed:text-paper"
             >
               <span className="font-bold">{c.label}</span>
               <span className="small">{c.hint}</span>

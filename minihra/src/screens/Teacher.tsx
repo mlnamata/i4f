@@ -1,7 +1,7 @@
 import { createClient, type Session } from "@supabase/supabase-js";
 import { useCallback, useEffect, useState } from "react";
 import { EVENTS, JUNIOR_EVENTS, plural } from "../../engine/index.ts";
-import { Logo } from "../components/Logo";
+import { Bar } from "../components/Bar";
 import { Page, Step } from "../components/Screen";
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from "../lib/config";
 
@@ -24,7 +24,7 @@ interface Overview {
   mistakes: { event: string; choice: string; count: number }[];
 }
 
-const field = "mt-1 h-12 w-full rounded border-2 border-ink bg-paper px-3 text-base";
+const field = "mt-1 h-12 w-full rounded-lg border-2 border-ink bg-paper px-3 text-base";
 
 export default function Teacher() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -37,12 +37,11 @@ export default function Teacher() {
   return (
     <Page
       header={
-        <div className="flex items-center justify-between">
-          <Logo />
+        <Bar>
           <a href="#/" className="inline-flex min-h-11 items-center link">
             Zpět do hry
           </a>
-        </div>
+        </Bar>
       }
     >
       {session === undefined ? <p>Načítám…</p> : session ? <Classes session={session} /> : <Login />}
@@ -58,7 +57,7 @@ function Login() {
     setStatus("busy");
     const { error } = await supabase.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: `${location.origin}/#/ucitel` },
+      options: { emailRedirectTo: `${location.origin}${import.meta.env.BASE_URL}#/ucitel` },
     });
     setStatus(error ? "failed" : "sent");
   }
@@ -210,7 +209,9 @@ function ClassCard({ klass }: { klass: Klass }) {
         {klass.grade && `, ${klass.grade}`}
       </h2>
       <p className="mt-4 small text-muted">Kód pro žáky</p>
-      <p className="tight text-5xl font-extrabold tracking-widest">{klass.code}</p>
+      <p className="tight mt-1 inline-block bg-yellow px-3 text-6xl font-extrabold tracking-widest">
+        {klass.code}
+      </p>
       {failed && <p className="mt-4 text-error">Výsledky se nepodařilo načíst.</p>}
       {data && data.games === 0 && <p className="mt-4">Zatím nikdo nedohrál.</p>}
       {data && data.games > 0 && (

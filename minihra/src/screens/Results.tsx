@@ -14,12 +14,13 @@ import {
   type JuniorLog,
   type StandardLog,
 } from "../../engine/index.ts";
-import { Logo } from "../components/Logo";
+import { Bar } from "../components/Bar";
 import { Page, Step } from "../components/Screen";
 import { WealthChart } from "../components/WealthChart";
 import { submitGame } from "../lib/api";
-import { hasBackend, WEB_URL } from "../lib/config";
+import { hasBackend } from "../lib/config";
 import { GOALS } from "../lib/goals";
+import { lessonFor } from "../lib/lessons";
 import { shareResult } from "../lib/share";
 import { loadClass } from "../lib/storage";
 
@@ -36,11 +37,21 @@ export function Results({ log, onAgain }: Props) {
   const [shareFailed, setShareFailed] = useState(false);
 
   return (
-    <Page header={<Logo />}>
+    <Page
+      header={
+        <Bar>
+          <a href="/" className="link inline-flex min-h-11 items-center">
+            Web I4F
+          </a>
+        </Bar>
+      }
+    >
       <Step title={result.rating}>
-        {/* Oranžový pruh přes celou šířku obrazovky, i když je obsah užší. */}
-        <p className="mx-[calc(50%-50vw)] mt-6 flex items-end gap-4 bg-orange px-[calc(50vw-50%)] py-6">
-          <span className="tnum tight text-[9rem] leading-[0.75] sm:text-[13rem]">{result.score}</span>
+        {/* Žlutý pruh přes celou šířku obrazovky, i když je obsah užší. */}
+        <p className="mx-[calc(50%-50vw)] mt-6 flex items-end gap-4 bg-yellow px-[calc(50vw-50%)] py-6">
+          <span className="tnum text-[10rem] font-black leading-[0.75] [font-stretch:66%] sm:text-[15rem]">
+            {result.score}
+          </span>
           <span className="max-w-40 pb-2 text-lg leading-tight">ze 100 bodů finančního zdraví</span>
         </p>
         <Saved log={log} />
@@ -63,11 +74,9 @@ export function Results({ log, onAgain }: Props) {
           >
             Sdílet výsledek
           </button>
-          {WEB_URL && (
-            <a className="btn btn-line" href={`${WEB_URL}/summit`}>
-              Chci na I4F Summit
-            </a>
-          )}
+          <a className="btn btn-line" href="/summit">
+            Chci na I4F Summit
+          </a>
         </div>
         {shareFailed && (
           <p role="alert" className="mt-3 text-error">
@@ -116,7 +125,7 @@ function Saved({ log }: { log: GameLog }) {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-12">
-      <h2 className="text-3xl">{title}</h2>
+      <h2 className="text-4xl">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -147,18 +156,22 @@ function Parts({ result }: { result: GameResult }) {
 
 function InsightRow({ insight }: { insight: Insight }) {
   const gain = insight.impact > 0;
+  const lesson = lessonFor(insight.event);
   return (
     <li className="border-b border-border py-4">
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="font-bold">{insight.title}</h3>
-        <span className={`tnum whitespace-nowrap tight text-xl ${gain ? "text-green" : "text-error"}`}>
+        <h3 className="text-2xl">{insight.title}</h3>
+        <span className={`tnum whitespace-nowrap tight text-2xl ${gain ? "text-green" : "text-error"}`}>
           {gain ? "+" : ""}
           {kc(insight.impact)}
         </span>
       </div>
       <p className="mt-1 text-muted">
         {insight.year ? `${insight.year}. rok: ` : "Celá hra: "}
-        {insight.chosen}. Porovnáno s volbou „{insight.alternative}“.
+        {insight.chosen}. Porovnáno s volbou „{insight.alternative}“.{" "}
+        <a href={`/nauc-se/${lesson.slug}`} className="link text-ink">
+          Lekce {lesson.title}
+        </a>
       </p>
     </li>
   );
@@ -222,7 +235,7 @@ function JuniorReview({ log, result }: { log: JuniorLog; result: GameResult }) {
     <Section title="Co si z toho vzít">
       <ul className="max-w-prose space-y-3">
         {tips.map((t) => (
-          <li key={t} className="bg-mist px-4 py-3">
+          <li key={t} className="bg-mist px-4 py-3 text-lg">
             {t}
           </li>
         ))}

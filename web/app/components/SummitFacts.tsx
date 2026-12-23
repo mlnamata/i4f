@@ -13,7 +13,7 @@ export function SummitFacts() {
   if (!site.summitDate || !site.summitVenue)
     return (
       <p className="lead max-w-md">
-        Podzim 2027, vstup zdarma. Den a místo oznámíme, jakmile podepíšeme sál.
+        <strong>Podzim 2027, vstup zdarma.</strong> Den a město oznámíme, jakmile podepíšeme sál.
       </p>
     );
   const date = new Date(site.summitDate).toLocaleDateString("cs-CZ", {

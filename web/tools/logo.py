@@ -14,7 +14,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parents[2]
 FONT = ROOT / "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"
-INK, ORANGE, PAPER = "#26174A", "#F79321", "#FFFFFF"
+INK, YELLOW, PAPER = "#10231C", "#FFE033", "#FFFFFF"
 
 
 def load(weight: int, width: int) -> TTFont:
@@ -53,7 +53,7 @@ def svg(width: float, height: float, body: str, title: str) -> str:
 
 
 # Písmena I a F, mezi nimi „bankovka“ s čtyřkou.
-heavy, name_font = load(800, 78), load(700, 100)
+heavy, name_font = load(900, 66), load(800, 78)
 brand = ROOT / "web/public/brand"
 brand.mkdir(parents=True, exist_ok=True)
 SIZE, NOTE_W, NOTE_H = 100, 62, 96
@@ -61,8 +61,8 @@ cap = heavy["OS/2"].sCapHeight / heavy["head"].unitsPerEm * SIZE
 BASE = NOTE_H / 2 + cap / 2
 
 for variant, letters, note, digit in [
-    ("svetla", PAPER, ORANGE, INK),  # na tmavé pozadí
-    ("tmava", INK, ORANGE, INK),  # na světlé pozadí
+    ("svetla", PAPER, YELLOW, INK),  # na tmavé pozadí
+    ("tmava", INK, YELLOW, INK),  # na světlé pozadí
     ("jednobarevna", INK, INK, PAPER),
 ]:
     i_path, right = outline(heavy, "I", SIZE, -4, BASE)
@@ -79,7 +79,7 @@ for variant, letters, note, digit in [
     full = mark + f'<path fill="{letters}" d="{label}"/>'
     (brand / f"i4f-plna-{variant}.svg").write_text(svg(max(end, label_end) + 2, 134, full, "Invest4Future"))
 
-icon = svg(64, 64, f'<rect width="64" height="64" fill="{ORANGE}"/><path fill="{INK}" d="{centered(heavy, "4", 66, 32, 32)}"/>', "I4F")
+icon = svg(64, 64, f'<rect width="64" height="64" fill="{YELLOW}"/><path fill="{INK}" d="{centered(heavy, "4", 66, 32, 32)}"/>', "I4F")
 (brand / "ikona.svg").write_text(icon)
 for target in ("web/public", "minihra/public"):
     (ROOT / target).mkdir(parents=True, exist_ok=True)

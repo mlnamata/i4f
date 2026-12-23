@@ -1,6 +1,6 @@
-# Invest4Future (I4F) – nabídka partnerství
+# Buďte u první výplaty
 
-Podklad pro PDF na jednu stranu. Ceny jsou návrh, před rozesláním je potvrďte. `[DOPLNIT: potvrzené ceny]`
+<!-- Ceny jsou návrh, před rozesláním je potvrďte. [DOPLNIT: potvrzené ceny] Poznámka se do PDF netiskne. -->
 
 Jsme studenti a učíme studenty zacházet s penězi. Připravujeme workshopy do škol, hru „Prvních 10 let“ a na podzim 2027 **I4F Summit**, konferenci pro 300 studentů a 20 lidí z vedení bank, fondů a velkých firem.
 

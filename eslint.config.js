@@ -8,6 +8,7 @@ export default ts.config(
   {
     ignores: [
       "**/build/",
+      "**/build-*/",
       "**/dist/",
       "**/.react-router/",
       "**/test-results/",

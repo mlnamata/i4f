@@ -2,8 +2,8 @@ const env = import.meta.env;
 
 /** Produkční adresa bez lomítka na konci. Dokud chybí, web se nenechá indexovat. */
 export const SITE_URL: string = env.VITE_SITE_URL ?? "";
-/** Adresa hry, např. https://hra.invest4future.cz */
-export const GAME_URL: string = env.VITE_GAME_URL ?? "";
+/** Hra se sestavuje spolu s webem, viz scripts/postbuild.mjs. */
+export const GAME_PATH = "/hrat/";
 export const SUPABASE_URL: string = env.VITE_SUPABASE_URL ?? "";
 export const SUPABASE_ANON_KEY: string = env.VITE_SUPABASE_ANON_KEY ?? "";
 export const TURNSTILE_SITE_KEY: string = env.VITE_TURNSTILE_SITE_KEY ?? "";

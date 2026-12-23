@@ -5,6 +5,7 @@ import csFont from "../design/fonts/archivo-cestina.woff2?url";
 import baseFont from "../design/fonts/archivo-zaklad.woff2?url";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import { Terminal } from "./components/Terminal";
 
 const preload = (href: string) => ({
   rel: "preload",
@@ -31,7 +32,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <meta httpEquiv="Content-Security-Policy" content="__CSP__" suppressHydrationWarning />
         )}
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#F79321" />
+        <meta name="theme-color" content="#00694C" />
         <Meta />
         <Links />
       </head>
@@ -49,7 +50,7 @@ export default function App() {
     <>
       <a
         href="#obsah"
-        className="btn btn-main absolute left-4 top-2 z-20 -translate-y-24 focus:translate-y-0"
+        className="btn absolute left-4 top-2 z-30 -translate-y-24 bg-yellow text-ink focus:translate-y-0"
       >
         Přeskočit na obsah
       </a>
@@ -63,13 +64,5 @@ export default function App() {
 }
 
 export function ErrorBoundary() {
-  return (
-    <main className="wrap py-20">
-      <h1 className="h2">Něco se nepovedlo</h1>
-      <p className="mt-4">Obnov stránku. Když to nepomůže, vrať se na úvod.</p>
-      <a href="/" className="btn btn-main mt-8">
-        Zpět na úvod
-      </a>
-    </main>
-  );
+  return <Terminal />;
 }

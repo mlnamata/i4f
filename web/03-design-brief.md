@@ -1,108 +1,139 @@
 # Web I4F – design brief a vizuální identita
 
-## 1. Nápad
+Zkrácená verze pro grafiky a partnery je [design manuál v PDF](public/materialy/design-manual.pdf).
 
-Barvy projektu vycházejí z **českých bankovek** a peníze se na webu i ve hře kreslí v **přesném poměru**. Kdo jednou vidí výplatu rozdělenou na barevné plochy, pozná I4F i na plakátu.
+## 1. Nápad: doklady a mince
 
-- Celé plochy jedné barvy od kraje ke kraji, bez přechodů, stínů a zaoblených karet.
-- Obří zúžené nadpisy, jaké by byly na plakátu na chodbě školy.
-- Obrázky ukazují data: výplatu, třídu o dvaceti lavicích, 90 minut hodiny, den Summitu od 9 do 17. Délka vždycky odpovídá číslu.
+S penězi se člověk potkává na papírech: výplatní páska, smlouva, účtenka, výpis, reklama na půjčku. Jsou schválně nečitelné. I4F je bere vážně, **zvýrazní v nich to důležité** a zbytek nechá být.
+
+- **Doklad** je základní obrázek webu. Každá lekce má svůj, chybové stránky taky: 404 je účtenka, pád webu platební terminál, údržba bankomat, potvrzení novinek trvalý příkaz.
+- **Mince** znamená rozhodnutí. Na úvodu padají na účet a návštěvník z nich platí nájem.
+- **Délky odpovídají číslům.** Pruh výplaty, dvacet lavic, 90 minut hodiny i skóre hry se kreslí v přesném poměru.
+- Celé barevné plochy od kraje ke kraji a obří zúžené nadpisy verzálkami.
+
+Inspirace: energie studentských volebních webů, hlavně [sppk-five.vercel.app](https://sppk-five.vercel.app). Obsah, barvy, tvary i fotky jsou vlastní.
 
 ## 2. Barvy
 
-| Token | Hex | Bankovka | Význam v penězích | Kde na webu |
-| --- | --- | --- | --- | --- |
-| `orange` | `#F79321` | 200 Kč (Komenský) | investice | značka, úvod, partneři, Zapoj se |
-| `green` | `#0F7364` | 100 Kč | rezerva | hra |
-| `pink` | `#F2A9B8` | 500 Kč | zábava | školy, událost ve hře |
-| `ink` | `#26174A` | 1 000 Kč | povinné výdaje | text, tlačítka, Summit, patička |
-| `paper` | `#FFFFFF` | | | pozadí |
-| `mist` | `#F1EEF6` | | | klidná sekce |
-| `border` | `#CFC7DC` | | co zbývá | prázdné místo v grafech |
-| `muted` | `#5C5270` | | | poznámky a zdroje |
-| `error` | `#B42318` | | dluhy a splátky | chyby |
+| Token | Hex | Význam v penězích | Kde na webu |
+| --- | --- | --- | --- |
+| `green` | `#00694C` | rezerva | hlavička, úvod, hra, kvíz |
+| `yellow` | `#FFE033` | zvýrazněné místo, mince | hlavní tlačítko, zvýrazňovač, lekce, novinky |
+| `orange` | `#FF7A1A` | investice | Summit, partneři |
+| `pink` | `#F9A8C6` | zábava | školy |
+| `ink` | `#10231C` | nutné výdaje | text, patička, tmavé sekce |
+| `paper` | `#FFFFFF` | | pozadí, doklady |
+| `mist` | `#EAF3E4` | | klidná sekce, proužky v tabulkách |
+| `border` | `#B7CBBB` | co zbývá | prázdné místo v grafech |
+| `muted` | `#465A4F` | | poznámky a zdroje |
+| `error` | `#BF2418` | dluhy | chyby, reklama na půjčku |
 
-Odstíny jsou bankovkami inspirované, nejsou to jejich přesné barvy. Obrázky bankovek na webu nepoužíváme.
-
-**Pravidla:** sousední sekce mají různou barvu. Stejná položka peněz má všude stejnou barvu. Oranžová a růžová na bílé nemají kontrast 3 : 1, proto u nich vždy stojí popisek přímo v ploše nebo vedle ní. **`ink` na `green` se nesmí použít** (2,8 : 1).
+**Pravidla:** sousední sekce mají různou barvu. Stejná položka peněz má všude stejnou barvu, na webu, ve hře i v tisku. Barva nikdy nestojí bez popisku. Bílý doklad na bílé ploše má obrys `ink`.
 
 | Text / pozadí | Kontrast | Splňuje |
 | --- | --- | --- |
-| `ink` na `paper` | 16,11 : 1 | AAA |
-| `ink` na `mist` | 14,04 : 1 | AAA |
-| `ink` na `orange` | 7,02 : 1 | AAA |
-| `ink` na `pink` | 8,55 : 1 | AAA |
-| `ink` na `border` | 9,86 : 1 | AAA |
-| `muted` na `paper` | 7,25 : 1 | AAA |
-| `muted` na `mist` | 6,32 : 1 | AA |
-| `paper` na `green` | 5,74 : 1 | AA |
-| `paper` na `ink` | 16,11 : 1 | AAA |
-| `error` na `paper`, `paper` na `error` | 6,57 : 1 | AA |
+| `ink` na `paper` | 16,42 : 1 | AAA |
+| `ink` na `mist` | 14,41 : 1 | AAA |
+| `ink` na `yellow` | 12,48 : 1 | AAA |
+| `ink` na `orange` | 6,29 : 1 | AA |
+| `ink` na `pink` | 8,95 : 1 | AAA |
+| `ink` na `border` | 9,59 : 1 | AAA |
+| `muted` na `paper` | 7,41 : 1 | AAA |
+| `muted` na `mist` | 6,50 : 1 | AA |
+| `paper` na `ink` | 16,42 : 1 | AAA |
+| `yellow` na `ink` | 12,48 : 1 | AAA |
+| `pink` na `ink` | 8,95 : 1 | AAA |
+| `paper` na `green`, `green` na `paper` | 6,72 : 1 | AA |
+| `yellow` na `green` | 5,11 : 1 | AA |
+| `green` na `mist` | 5,90 : 1 | AA |
+| `error` na `paper`, `paper` na `error` | 6,03 : 1 | AA |
+| `error` na `mist` | 5,30 : 1 | AA |
+| `error` na `yellow` | 4,59 : 1 | AA |
 
-Hodnoty počítá `python3 web/tools/contrast.py`. Barvy jsou na jednom místě v [`design/tokens.ts`](design/tokens.ts), bere je web i hra.
+**Zakázané dvojice:** `ink`, `orange` a `pink` na `green`, `muted` na `border`.
+
+Hodnoty počítá `python3 web/tools/contrast.py` a skončí chybou, když některá klesne pod 4,5 : 1. Barvy jsou na jednom místě v [`design/tokens.ts`](design/tokens.ts), bere je web i hra. Tisk je má v [`tisk/styl.css`](tisk/styl.css) a shodu hlídá test.
 
 ## 3. Písmo
 
-Jediná rodina **Archivo** (variabilní, licence SIL OFL) ve dvou šířkách.
+Jediná rodina **Archivo** (variabilní, licence SIL OFL), tučnost 400–900 a šířka 62–100 %.
 
 | Role | Řez | Velikost | Řádkování |
 | --- | --- | --- | --- |
-| H1 na úvodu | 800, šířka 78 % | 56–96 px na mobilu, až 164 px na počítači | 0,94–0,98 |
-| H1 na podstránkách | 800, šířka 78 % | 48–108 px | 0,95 |
-| H2 | 800, šířka 78 % | 34–60 px | 1 |
-| H3, velká čísla | 800, šířka 78 % | 24–28 px, čísla až 96 px | 1,2 |
-| Perex | 400, šířka 100 % | 18–22 px | 1,375 |
-| Text | 400, šířka 100 % | 17 px | 1,5 |
+| H1 | 900, šířka 62–66 %, verzálky | od 50 px na mobilu do 116 px na počítači | 1,02–1,1 |
+| H2 | 900, šířka 66 %, verzálky | 38–72 px | 1 |
+| H3, částky | 800, šířka 72 % | 24–48 px | 1 |
+| Perex | 400 | 18–22 px | 1,375 |
+| Text | 400 | 17–18 px | 1,5 |
 | Poznámka | 400 | 15 px, menší text nepoužíváme | 1,5 |
 
-- Písmo je zmenšené na češtinu (42 kB dohromady) a leží u nás v [`design/fonts/`](design/fonts). Nové znaky přidá `python3 web/tools/fonts.py`.
-- Řádkování nadpisů níž než 0,94 nejde, háčky a čárky by narážely do řádku nad nimi.
+- Písmo je zmenšené na češtinu a leží u nás v [`design/fonts/`](design/fonts). Nové znaky přidá `python3 web/tools/fonts.py`.
+- Nadpis se zvýrazňovačem potřebuje řádkování 1,1, jinak do něj narazí háčky.
 - Jednopísmenné předložky a čísla s jednotkou drží pohromadě [`design/nbsp.ts`](design/nbsp.ts). V textech se píšou obyčejné mezery.
 
-## 4. Tvary a rozvržení
+## 4. Tvary
 
-- Šířka obsahu 1280 px, okraj 32 px, na mobilu 16 px. Vše zarovnané vlevo.
-- Barevné plochy mají ostré rohy. Tlačítka a pole mají zaoblení 4 px.
-- Výčet je seznam s linkou 2 px nad položkou. Karty nepoužíváme.
-- Sekce se liší rozvržením: 5 : 7, 7 : 5, pruh přes celou šířku, seznam. Stejné rozvržení nesmí být dvakrát za sebou.
+| Tvar | Třída | Použití |
+| --- | --- | --- |
+| Zvýrazňovač | `<mark>` | jedno až dvě slova v nadpisu nebo výsledná částka |
+| Proužkovaný papír | `.bars` | řádky s částkami |
+| Utržený okraj | `.tear` | účtenky, karta události, výsledek |
+| Razítko | `.stamp` | stav: hotovo, přijato, ještě neotevřeno |
+| List na stole | `.sheet` | doklady lekcí, mírně natočené |
+| Mince | `.coin-in` | úvod a hra |
+
+- Šířka obsahu 1320 px, vše zarovnané vlevo. Barevné plochy mají ostré rohy.
+- Tlačítko je ovál, na sekci jen jedno. Další akce je podtržený odkaz.
+- Natočení nejvýš 3° a jen u papírů, nikdy u textu ke čtení.
+- Sekce se liší rozvržením. Stejné nesmí být dvakrát za sebou.
 
 ## 5. Komponenty
 
 | Komponenta | Popis |
 | --- | --- |
-| Tlačítko | `ink` s bílým textem, na tmavém `orange` s `ink`, na zelené bílé. Na sekci jen jedno, další akce je podtržený odkaz. |
-| `PayStrip` | výplata v přesném poměru, předěly se dají táhnout i ovládat šipkami |
-| `TryEvent` | skutečná událost z herního enginu, dá se rozhodnout přímo na webu |
-| Třída o dvaceti lavicích | podíl z průzkumu přepočtený na lavice, pod ním zdroj |
-| Průběh workshopu, den Summitu | výška nebo šířka bloku odpovídá minutám |
-| Časté otázky | všechny odpovědi rovnou vidět, bez rozbalování |
-| Formulář | popisek nad polem, okraj 2 px `ink`, chyba bíle na `error` pod polem |
+| `CoinJar` | 26 mincí, které odejdou na nájem a jídlo |
+| `PayStrip` | volné peníze v přesném poměru, předěly se dají táhnout i ovládat šipkami |
+| `Desk`, `Cover` | sedm lekcí jako doklady na stole, hotové mají razítko |
+| `LessonPage`, `Lab`, `Quiz` | stavba lekce: doklad, zkoušení s posuvníkem, vysvětlení, tři otázky, úkol na dnešek, zdroje |
+| `TryEvent` | skutečná událost z herního enginu |
+| `ClassSeats` | podíl z průzkumu přepočtený na dvacet lavic, pod ním zdroj |
+| `AskTable` | stůl na Summitu, šest otázek a jeden host |
+| `Receipt` | účtenka pro 404 a novinky |
+| `Terminal` | platební terminál pro pád stránky |
+| `Form` | popisek nad polem, chyba bíle na `error`, po odeslání razítko a tři další kroky |
 
 Ikony nepoužíváme. Když význam nejde říct slovem nebo tvarem, je potřeba přepsat text.
 
-## 6. Logo
+## 6. Stavy, na které se zapomíná
 
-- Písmena **I** a **F**, mezi nimi čtyřka v bankovce na výšku. Verze světlá, tmavá a jednobarevná, plná verze má pod značkou název.
-- Favicon je jen bankovka se čtyřkou, čitelná i v 16 px.
-- Soubory jsou v [`public/brand/`](public/brand), generuje je `python3 web/tools/logo.py`, PNG ikony `npm run icons -w web`.
+| Stav | Co návštěvník uvidí |
+| --- | --- |
+| Adresa neexistuje | účtenku č. 404 s nulovou částkou a radu k reklamaci |
+| Stránka spadla | platební terminál, zelená klávesa ji načte znovu |
+| Údržba | bankomat mimo provoz a radu, co dělat, když peníze nevydá skutečný |
+| Formuláře ještě neběží | razítko Ještě neotevřeno a cestu k lekcím |
+| Nenačetla se ochrana proti robotům | vysvětlení, vyplněný text zůstane |
+| Starý odkaz z e-mailu | trvalý příkaz a možnost přihlásit se znovu |
+| Hra: poškozená uložená hra | začne se nová, nic nespadne |
+| Hra: liga bez serveru | vysvětlení, že se spustí s projektem |
 
-## 7. Co nesmíme (aby web nevypadal jako vygenerovaný)
+Každý stav říká, co se stalo, co dělat dál, a přidá jednu užitečnou věc o penězích.
 
-Tohle měla první verze a kvůli tomu působila jako z generátoru:
+## 7. Co nesmíme, aby web nevypadal jako vygenerovaný
 
 | Chyba | Co děláme místo toho |
 | --- | --- |
-| skoro černá s neonovou limetkou | barvy z bankovek, každá něco znamená |
+| skoro černá s neonem, fialové přechody | barvy, z nichž každá něco znamená |
 | Inter a Manrope | jedna výrazná rodina ve dvou šířkách |
-| tři sloupce ikona, nadpis, věta | seznam, časová osa nebo graf v měřítku |
-| dvojice oválných tlačítek vedle sebe | jedno tlačítko a podtržený odkaz |
+| tři sloupce ikona, nadpis, věta | doklad, stůl nebo graf v měřítku |
+| štítek nad každým nadpisem | nadpis stačí |
 | tři obří procenta vedle sebe | dvacet lavic, čtenář si podíl spočítá očima |
-| všechno v kartách se zaoblením 16 px | barevné plochy a linky |
+| všechno v kartách se stínem | barevné plochy a papíry |
 | obrázek mobilu s ukázkou aplikace | kousek hry, který jde rovnou hrát |
 | otázky schované v rozbalovacím seznamu | otázky i odpovědi na stránce |
 | hesla typu „Tři kroky, žádná nuda“ nebo „X, ne Y“ | co přesně děláme, pro koho a kdy |
 
-Dál nepoužíváme: přechody, rozmazané bubliny, stíny, skleněné panely, štítky nad nadpisy, emoji, stock fotky, postupné vyjíždění sekcí při posouvání.
+Dál nepoužíváme: přechody, rozmazané bubliny, stíny, skleněné panely, emoji, stock fotky, postupné vyjíždění sekcí při posouvání.
 
 **Test textu:** kdyby větu mohl mít na webu kdokoli jiný, přepsat ji. Každé tvrzení má číslo, jméno, místo nebo příklad. Co nevíme (datum Summitu, garant), napíšeme na rovinu.
 
@@ -114,7 +145,11 @@ Dál nepoužíváme: přechody, rozmazané bubliny, stíny, skleněné panely, �
 
 ## 9. Přístupnost a pohyb
 
-- Cíl **WCAG 2.2 AA**. Fokus je obrys 3 px, klikací plochy mají aspoň 44 × 44 px.
+- Cíl **WCAG 2.2 AA**. Fokus je výrazný obrys, klikací plochy mají aspoň 44 × 44 px.
 - Barva nikdy nenese význam sama, vždy je u ní text.
-- Pohyb jen jako odpověď na akci, 150–250 ms. S `prefers-reduced-motion` žádný.
-- Web funguje od šířky 360 px bez vodorovného posunu.
+- Pohyb jen jako odpověď na akci nebo jednou při načtení (mince, účtenka). S `prefers-reduced-motion` žádný.
+- Web funguje od šířky 320 px bez vodorovného posunu.
+
+## 10. Tisk a sítě
+
+Příručky, pracovní listy, plakát, prezentaci, jmenovky a šablony na sítě vyrábí `npm run pdf -w web`. Texty příruček jsou v `docs/`, vysázené stránky v [`tisk/`](tisk). Když text přeteče stránku, příkaz skončí chybou.

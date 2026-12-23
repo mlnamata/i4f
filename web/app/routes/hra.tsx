@@ -1,27 +1,45 @@
+import { newGame, scoreStandard } from "../../../minihra/engine/index.ts";
 import { PageHero } from "../components/PageHero";
+import { PlayLink } from "../components/PlayLink";
 import { TryEvent } from "../components/TryEvent";
 import { PAGES } from "../content/pages";
 import { LESSON_PLAN } from "../content/site";
-import { GAME_URL } from "../lib/config";
+import { GAME_PATH, hasForms } from "../lib/config";
 import { pageMeta } from "../lib/seo";
 
 export const meta = () => pageMeta(PAGES.hra);
 
+const TURN = [
+  { title: "Rozdělíš výplatu", text: "Nájem a jídlo jsou dané. O zbytku rozhoduješ ty." },
+  { title: "Něco se stane", text: "Rozbitý mobil, kamarád s půjčkou, SMS od banky, nabídka lepší práce." },
+  { title: "Pohne se trh", text: "Úroky se připíšou, investice povyrostou, nebo spadnou." },
+];
+
+const TONE_OF: Record<string, string> = {
+  rezerva: "on-green bg-green text-paper",
+  investice: "bg-orange",
+  jmeni: "bg-yellow",
+  dluhy: "on-dark bg-ink text-paper",
+  spokojenost: "bg-pink",
+};
+// Váhy se berou z pravidel hry, aby se s nimi web nikdy nerozešel.
+const SCORE = scoreStandard(newGame({ seed: 1, career: "prace", housing: "rodice" })).parts;
+
 const MODES = [
+  {
+    title: "Standard",
+    who: "střední a vysoká škola",
+    text: "Vybereš si práci nebo vysokou, bydlení a deset let rozhoduješ o výplatě, dluzích a investicích.",
+  },
   {
     title: "Junior",
     who: "devátá třída",
     text: "Máš kapesné, v létě brigádu a rok na to našetřit 12 000 Kč. Hraje se po měsících.",
   },
   {
-    title: "Standard",
-    who: "střední a vysoká",
-    text: "Vybereš si práci nebo vysokou, bydlení a pak deset let rozhoduješ o výplatě, dluzích a investicích.",
-  },
-  {
     title: "Liga",
     who: "celé třídy",
-    text: "Učitel vytvoří kód, třída hraje a sbírá průměrné skóre. Nejlepší třídy pojedou na I4F Summit.",
+    text: "Učitel vytvoří kód a třída sbírá průměrné skóre. Nejlepší třídy mají přednost na I4F Summitu.",
   },
 ];
 
@@ -29,67 +47,91 @@ export default function Game() {
   return (
     <>
       <PageHero
-        tone="green"
-        title="Prvních 10 let"
-        lead="Je ti osmnáct a přišla první výplata. Rozděl ji, přežij deset let událostí a zjisti, kolik ti zůstane."
+        tone="ink"
+        title={
+          <>
+            Prvních <mark>10 let</mark>
+          </>
+        }
+        lead="Je ti osmnáct a přišla první výplata. Rozděl ji, přežij deset let událostí a zjisti, kolik ti zůstane. Zdarma, v mobilu, bez instalace a bez registrace."
+        art={
+          <div className="on-light">
+            <TryEvent />
+          </div>
+        }
       >
-        {GAME_URL ? (
-          <a href={GAME_URL} className="btn btn-main">
-            Spustit hru
-          </a>
-        ) : (
-          <p className="lead font-bold">Hru otevřeme na podzim 2027.</p>
-        )}
+        <PlayLink className="btn btn-main">Spustit hru</PlayLink>
+        <span>Jedna hra trvá asi čtvrt hodiny.</span>
       </PageHero>
 
-      <section className="wrap grid gap-10 py-14 md:py-20 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div>
-          <h2 className="h2">Jeden rok, jedno kolo</h2>
-          <p className="lead mt-5">
-            Na začátku roku rozdělíš, co zbylo po nájmu a jídle. Pak přijde událost, třeba rozbitý mobil nebo
-            půjčka bez dokladů. Nakonec se pohne trh a připíšou se úroky.
-          </p>
-          <p className="mt-4">
-            Po desátém roce dostaneš skóre od 0 do 100. Skládá se z rezervy, investic, jmění, dluhů a
-            spokojenosti, takže se nedá vyhrát tím, že jen šetříš.
-          </p>
-        </div>
-        <div className="self-start border-[12px] border-green">
-          <TryEvent />
-        </div>
+      <section className="wrap sec">
+        <h2 className="h2">Jeden rok, jedno kolo</h2>
+        <ol className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+          {TURN.map((t, i) => (
+            <li key={t.title} className="border-t-4 border-ink pt-4">
+              <h3 className="h3">
+                {i + 1}. {t.title}
+              </h3>
+              <p className="mt-2 text-lg">{t.text}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="bg-mist">
-        <div className="wrap py-14 md:py-20">
-          <h2 className="h2">Tři režimy</h2>
-          <dl className="mt-10 space-y-8">
-            {MODES.map((m) => (
-              <div key={m.title} className="grid gap-x-10 gap-y-1 md:grid-cols-[1fr_2fr]">
-                <dt className="h3 tight">
-                  {m.title}
-                  <span className="block text-lg font-normal [font-stretch:100%]">{m.who}</span>
-                </dt>
-                <dd className="lead max-w-prose">{m.text}</dd>
+        <div className="wrap sec">
+          <h2 className="h2 max-w-3xl">Škudlit nestačí. Skóre má pět částí.</h2>
+          <div className="mt-8 flex max-md:flex-col">
+            {SCORE.map((s) => (
+              <div
+                key={s.key}
+                style={{ flexGrow: s.max }}
+                className={`basis-0 px-4 py-5 md:min-h-40 ${TONE_OF[s.key]}`}
+              >
+                <p className="font-bold">{s.label}</p>
+                <p className="tight tnum text-4xl leading-none md:text-6xl">{s.max}</p>
               </div>
             ))}
-          </dl>
+          </div>
+          <p className="lead mt-6 max-w-prose">
+            Dohromady sto bodů. Kdo deset let žije o rohlíku, přijde o body za spokojenost. Kdo všechno
+            utratí, o ty ostatní.
+          </p>
         </div>
       </section>
 
+      <section className="wrap sec grid gap-10 lg:grid-cols-[4fr_8fr] lg:gap-16">
+        <h2 className="h2">Tři způsoby hraní</h2>
+        <dl className="space-y-8">
+          {MODES.map((m) => (
+            <div key={m.title} className="grid gap-x-10 gap-y-1 sm:grid-cols-[1fr_2fr]">
+              <dt>
+                <span className="h3 tight block uppercase">{m.title}</span>
+                {m.who}
+              </dt>
+              <dd className="lead">{m.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       <section className="bg-pink">
-        <div className="wrap grid gap-8 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
-          <h2 className="h2">Učíte? Hra vyplní jednu hodinu.</h2>
+        <div className="wrap sec grid gap-8 lg:grid-cols-2 lg:gap-16">
+          <h2 className="h2">Učíte? Máte hotovou hodinu.</h2>
           <div>
             <p className="lead">
-              Napíšete na tabuli kód třídy, žáci hrají na mobilech a vy pak vidíte souhrn za celou třídu.
-              Jména ani přezdívky se vám nezobrazí. V metodice najdete časový plán a otázky do diskuze.
+              Třída hraje na mobilech, vy vedete rozbor. V metodice najdete časový plán, otázky k rozboru a
+              seznam věcí, které ve hře nejsou jako doopravdy.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <a href={LESSON_PLAN} className="btn btn-main">
                 Stáhnout metodiku (PDF)
               </a>
-              {GAME_URL && (
-                <a href={`${GAME_URL}/#/ucitel`} className="link inline-flex min-h-11 items-center font-bold">
+              {hasForms && (
+                <a
+                  href={`${GAME_PATH}#/ucitel`}
+                  className="link inline-flex min-h-11 items-center text-lg font-bold"
+                >
                   Vytvořit kód třídy
                 </a>
               )}
@@ -98,9 +140,9 @@ export default function Game() {
         </div>
       </section>
 
-      <p className="wrap small py-10 text-muted">
+      <p className="wrap py-10 text-muted">
         <span className="block max-w-prose">
-          Hra používá fiktivní produkty a zjednodušený model. Nejde o investiční doporučení. Výnosy z
+          Hra používá vymyšlené produkty a zjednodušený model. Nejde o investiční doporučení. Výnosy z
           minulosti nezaručují výnosy v budoucnu.
         </span>
       </p>

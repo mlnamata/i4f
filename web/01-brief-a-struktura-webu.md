@@ -30,61 +30,66 @@ Web má jednu hlavní práci: **dostat správného člověka ke správné akci d
 
 ```
 /                         Domů
-├── /hra                  Minihra „Prvních 10 let“ (odkaz do aplikace + liga)
+├── /nauc-se              Sedm lekcí: vyplatni-paska, brigada, rozpocet, pujcka, sporeni, investovani, podvody
+│   └── /slovnicek        Pojmy jednou větou
+├── /hra                  O hře „Prvních 10 let“
+├── /hrat/                Samotná hra (vlastní aplikace na stejné doméně)
 ├── /summit               Konference I4F Summit (fáze 2: program, řečníci, registrace)
-├── /skoly                Pro školy a učitele (workshopy, materiály, objednávka)
-├── /partneri             Pro partnery (proč, balíčky, etický kodex, kontakt)
+├── /skoly                Pro školy a učitele (workshopy, objednávka)
+├── /partneri             Pro partnery (proč, balíčky, etický kodex, poptávka)
 ├── /zapoj-se             Ambasadoři, lektoři, dobrovolníci, mentoři
-├── /o-projektu           Mise, tým, Rada patronů, zprávy
+├── /ke-stazeni           Průvodce, pracovní listy, prezentace, plakát, příručky
+├── /o-projektu           Mise, tým, zprávy
 ├── /kontakt              Kontakty, média, formulář
 ├── /ochrana-osobnich-udaju
-├── /cookies              (jen pokud budou použity nepovinné cookies)
+├── /newsletter           potvrzení a zrušení odběru z e-mailu
+├── /udrzba               stránka pro plánovaný výpadek
 └── /404
 ```
-
-Aplikace minihry běží zvlášť na `hra.<domena>` (viz [game design](../minihra/01-game-design.md)). Web na ni odkazuje.
 
 ## 4. Fáze
 
 | Fáze | Termín | Stránky a funkce |
 | --- | --- | --- |
-| **MVP** | do 31. 8. 2027 (před spuštěním v září nebo říjnu) | Domů, Hra, Pro školy (objednávka workshopu), Pro partnery (one-pager ke stažení, formulář), O projektu, Kontakt, Ochrana osobních údajů, newsletter |
+| **MVP** | do 31. 8. 2027 (před spuštěním v září nebo říjnu) | Domů, Hra, Pro školy (objednávka workshopu), Pro partnery (one-pager ke stažení, formulář), O projektu, Kontakt, Ochrana osobních údajů, newsletter, sedm lekcí, Ke stažení |
 | **Fáze 2** | se spuštěním (září nebo říjen 2027) | Summit: program, řečníci, registrace jednotlivců i škol; Zapoj se; liga minihry na webu |
 | **Fáze 3** | po Summitu | archiv ročníku (fotky, aftermovie, výsledky), články „Peníze za 60 sekund“, výroční zpráva |
 
 ## 5. Obsah stránek (sekce shora dolů)
 
 ### Domů `/`
-1. **Hero** – nadpis přes celou šířku, kdo jsme a co děláme, tlačítko Zahrát si hru, odkaz Pozvat nás do školy.
-2. **Výplata** – 26 000 Kč rozdělených v přesném poměru, návštěvník táhne za předěly a vidí jmění po deseti letech.
-3. **Třída o dvaceti lidech** – tři čísla z průzkumů jako lavice, u každého zdroj.
-4. **Workshop** – průběh 90 minut v měřítku, tlačítko Objednat workshop.
-5. **Hra** – hratelná ukázka událostí přímo na stránce.
-6. **Summit** – speed-mentoring, stav termínu, den v měřítku.
-7. **Otázky a partneři** – pět otázek s odpověďmi, vedle výzva partnerům.
-8. **Newsletter** – e-mail, kdo jsi, souhlas.
-9. **Patička** – kontakty, sítě, ochrana osobních údajů.
+1. **Úvod** – „Na pásce 26 tisíc. Zbyde ti devět.“ Návštěvník zaplatí z mincí nájem a jídlo. Tlačítko Zahrát si hru.
+2. **Rozcestník** – Studuju, Učím, Jsem z firmy.
+3. **Co s těmi devíti tisíci** – tažením předělů rozdělí peníze a vidí jmění po deseti letech.
+4. **Sedm papírů** – lekce jako doklady na stole.
+5. **Ukázka hry** – jedna událost, hratelná přímo na stránce.
+6. **Třída o dvaceti lidech** – tři čísla z průzkumů jako lavice, u každého zdroj, odkaz na workshop.
+7. **Summit** – stůl s jedním hostem a šesti otázkami.
+8. **Otázky a novinky** – pět otázek s odpověďmi, odběr novinek.
+
+### Lekce `/nauc-se/*`
+Každá má stejnou stavbu: skutečný doklad, místo na vyzkoušení (posuvník, obálky, třídění zpráv), krátké vysvětlení, tři otázky, úkol na dnešek a zdroje. Hotové lekce si pamatuje jen prohlížeč. Zákonná čísla jsou na jednom místě v `app/content/cisla.ts`, kontrolují se každý prosinec.
 
 ### Hra `/hra`
-Popis hry, 3 kroky „jak se hraje“, režimy (Junior, Standard, Liga), CTA Hrát, sekce Pro učitele (kód třídy, metodika ke stažení), upozornění „nejde o investiční doporučení“.
+Ukázka události, jak vypadá jedno kolo, z čeho se počítá skóre (přímo z enginu), tři režimy, metodika pro učitele, upozornění „nejde o investiční doporučení“.
 
 ### Summit `/summit`
-MVP: teaser + odběr novinek. Fáze 2: datum a místo, pro koho, program (tabulka), řečníci a lídři (karty), jak se dostat na Summit (škola / liga / Challenge / registrace), registrační formulář, pravidla (žádný prodej, souhlasy nezletilých), FAQ, mapa.
+MVP: stůl s hostem, den v měřítku, jak se dostat dovnitř, odběr novinek. Fáze 2: datum a místo, řečníci, registrace, mapa.
 
 ### Pro školy `/skoly`
-Moduly workshopů (tabulka z podkladů), jak workshop probíhá, kdo ho vede, co škola potřebuje (projektor, 45/90 min), formulář objednávky, materiály ke stažení (metodika k minihře), reference (až budou).
+90 minut v měřítku, moduly, co škola potřebuje, objednávka, materiály.
 
 ### Pro partnery `/partneri`
-Proč I4F (čísla + cílovka), co partner dostane, balíčky (bez cen na webu – ceny jen v one-pageru), etický kodex, CTA Stáhnout one-pager a Domluvit schůzku (formulář).
+Proč I4F, co partner dostane, balíčky (ceny jen v one-pageru), etický kodex, poptávka.
 
 ### Zapoj se `/zapoj-se`
-Role: ambasador na škole, student-lektor, dobrovolník na Summit, mentor (pro lídry). Každá role: co dělá, kolik času, co získá. Jeden formulář s výběrem role.
+Čtyři role podle času, u každé co dělá a co z toho má. Jeden formulář.
 
-### O projektu `/o-projektu`
-Příběh (proč vzniklo), mise a vize, tým (foto + role), Rada patronů, odborný garant, právní forma a IČO (po založení spolku), transparentní účet.
+### Ke stažení `/ke-stazeni`
+Tři skupiny: studenti, učitelé, tým a mentoři. Náhled první strany, bez zadávání e-mailu.
 
-### Kontakt `/kontakt`
-E-mail, sítě, kontakt pro média, formulář, fakturační údaje (po založení spolku).
+### O projektu `/o-projektu`, Kontakt `/kontakt`
+Proč vznikl, tým, garant a právní forma (po založení spolku). E-mail, sítě, média, formulář.
 
 ## 6. Formuláře
 
@@ -106,7 +111,7 @@ Všechny formuláře: ochrana proti spamu (honeypot + limit odeslání), srozumi
 - [ ] Datum a místo Summitu
 - [ ] Jména a fotky lídrů (až po potvrzení a jejich souhlasu)
 - [ ] Loga partnerů (po podpisu smlouvy)
-- [x] Metodika k minihře (PDF) pro učitele
+- [x] Metodika, pracovní listy, prezentace, plakát a příručky (PDF)
 - [ ] Partnerský one-pager: PDF je v `docs/pdf/`, chybí potvrdit ceny a doplnit kontakt
 - [ ] Údaje spolku (název, IČO, sídlo) do patičky a zásad GDPR – po zápisu do rejstříku
 - [ ] Odkazy na Instagram, TikTok, LinkedIn

@@ -29,7 +29,7 @@ for (const [key, label] of Object.entries(LABELS)) if (empty(site[key])) console
 
 const env = loadEnv("production", `${root}web`, "VITE_");
 console.log("\nNastavení (web/.env.local nebo Vercel):");
-for (const name of ["SITE_URL", "GAME_URL", "SUPABASE_URL", "SUPABASE_ANON_KEY", "TURNSTILE_SITE_KEY"])
+for (const name of ["SITE_URL", "SUPABASE_URL", "SUPABASE_ANON_KEY", "TURNSTILE_SITE_KEY"])
   if (!env[`VITE_${name}`]) console.log(`  - VITE_${name}`);
 
 console.log("\nV dokumentech ([DOPLNIT]):");

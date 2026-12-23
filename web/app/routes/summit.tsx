@@ -1,3 +1,4 @@
+import { AskTable } from "../components/AskTable";
 import { Newsletter } from "../components/Newsletter";
 import { PageHero } from "../components/PageHero";
 import { SummitFacts } from "../components/SummitFacts";
@@ -25,84 +26,105 @@ export const meta = () =>
   );
 
 const WAYS = [
-  { title: "Se školou", text: "Učitel přihlásí skupinu a přijede s vámi." },
-  { title: "Přes ligu minihry", text: "Nejlepší třídy z týdenních žebříčků dostanou místa přednostně." },
-  {
-    title: "Přes I4F Challenge",
-    text: "Týmové zadání od partnera. Čtyři finálové týmy prezentují na pódiu.",
-  },
-  { title: "Otevřená registrace", text: "Zbylá místa rozdáme podle pořadí přihlášení." },
+  { title: "Se třídou", text: "Učitel přihlásí skupinu a přijede s vámi." },
+  { title: "Přes ligu ve hře", text: "Třídy z čela žebříčku dostanou místa přednostně." },
+  { title: "Přes I4F Challenge", text: "Tým řeší zadání od firmy. Čtyři nejlepší prezentují na pódiu." },
+  { title: "V registraci", text: "Zbylá místa rozdáme podle pořadí. Dáme vědět v novinkách." },
 ];
 
 export default function Summit() {
   return (
     <>
       <PageHero
-        tone="ink"
-        title="I4F Summit 2027"
-        lead="Jeden den, 300 studentů a 20 lidí z vedení bank, fondů a velkých firem. Ptáš se ty."
+        tone="orange"
+        title={
+          <>
+            I4F Summit <mark>2027</mark>
+          </>
+        }
+        lead="Jeden den, 300 studentů a asi 20 lidí z vedení bank, fondů a velkých firem. Žádné vizitky a žádný prodej. Ptáš se ty."
+        art={<AskTable />}
       >
-        <SummitFacts />
-        <a href="#novinky" className="btn btn-main mt-6">
+        <a href="#novinky" className="btn btn-main">
           Dát mi vědět o registraci
         </a>
+        <SummitFacts />
       </PageHero>
 
-      <section className="wrap py-14 md:py-20">
-        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
-          <div>
-            <h2 className="h2">Program</h2>
-            <p className="mt-5">
-              Zveme hlavně třeťáky a čtvrťáky ze středních škol a vysokoškoláky. Deváťáci mají vlastní Junior
-              zónu s hrou.
-            </p>
-            <p className="small mt-4 text-muted">
-              Je to návrh. Časy a jména hostů potvrdíme, než otevřeme registraci.
-            </p>
-          </div>
-          {/* Výška řádku odpovídá délce bloku. */}
-          <ol>
-            {PROGRAM.map((b) => (
-              <li
-                key={b.from}
-                style={{ minHeight: `${(b.to - b.from) * 1.7}px` }}
-                className={`mb-1 flex gap-4 px-4 py-3 md:gap-8 md:px-6 ${b.highlight ? "bg-orange" : "bg-mist"}`}
-              >
-                <time className="tight tnum w-16 shrink-0 text-2xl leading-tight">{clock(b.from)}</time>
-                <div>
-                  <h3 className="text-2xl leading-tight">{b.title}</h3>
-                  {b.detail && <p className="mt-0.5">{b.detail}</p>}
+      <section className="wrap sec grid gap-10 lg:grid-cols-[4fr_8fr] lg:gap-16">
+        <div className="lg:sticky lg:top-8 lg:self-start">
+          <h2 className="h2">Den od devíti do pěti</h2>
+          <p className="lead mt-5">
+            Hlavně pro třeťáky, čtvrťáky a vysokoškoláky. Deváťáci mají vlastní Junior zónu s hrou.
+          </p>
+          <p className="mt-4 text-muted">
+            Tohle je návrh programu. Časy a jména hostů potvrdíme, než otevřeme registraci.
+          </p>
+        </div>
+        {/* Výška řádku odpovídá délce bloku. */}
+        <ol className="border-2 border-ink">
+          {PROGRAM.map((b, i) => (
+            <li
+              key={b.from}
+              style={{ minHeight: `${(b.to - b.from) * 1.7}px` }}
+              className={`flex gap-4 px-4 py-3 md:gap-8 md:px-6 ${b.highlight ? "bg-yellow" : i % 2 ? "" : "bg-mist"}`}
+            >
+              <time className="tight tnum w-16 shrink-0 text-2xl leading-tight">{clock(b.from)}</time>
+              <div>
+                <h3 className="text-2xl leading-tight">{b.title}</h3>
+                {b.detail && <p className="mt-0.5">{b.detail}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="on-dark bg-ink text-paper">
+        <div className="wrap sec">
+          <h2 className="h2">Čtyři vstupenky</h2>
+          <ul className="mt-10 grid gap-5 text-ink sm:grid-cols-2 lg:grid-cols-4">
+            {WAYS.map((w) => (
+              <li key={w.title} className="flex flex-col bg-yellow">
+                <div className="border-b-4 border-dashed border-ink px-5 py-4">
+                  <span className="font-bold">I4F Summit 2027</span>
                 </div>
+                <div className="grow px-5 pb-8 pt-5">
+                  <h3 className="h3">{w.title}</h3>
+                  <p className="mt-2">{w.text}</p>
+                </div>
+                <span aria-hidden className="flex justify-between bg-ink">
+                  {Array.from({ length: 9 }, (_, i) => (
+                    <span key={i} className="-mt-3 h-6 w-6 rounded-full bg-ink" />
+                  ))}
+                </span>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
-      <section className="bg-pink">
-        <div className="wrap grid gap-10 py-14 md:py-20 lg:grid-cols-[1fr_2fr] lg:gap-16">
-          <h2 className="h2">Čtyři cesty dovnitř</h2>
-          <dl className="grid gap-8 sm:grid-cols-2">
-            {WAYS.map((w) => (
-              <div key={w.title}>
-                <dt className="h3 tight">{w.title}</dt>
-                <dd className="mt-2">{w.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="wrap grid gap-8 py-14 md:py-20 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <section className="wrap sec grid gap-8 lg:grid-cols-[4fr_8fr] lg:gap-16">
         <h2 className="h2">Než přijedeš</h2>
         <ul className="lead max-w-prose space-y-4">
-          <li>Partneři na Summitu nesmějí nic prodávat ani sbírat kontakty.</li>
-          <li>Jestli ti ještě není 18, přijeď se školou, nebo přines souhlas rodičů.</li>
-          <li>Bude se fotit. Při registraci zaškrtneš, jestli na fotkách chceš být.</li>
+          <li>
+            <strong>Ještě ti není 18?</strong> Přijeď se školou, nebo přines souhlas rodičů.
+          </li>
+          <li>
+            <strong>Bude se fotit.</strong> Při registraci zaškrtneš, jestli na fotkách chceš být.
+          </li>
+          <li>
+            <strong>Nic si nekoupíš.</strong> Partneři nesmějí prodávat ani sbírat kontakty.
+          </li>
+          <li>
+            <strong>Připrav si dvě otázky.</strong> Ty, na které se jinak nemáš koho zeptat.
+          </li>
         </ul>
       </section>
 
-      <Newsletter />
+      <Newsletter
+        title="Míst je 300. Dáme ti vědět, až je otevřeme."
+        lead="Pošleme datum, město a odkaz na registraci dřív, než je dáme na sítě."
+      />
     </>
   );
 }

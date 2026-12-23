@@ -42,9 +42,11 @@ export function Turnstile({ onToken }: { onToken: (token: string) => void }) {
           appearance: "interaction-only",
           callback: onToken,
           "expired-callback": () => onToken(""),
+          "error-callback": () => onToken(""),
         });
       },
-      () => {},
+      // Prázdný token uvolní odesílání, formulář pak vysvětlí, co se stalo.
+      () => onToken(""),
     );
     return () => {
       active = false;

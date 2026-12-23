@@ -33,7 +33,7 @@ export function Strip({ segments, label }: { segments: Segment[]; label: string 
           {s.value / total > 0.2 && (
             <>
               <span className="block truncate">{s.label}</span>
-              <span className="tight tnum block truncate text-lg leading-tight sm:text-xl">
+              <span className="tight tnum block truncate text-xl leading-tight sm:text-2xl">
                 {kc(s.value)}
               </span>
             </>

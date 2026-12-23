@@ -1,8 +1,8 @@
 project_id = "i4f"
 
 [auth]
-site_url = "http://localhost:5174"
-additional_redirect_urls = ["http://localhost:5174/**"]
+site_url = "http://localhost:5174/hrat/"
+additional_redirect_urls = ["http://localhost:5174/hrat/**"]
 
 # Funkce volá veřejný web bez přihlášení. Chrání je Turnstile, limity a kontrola dat.
 [functions.submit-form]

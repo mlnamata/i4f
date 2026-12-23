@@ -42,7 +42,7 @@ export function EventCard({ title, text, choices, outcome, next, onChoose, onNex
                 type="button"
                 disabled={c.blocked !== null}
                 onClick={() => onChoose(c.id)}
-                className="flex min-h-16 w-full flex-wrap items-baseline justify-between gap-x-4 rounded border-2 border-ink bg-paper px-4 py-4 text-left transition-colors duration-150 hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:border-muted disabled:bg-border disabled:text-ink"
+                className="flex min-h-16 w-full flex-wrap items-baseline justify-between gap-x-4 rounded-lg border-2 border-ink bg-paper px-4 py-4 text-left transition-colors duration-150 hover:bg-yellow disabled:cursor-not-allowed disabled:border-muted disabled:bg-border disabled:text-ink"
               >
                 <span className="text-lg font-bold">{c.label}</span>
                 <span className="small">{c.blocked ?? c.hint}</span>
@@ -65,9 +65,9 @@ export function EventCard({ title, text, choices, outcome, next, onChoose, onNex
 function Outcome(props: { tone: keyof typeof TONE; choice: string; message: string }) {
   const { className, label } = TONE[props.tone];
   return (
-    <div className={`p-5 sm:p-6 ${className}`}>
-      <p className="tight text-2xl">{label}</p>
-      <p className="mt-2 max-w-prose text-lg leading-snug">{props.message}</p>
+    <div className={`tear p-5 sm:p-7 ${className}`}>
+      <p className="tight text-4xl uppercase leading-none">{label}</p>
+      <p className="mt-3 max-w-prose text-xl leading-snug">{props.message}</p>
       <p className="small mt-3">Tvoje volba: {props.choice}</p>
     </div>
   );

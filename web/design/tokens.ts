@@ -3,23 +3,23 @@
 import type { Config } from "tailwindcss";
 
 export const colors = {
-  // Barvy vycházejí z českých bankovek, každá má v projektu svůj význam.
-  orange: "#F79321", // dvoustovka: značka, investice
-  green: "#0F7364", // stovka: rezerva, hra
-  pink: "#F2A9B8", // pětistovka: zábava, školy
-  ink: "#26174A", // tisícovka: text, výdaje, Summit
+  green: "#00694C", // hlavní plocha webu, rezerva
+  yellow: "#FFE033", // zvýrazňovač, mince, hlavní tlačítko
+  orange: "#FF7A1A", // investice, Summit
+  pink: "#F9A8C6", // zábava, události
+  ink: "#10231C", // text, povinné výdaje
   paper: "#FFFFFF",
-  mist: "#F1EEF6",
-  muted: "#5C5270",
-  border: "#CFC7DC",
-  error: "#B42318",
+  mist: "#EAF3E4", // proužky na papíře do tiskárny výplatních pásek
+  muted: "#465A4F",
+  border: "#B7CBBB",
+  error: "#BF2418", // dluhy a chyby
 };
 
 export const theme = {
   extend: {
     colors,
     fontFamily: { sans: ["Archivo", "Arial", "sans-serif"] },
-    maxWidth: { content: "1280px", prose: "62ch" },
+    maxWidth: { content: "1320px", prose: "62ch" },
     screens: { xs: "420px" },
   },
 } satisfies Config["theme"];

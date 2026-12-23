@@ -1,12 +1,12 @@
 // Po sestavení webu: 404.html, sitemap, robots a Content-Security-Policy s otisky vložených skriptů.
 import { createHash } from "node:crypto";
-import { readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { loadEnv } from "vite";
 import { PAGES } from "../app/content/pages.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const out = `${root}build/client/`;
+const out = `${root}${process.env.I4F_BUILD || "build"}/client/`;
 const env = loadEnv("production", root, "VITE_");
 const site = env.VITE_SITE_URL ?? "";
 const supabase = env.VITE_SUPABASE_URL ?? "";
@@ -20,7 +20,7 @@ function withCsp(html) {
     "default-src 'self'",
     `script-src 'self' ${TURNSTILE} ${[...new Set(hashes)].join(" ")}`.trim(),
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data:",
+    "img-src 'self' data: blob:",
     `connect-src 'self' ${supabase}`.trim(),
     `frame-src ${TURNSTILE}`,
     "object-src 'none'",
@@ -37,6 +37,9 @@ await writeFile(
   notFound.replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>|<link rel="modulepreload"[^>]*>/g, ""),
 );
 await rm(`${out}404`, { recursive: true });
+
+// Hra se staví zvlášť a běží na stejné doméně, takže stačí jedno nasazení.
+await cp(fileURLToPath(new URL("../../minihra/dist", import.meta.url)), `${out}hrat`, { recursive: true });
 
 const files = (await readdir(out, { recursive: true })).filter((f) => f.endsWith(".html"));
 for (const file of files) {

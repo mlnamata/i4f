@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { plural } from "../../engine/index.ts";
-import { Logo } from "../components/Logo";
+import { Bar } from "../components/Bar";
 import { Page, Step } from "../components/Screen";
 import { leagueWeek, type LeagueRow } from "../lib/api";
 
@@ -12,12 +12,11 @@ export default function League() {
   return (
     <Page
       header={
-        <div className="flex items-center justify-between">
-          <Logo />
+        <Bar>
           <a href="#/" className="inline-flex min-h-11 items-center link">
             Zpět do hry
           </a>
-        </div>
+        </Bar>
       }
     >
       <Step title="Liga tříd: tento týden">

@@ -12,7 +12,7 @@ export function Step({ title, children }: { title: string; children: ReactNode }
   }, []);
   return (
     <section className="rise">
-      <h1 ref={heading} tabIndex={-1} className="text-[2.25rem] leading-none outline-none sm:text-5xl">
+      <h1 ref={heading} tabIndex={-1} className="text-[2.75rem] outline-none sm:text-6xl">
         {title}
       </h1>
       {children}
@@ -48,7 +48,7 @@ export function Progress({ now, total, label }: { now: number; total: number; la
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
-          className={`h-2 flex-1 ${i < now - 1 ? "bg-paper" : i === now - 1 ? "bg-orange" : "bg-muted"}`}
+          className={`h-2.5 flex-1 ${i < now - 1 ? "bg-paper" : i === now - 1 ? "bg-yellow" : "bg-muted"}`}
         />
       ))}
     </div>
@@ -61,7 +61,9 @@ export function Stats({ items }: { items: { label: string; value: string; alert?
       {items.map((i) => (
         <div key={i.label}>
           <dt className="small text-border">{i.label}</dt>
-          <dd className={`tight tnum text-xl ${i.alert ? "underline decoration-2 underline-offset-4" : ""}`}>
+          <dd
+            className={`tight tnum text-2xl leading-tight ${i.alert ? "underline decoration-2 underline-offset-4" : ""}`}
+          >
             {i.value}
           </dd>
         </div>

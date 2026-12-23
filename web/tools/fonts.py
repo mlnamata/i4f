@@ -21,7 +21,7 @@ CZECH = "čďěňřšťůžČĎĚŇŘŠŤŮŽľĺŕĽĹŔ"
 OUT.mkdir(parents=True, exist_ok=True)
 for source, name, text in [("latin", "zaklad", BASIC), ("latin-ext", "cestina", CZECH)]:
     font = TTFont(SOURCE / f"files/archivo-{source}-wdth-normal.woff2")
-    font = instantiateVariableFont(font, {"wght": (400, 800), "wdth": (70, 100)})
+    font = instantiateVariableFont(font, {"wght": (400, 900), "wdth": (62, 100)})
     options = Options()
     options.flavor = "woff2"
     options.layout_features = ["kern", "mark", "mkmk", "ccmp", "locl", "tnum", "calt"]

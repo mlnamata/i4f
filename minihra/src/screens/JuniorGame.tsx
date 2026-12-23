@@ -16,7 +16,7 @@ import {
   type JuniorState,
 } from "../../engine/index.ts";
 import { EventCard } from "../components/EventCard";
-import { Logo } from "../components/Logo";
+import { Bar } from "../components/Bar";
 import { MoneySlider } from "../components/MoneySlider";
 import { Page, Progress, Stats, Step } from "../components/Screen";
 import { SEGMENT, Strip } from "../components/Strip";
@@ -25,11 +25,12 @@ import { GOALS } from "../lib/goals";
 interface Props {
   setup: JuniorSetup;
   saved: JuniorDecision[];
+  onQuit: () => void;
   onProgress: (decisions: JuniorDecision[]) => void;
   onDone: (log: JuniorLog) => void;
 }
 
-function resume(setup: JuniorSetup, saved: JuniorDecision[]): JuniorState {
+export function resumeJunior(setup: JuniorSetup, saved: JuniorDecision[]): JuniorState {
   let s = newJuniorGame(setup);
   for (const d of saved) {
     s = allocateMonth(s, d.fun);
@@ -39,8 +40,8 @@ function resume(setup: JuniorSetup, saved: JuniorDecision[]): JuniorState {
   return s;
 }
 
-export function JuniorGame({ setup, saved, onProgress, onDone }: Props) {
-  const [game, setGame] = useState(() => resume(setup, saved));
+export function JuniorGame({ setup, saved, onQuit, onProgress, onDone }: Props) {
+  const [game, setGame] = useState(() => resumeJunior(setup, saved));
   const [decisions, setDecisions] = useState(saved);
   const [fun, setFun] = useState(saved.at(-1)?.fun ?? 50);
   const [outcome, setOutcome] = useState<(JuniorOutcome & { choice: string }) | null>(null);
@@ -78,12 +79,16 @@ export function JuniorGame({ setup, saved, onProgress, onDone }: Props) {
     <Page
       header={
         <>
-          <div className="flex items-center justify-between gap-4">
-            <Logo />
-            <p className="tnum small">
-              {JUNIOR_MONTHS[game.month]}, měsíc {month} z {JUNIOR.months}
-            </p>
-          </div>
+          <Bar>
+            <span className="flex items-center gap-5">
+              <p className="tnum small">
+                {JUNIOR_MONTHS[game.month]}, měsíc {month} z {JUNIOR.months}
+              </p>
+              <button type="button" className="link small min-h-11" onClick={onQuit}>
+                Odejít
+              </button>
+            </span>
+          </Bar>
           <div className="mt-4">
             <Progress now={month} total={JUNIOR.months} label="Průběh hry" />
           </div>

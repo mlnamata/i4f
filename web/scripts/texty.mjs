@@ -2,9 +2,10 @@
 // Použití: npm run build -w web && npm run texty -w web
 import { readFile, writeFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
+import { PAGES as INFO } from "../app/content/pages.ts";
 
 const root = new URL("../", import.meta.url).pathname;
-const PAGES = ["index", "hra", "summit", "skoly", "partneri", "zapoj-se", "o-projektu", "kontakt", "404"];
+const PAGES = Object.values(INFO).map((p) => (p.path === "/" ? "index" : p.path.slice(1)));
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ javaScriptEnabled: false });

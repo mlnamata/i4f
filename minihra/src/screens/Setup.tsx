@@ -10,7 +10,7 @@ import {
   type SavingPlace,
   type StandardSetup,
 } from "../../engine/index.ts";
-import { Logo } from "../components/Logo";
+import { Bar } from "../components/Bar";
 import { OptionGroup } from "../components/OptionGroup";
 import { Page, Step } from "../components/Screen";
 import { GOALS } from "../lib/goals";
@@ -18,12 +18,11 @@ import { newSeed } from "../lib/storage";
 
 function SetupHeader({ onBack }: { onBack: () => void }) {
   return (
-    <div className="flex items-center justify-between">
-      <Logo />
+    <Bar>
       <button type="button" className="min-h-11 px-2 link" onClick={onBack}>
         Zpět
       </button>
-    </div>
+    </Bar>
   );
 }
 
@@ -80,7 +79,7 @@ export function StandardSetupScreen(props: { onBack: () => void; onStart: (setup
               detail: `${kc(STANDARD.housing[h])} měsíčně`,
             }))}
           />
-          <p aria-live="polite" className="bg-mist px-5 py-4">
+          <p aria-live="polite" className="bg-yellow px-5 py-4 text-lg">
             {left >= 0
               ? `Po bydlení a jídle, dopravě a mobilu (${kc(livingCost)}) ti první rok zbyde ${kc(left)} měsíčně.`
               : `Pozor: s jídlem, dopravou a mobilem (${kc(livingCost)}) ti první rok bude chybět ${kc(-left)} měsíčně. Co chybí, si půjčuješ s úrokem 25 % ročně.`}

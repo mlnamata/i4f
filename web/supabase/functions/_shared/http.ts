@@ -39,13 +39,13 @@ export function serve(
       try {
         body = JSON.parse(text);
       } catch {
-        return send(fail(400, "Data nedorazila celá. Zkuste to znovu."));
+        return send(fail(400, "Data nedorazila celá, je potřeba odeslat je znovu."));
       }
       const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "";
       return send(await handler(body, { ipHash: await hash(ip, salt) }));
     } catch (e) {
       console.error(e);
-      return send(fail(500, "Něco se u nás pokazilo. Zkuste to prosím za chvíli znovu."));
+      return send(fail(500, "Něco se u nás pokazilo. Za chvíli to půjde zkusit znovu."));
     }
   };
 }

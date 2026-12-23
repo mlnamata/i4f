@@ -9,6 +9,7 @@ web/supabase/.temp/
 dist/
 .DS_Store
 build/
+build-*/
 .react-router/
 test-results/
 playwright-report/

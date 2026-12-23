@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router";
 import type { FormName } from "../../supabase/functions/_shared/schemas";
 import { site } from "../content/site";
@@ -23,27 +23,55 @@ interface Props {
   /** Přesné znění souhlasu, bez něj se zaškrtávací pole neukáže */
   consent?: string;
   submit: string;
-  success: string;
+  /** Co se stane po odeslání, krok po kroku */
+  success: { title: string; next: string[] };
+  /** Studentům tykáme, učitelům a firmám vykáme */
+  polite?: boolean;
 }
 
 const control =
-  "mt-1.5 block w-full rounded border-2 border-ink bg-paper px-3 text-base text-ink aria-[invalid=true]:border-error";
+  "mt-1.5 block w-full rounded-lg border-2 border-ink bg-paper px-3 text-base text-ink aria-[invalid=true]:border-error";
 
-export function Form({ form, fields, consent, submit, success }: Props) {
+export function Form({ form, fields, consent, submit, success, polite = false }: Props) {
   const id = useId();
   const element = useRef<HTMLFormElement>(null);
-  const done = useRef<HTMLParagraphElement>(null);
+  const done = useRef<HTMLDivElement>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failure, setFailure] = useState<string | null>(null);
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [touched, setTouched] = useState(false);
-  const [token, setToken] = useState("");
+  const [round, setRound] = useState(0);
+  const guard = useRef<{ token: string; waiting: ((token: string) => void) | null }>({
+    token: "",
+    waiting: null,
+  });
 
   useEffect(() => {
     if (state === "done") done.current?.focus();
   }, [state]);
 
-  const fallback = `Něco se nepovedlo. Zkuste to prosím znovu${site.email ? `, nebo nám napište na ${site.email}` : ""}.`;
+  const say = (you: string, formal: string) => (polite ? formal : you);
+  const mail = site.email ? say(`, nebo napiš na ${site.email}`, `, nebo napište na ${site.email}`) : "";
+  const failed = say("Nepodařilo se to odeslat. Zkus to znovu", "Nepodařilo se to odeslat. Zkuste to znovu");
+  const blocked = say(
+    "Nenačetla se ochrana proti robotům. Vypni pro tuhle stránku blokování reklam a zkus to znovu",
+    "Nenačetla se ochrana proti robotům. Vypněte pro tuhle stránku blokování reklam a zkuste to znovu",
+  );
+
+  const onToken = useCallback((token: string) => {
+    guard.current.token = token;
+    guard.current.waiting?.(token);
+    guard.current.waiting = null;
+  }, []);
+
+  /** Ověření běží na pozadí. Když ještě není hotové, odeslání na něj chvíli počká. */
+  function waitForToken(): Promise<string> {
+    if (guard.current.token) return Promise.resolve(guard.current.token);
+    return new Promise((resolve) => {
+      guard.current.waiting = resolve;
+      setTimeout(() => resolve(guard.current.token), 12_000);
+    });
+  }
 
   async function send() {
     const raw = new window.FormData(element.current!);
@@ -62,32 +90,46 @@ export function Form({ form, fields, consent, submit, success }: Props) {
       element.current!.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    if (!hasForms) return setFailure("Formulář zatím není spuštěný. Otevřeme ho před startem projektu.");
-    if (!token) return setFailure("Ještě ověřujeme, že nejste robot. Zkuste to za pár vteřin znovu.");
 
     setState("busy");
-    const result = await callFunction("submit-form", {
-      form,
-      data,
-      turnstileToken: token,
-      website: String(raw.get("website") ?? ""),
-    });
+    const token = await waitForToken();
+    const result = token
+      ? await callFunction("submit-form", {
+          form,
+          data,
+          turnstileToken: token,
+          website: String(raw.get("website") ?? ""),
+        })
+      : { ok: false, error: `${blocked}${mail}.` };
     if (result.ok) return setState("done");
+    // Ověření platí jen na jeden pokus, pro další se načte nové.
+    guard.current.token = "";
+    setRound((r) => r + 1);
     setState("idle");
-    setToken("");
-    setFailure(result.error ?? fallback);
+    setFailure(result.error ?? `${failed}${mail}.`);
   }
+
+  function forgive(e: React.FormEvent<HTMLFormElement>) {
+    const { name } = e.target as HTMLInputElement;
+    if (!errors[name]) return;
+    const rest = { ...errors };
+    delete rest[name];
+    setErrors(rest);
+  }
+
+  if (!hasForms) return <FormClosed polite={polite} />;
 
   if (state === "done")
     return (
-      <p
-        ref={done}
-        tabIndex={-1}
-        role="status"
-        className="lead bg-green p-6 font-bold text-paper outline-none"
-      >
-        {success}
-      </p>
+      <div ref={done} tabIndex={-1} role="status" className="tear bg-mist p-6 text-ink outline-none md:p-10">
+        <p className="stamp text-3xl text-green md:text-4xl">Přijato</p>
+        <p className="h3 tight mt-6 uppercase">{success.title}</p>
+        <ol className="mt-4 list-decimal space-y-2 pl-6 text-lg">
+          {success.next.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ol>
+      </div>
     );
 
   const errorClass = "mt-1.5 w-fit bg-error px-2 py-1 text-[0.9375rem] font-bold text-paper";
@@ -98,6 +140,7 @@ export function Form({ form, fields, consent, submit, success }: Props) {
       noValidate
       className="grid gap-5 sm:grid-cols-2"
       onFocus={() => setTouched(true)}
+      onInput={forgive}
       onSubmit={(e) => {
         e.preventDefault();
         if (state !== "busy") void send();
@@ -167,7 +210,7 @@ export function Form({ form, fields, consent, submit, success }: Props) {
             ) : f.type === "select" ? (
               <select {...shared} defaultValue="" className={`${control} h-12`}>
                 <option value="" disabled>
-                  Vyberte
+                  {say("Vyber", "Vyberte")}
                 </option>
                 {f.options!.map((o) => (
                   <option key={o.value} value={o.value}>
@@ -222,9 +265,9 @@ export function Form({ form, fields, consent, submit, success }: Props) {
         </div>
       )}
 
-      {hasForms && touched && (
-        <div className="sm:col-span-2">
-          <Turnstile key={failure} onToken={setToken} />
+      {touched && (
+        <div className="empty:hidden sm:col-span-2">
+          <Turnstile key={round} onToken={onToken} />
         </div>
       )}
 
@@ -232,11 +275,42 @@ export function Form({ form, fields, consent, submit, success }: Props) {
         <button type="submit" aria-disabled={state === "busy"} className="btn btn-main w-full sm:w-auto">
           {state === "busy" ? "Odesílám…" : submit}
         </button>
-        <p role="alert" className={failure ? errorClass : ""}>
+        <p role="alert" className={failure ? `${errorClass} !mt-4` : ""}>
           {failure}
         </p>
       </div>
     </form>
+  );
+}
+
+/** Dokud není nastavený server, formulář se vůbec neukáže, ať nikdo nepíše do prázdna. */
+function FormClosed({ polite }: { polite: boolean }) {
+  return (
+    <div className="self-start border-2 border-ink bg-paper p-6 text-ink md:p-10">
+      <p className="stamp text-2xl text-error">Ještě neotevřeno</p>
+      <p className="h3 tight mt-6 uppercase">Formulář spustíme se startem projektu</p>
+      <p className="mt-3 max-w-prose text-lg">
+        {polite
+          ? "Do té doby můžete použít materiály ke stažení a hru, obojí funguje bez objednávky i registrace."
+          : "Do té doby můžeš projít lekce a zahrát si hru, obojí funguje bez registrace."}
+        {site.email && (
+          <>
+            {" "}
+            {polite ? "Napište nám na" : "Napiš nám na"}{" "}
+            <a href={`mailto:${site.email}`} className="link">
+              {site.email}
+            </a>
+            .
+          </>
+        )}
+      </p>
+      <Link
+        to={polite ? "/ke-stazeni" : "/nauc-se"}
+        className="link mt-4 inline-flex min-h-11 items-center text-lg font-bold"
+      >
+        {polite ? "Materiály ke stažení" : "Projít lekce"}
+      </Link>
+    </div>
   );
 }
 

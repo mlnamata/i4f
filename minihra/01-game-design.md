@@ -132,7 +132,10 @@ Sloupec „Většina her“ je rozmezí od 10. do 90. percentilu.
 - **3 největší rozhodnutí**: co hráče stálo nebo přineslo nejvíc peněz (z logu rozhodnutí).
 - Graf jmění po letech; čárkovaně „co kdybys investoval pravidelně“ (vyvážená strategie se stejnou kariérou a bydlením).
 - Projekce na 30 let (bez dalších událostí).
+- U každého z těchto rozhodnutí je odkaz na lekci na webu, která ho vysvětluje.
 - Tlačítka: Hrát znovu · Sdílet výsledek (obrázek bez osobních údajů) · Chci na I4F Summit.
+
+**Stavy mimo hru:** rozehraná hra se ukládá v prohlížeči a jde z ní odejít a vrátit se. Poškozená uložená hra se zahodí a začne nová. Když hra spadne, ukáže bankomat s tlačítkem na nové načtení. Liga a stránka pro učitele bez připojeného serveru řeknou, že se spustí s projektem.
 
 ## 5. Režim Junior (9. třída ZŠ)
 
@@ -168,7 +171,7 @@ Sloupec „Většina her“ je rozmezí od 10. do 90. percentilu.
 
 | Část | Řešení |
 | --- | --- |
-| Frontend | React 18 + TypeScript + Vite + Tailwind, PWA, běží na `hra.<domena>` |
+| Frontend | React 18 + TypeScript + Vite + Tailwind, PWA, běží na `/hrat/` na stejné doméně jako web, sestavuje se spolu s ním |
 | Herní logika | čistý TypeScript modul `engine/` bez závislosti na UI (stejný kód v prohlížeči i v Edge Function), deterministický podle `seed` |
 | Data | Supabase: tabulky `classes`, `game_results`, funkce `league_week` – viz [migrace databáze](../web/supabase/migrations/20270101000000_init.sql) |
 | Ukládání výsledku | Edge Function `submit-game` přepočítá skóre z `seed` a rozhodnutí a teprve pak uloží |

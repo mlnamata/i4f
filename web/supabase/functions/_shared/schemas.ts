@@ -2,14 +2,14 @@
 import * as z from "zod/mini";
 import { AUDIENCES, GRADES, MODULE_KEYS, INTERESTS, ROLE_KEYS, TOPICS } from "./options.ts";
 
-const REQUIRED = "Tohle pole potřebujeme vyplnit.";
+const REQUIRED = "Tohle pole je potřeba vyplnit.";
 
 const text = (max: number, min = 1) =>
   z
     .string(REQUIRED)
     .check(
       z.trim(),
-      z.minLength(min, min > 1 ? "Napište prosím aspoň dva znaky." : REQUIRED),
+      z.minLength(min, min > 1 ? "Potřebujeme aspoň dva znaky." : REQUIRED),
       z.maxLength(max, `Text je moc dlouhý, vejde se sem ${max} znaků.`),
     );
 const optional = (max: number) =>
@@ -22,8 +22,9 @@ const email = z
     z.email("V e-mailu něco chybí."),
     z.maxLength(200, "E-mail je moc dlouhý."),
   );
-const pick = <const T extends readonly string[]>(values: T) => z.enum(values, "Vyberte jednu z možností.");
-const consent = z.literal(true, "Bez souhlasu formulář nemůžeme přijmout.");
+const pick = <const T extends readonly string[]>(values: T) =>
+  z.enum(values, "Je potřeba vybrat jednu možnost.");
+const consent = z.literal(true, "Bez souhlasu formulář nejde odeslat.");
 
 export const SCHEMAS = {
   newsletter: z.object({ email, audience: pick(AUDIENCES), consent }),
@@ -34,10 +35,10 @@ export const SCHEMAS = {
     contact_email: email,
     grade: pick(GRADES),
     student_count: z.coerce
-      .number("Napište počet číslem.")
+      .number("Sem patří jen číslo.")
       .check(
-        z.int("Napište počet číslem."),
-        z.gte(1, "Napište počet číslem."),
+        z.int("Sem patří jen číslo."),
+        z.gte(1, "Sem patří jen číslo."),
         z.lte(200, "Nejvýš 200 žáků na jeden workshop."),
       ),
     module: pick(MODULE_KEYS),

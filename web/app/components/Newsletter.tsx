@@ -1,21 +1,34 @@
 import { CONSENTS } from "../../supabase/functions/_shared/consents";
 import { Form } from "./Form";
 
-export function Newsletter() {
+interface Props {
+  title?: string;
+  lead?: string;
+}
+
+export function Newsletter({
+  title = "Jednou měsíčně, a jen když je co říct",
+  lead = "Nová lekce, výzva ve hře, pořadí tříd a termíny. Odhlásíš se jedním klikem.",
+}: Props) {
   return (
-    <section id="novinky" className="bg-orange text-ink">
-      <div className="wrap grid gap-10 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
+    <section id="novinky" className="on-yellow bg-yellow text-ink">
+      <div className="wrap sec grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h2 className="h2">Napíšeme ti, až otevřeme registraci</h2>
-          <p className="lead mt-4 max-w-md">
-            Jednou měsíčně přijde e-mail s termíny, novou výzvou a pořadím ligy.
-          </p>
+          <h2 className="h2">{title}</h2>
+          <p className="lead mt-4 max-w-md">{lead}</p>
         </div>
         <Form
           form="newsletter"
           submit="Odebírat novinky"
           consent={CONSENTS.newsletter}
-          success="Poslali jsme ti e-mail. Klikni v něm na odkaz, tím odběr potvrdíš."
+          success={{
+            title: "Teď se podívej do e-mailu",
+            next: [
+              "Přijde ti zpráva s odkazem.",
+              "Klikni na něj, tím odběr potvrdíš.",
+              "Nic nepřišlo? Zkus spam.",
+            ],
+          }}
           fields={[
             { name: "email", label: "E-mail", type: "email", autoComplete: "email" },
             {
@@ -23,10 +36,10 @@ export function Newsletter() {
               label: "Kdo jsi",
               type: "select",
               options: [
-                { value: "student", label: "Student nebo studentka" },
-                { value: "ucitel", label: "Učitel nebo učitelka" },
-                { value: "partner", label: "Z firmy nebo organizace" },
-                { value: "jine", label: "Někdo jiný" },
+                { value: "student", label: "Studuju" },
+                { value: "ucitel", label: "Učím" },
+                { value: "partner", label: "Jsem z firmy nebo organizace" },
+                { value: "jine", label: "Něco jiného" },
               ],
             },
           ]}

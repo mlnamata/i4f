@@ -24,10 +24,11 @@ web/
   app/
     routes/              # jedna stránka = jeden soubor
     components/
-    content/             # texty a data: site (kontakty, tým), modules, program, faq, stats, pages
-    lib/                 # odesílání formulářů, SEO, výpočet výplaty
+    content/             # texty a data: site (kontakty, tým), cisla (zákonná čísla), lekce, slovnicek, materialy, pages…
+    lib/                 # formuláře, SEO, výpočty mzdy, půjček a spoření
   design/                # barvy, písma a společné styly, používá je i hra
   public/                # logo, náhledy pro sdílení, materiály v PDF
+  tisk/                  # příručky, listy, plakát a šablony na sítě
   scripts/               # úpravy po sestavení, náhledy, PDF, texty, kontrola chybějících údajů
   supabase/
     migrations/          # databáze
@@ -40,25 +41,17 @@ Texty jsou v `content/`, aby je mohl upravit i neprogramátor přes GitHub bez z
 
 ## 3. Routing a předrenderování
 
-```ts
-// react-router.config.ts
-import type { Config } from "@react-router/dev/config";
+Seznam stránek je jen v `app/content/pages.ts`. Berou si z něj meta tagy, předrenderování, sitemap, náhledy pro sdílení i testy.
 
-export default {
-  ssr: false,
-  prerender: [
-    "/",
-    "/hra",
-    "/summit",
-    "/skoly",
-    "/partneri",
-    "/zapoj-se",
-    "/o-projektu",
-    "/kontakt",
-    "/ochrana-osobnich-udaju",
-  ],
-} satisfies Config;
+Hra je samostatná aplikace, ale běží na stejné doméně pod **`/hrat/`**. `npm run build -w web` ji sestaví jako první a zkopíruje do `build/client/hrat`, takže se nasazuje jediný projekt. Učitel se přihlašuje na `/hrat/#/ucitel`, žáci mají ligu na `/hrat/#/liga`.
+
+**Údržba:** pro plánovaný výpadek přidej ve Vercelu do `vercel.json` přesměrování, které všechny adresy pošle na připravenou stránku, a po skončení ho smaž:
+
+```json
+{ "rewrites": [{ "source": "/((?!assets|brand|udrzba).*)", "destination": "/udrzba/index.html" }] }
 ```
+
+**404:** `404.html` nemá žádný JavaScript, Vercel ho vrací na libovolné neznámé adrese.
 
 ## 4. Formuláře a data
 
@@ -120,7 +113,7 @@ Shrnutí pro vývoj. Nejde o právní radu – texty zásad nechat před spušt�
 
 ## 8. Bezpečnost
 
-- `Content-Security-Policy` vkládá do každé stránky `scripts/postbuild.mjs` (vlastní doména, Supabase, Turnstile), u hry je ve `vercel.json`. Ostatní hlavičky jsou ve `vercel.json`: `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
+- `Content-Security-Policy` vkládá do každé stránky `scripts/postbuild.mjs` (vlastní doména, Supabase, Turnstile), i do hry. Ostatní hlavičky jsou ve `vercel.json`: `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
 - Service role klíč Supabase jen v Edge Functions, nikdy ve frontendu ani v repu. Tajné hodnoty v proměnných prostředí Vercel a Supabase.
 - Zapnuté RLS na všech tabulkách, ověřit přes Supabase Advisors před spuštěním.
 - Admin přístup (tým) přes Supabase Auth s magic linkem, role uložená v tabulce `admins`.
@@ -137,35 +130,35 @@ Shrnutí pro vývoj. Nejde o právní radu – texty zásad nechat před spušt�
 | `EMAIL_API_KEY` | Edge Functions | **tajná** |
 | `EMAIL_FROM` | Edge Functions | odesílatel s ověřenou doménou |
 | `TEAM_NOTIFY_EMAIL` | Edge Functions | kam chodí upozornění |
-| `ALLOWED_ORIGINS` | Edge Functions | adresy webu a hry oddělené čárkou |
+| `ALLOWED_ORIGINS` | Edge Functions | adresa webu, víc adres oddělit čárkou |
 | `HASH_SALT` | Edge Functions | **tajná**, náhodný text pro otisky IP adres |
-| `VITE_SITE_URL`, `VITE_GAME_URL`, `VITE_WEB_URL` | frontend | adresy webu a hry |
+| `VITE_SITE_URL` | frontend | adresa webu bez lomítka na konci. Dokud chybí, web se neindexuje. |
 
-Vzory jsou v `web/.env.example`, `web/supabase/.env.example` a `minihra/.env.example`.
+Vzory jsou v `web/.env.example` a `web/supabase/.env.example`. Hra si bere stejné proměnné jako web.
 
 ## 10. Vývojový postup
 
 - Větev `main` = produkce. Hotové změny jdou rovnou do `main` (rozhodnutí z 22. 12. 2026), předtím musí projít `npm run check`.
 - GitHub Actions při každém pushi: `lint`, `typecheck`, `test`, `build`.
-- Playwright smoke test: všechny stránky vrátí 200, formulář workshopu jde odeslat (s testovacím Turnstile klíčem), 404 funguje.
+- Playwright: každá stránka na počítači i mobilu (stav, konzole, přístupnost podle axe, přetékání od 320 px), odkazy a kotvy, menu, všech sedm lekcí, 404, hra. Formuláře se testují na druhém sestavení s vymyšlenými klíči a napodobeným serverem.
 
 ## 11. Spuštění krok za krokem
 
 1. **Supabase:** nový projekt v regionu Frankfurt. Ve složce `web`: `npx supabase link`, `npx supabase db push`, `npx supabase secrets set --env-file supabase/.env`, `npx supabase functions deploy`.
-2. **Přihlášení učitelů:** v Supabase nastavit vlastní SMTP (Brevo) a povolit adresu hry v Auth → URL Configuration.
+2. **Přihlášení učitelů:** v Supabase nastavit vlastní SMTP (Brevo) a povolit `https://<doména>/hrat/**` v Auth → URL Configuration.
 3. **Mazání dat:** zapnout `pg_cron` a spustit příkazy na konci migrace.
 4. **Turnstile:** web v Cloudflare, klíče podle tabulky výše.
 5. **Brevo:** ověřit doménu odesílatele (SPF, DKIM).
-6. **Vercel:** dva projekty ze stejného repozitáře, Root Directory `web` a `minihra`, proměnné podle vzorů.
+6. **Vercel:** jeden projekt, Root Directory `web`, zapnuté „Include files outside the root directory“ (hra je ve vedlejší složce), proměnné podle vzorů.
 7. **Kontrola:** `npm run chybi -w web` vypíše, co ještě chybí. Odeslat každý formulář a dohrát jednu hru s kódem třídy.
 
 ## 12. Akceptační kritéria MVP (do 31. 8. 2027)
 
 - [ ] Stránky Domů, Hra, Pro školy, Pro partnery, O projektu, Kontakt, Ochrana osobních údajů, 404
 - [ ] Formuláře: newsletter (double opt-in), objednávka workshopu, partnerská poptávka, kontakt – data v Supabase, e-mail týmu odchází
-- [ ] Odkaz do minihry funguje
+- [ ] Hra běží na `/hrat/`
 - [ ] Lighthouse mobil ≥ 90 ve všech kategoriích na úvodní stránce
-- [ ] Bez vodorovného posunu od 360 px, ovladatelné klávesnicí
+- [ ] Bez vodorovného posunu od 320 px, ovladatelné klávesnicí
 - [ ] Všechna čísla na webu mají odkaz na zdroj
 - [ ] Meta tagy, OG obrázky, sitemap, robots
 - [ ] RLS zapnuté, žádný tajný klíč ve frontendu, Supabase Advisors bez kritických nálezů

@@ -5,35 +5,43 @@ Při změně palety uprav slovník COLORS a páry v PAIRS.
 """
 
 COLORS = {
-    "orange": "#F79321",
-    "green": "#0F7364",
-    "pink": "#F2A9B8",
-    "ink": "#26174A",
+    "green": "#00694C",
+    "yellow": "#FFE033",
+    "orange": "#FF7A1A",
+    "pink": "#F9A8C6",
+    "ink": "#10231C",
     "paper": "#FFFFFF",
-    "mist": "#F1EEF6",
-    "muted": "#5C5270",
-    "border": "#CFC7DC",
-    "error": "#B42318",
+    "mist": "#EAF3E4",
+    "muted": "#465A4F",
+    "border": "#B7CBBB",
+    "error": "#BF2418",
 }
 
 # (text, pozadí)
 PAIRS = [
     ("ink", "paper"),
     ("ink", "mist"),
+    ("ink", "yellow"),
     ("ink", "orange"),
     ("ink", "pink"),
     ("ink", "border"),
     ("muted", "paper"),
     ("muted", "mist"),
     ("paper", "ink"),
-    ("paper", "green"),
-    ("green", "paper"),
-    ("orange", "ink"),
+    ("yellow", "ink"),
     ("pink", "ink"),
-    ("border", "ink"),
+    ("paper", "green"),
+    ("yellow", "green"),
+    ("green", "paper"),
+    ("green", "mist"),
     ("error", "paper"),
+    ("error", "mist"),
+    ("error", "yellow"),
     ("paper", "error"),
 ]
+
+# Dvojice, které se na text použít nesmějí. Kdyby prošly, je seznam zastaralý.
+FORBIDDEN = [("ink", "green"), ("orange", "green"), ("pink", "green"), ("muted", "border")]
 
 
 def _channel(c: float) -> float:
@@ -63,6 +71,14 @@ def grade(ratio: float) -> str:
 
 
 if __name__ == "__main__":
+    failed = []
     for fg, bg in PAIRS:
         r = contrast(COLORS[fg], COLORS[bg])
+        if r < 4.5:
+            failed.append(f"{fg} na {bg}")
         print(f"{fg:>14} na {bg:<14} {r:5.2f} : 1  {grade(r)}")
+    print("\nZakázané na text:")
+    for fg, bg in FORBIDDEN:
+        print(f"{fg:>14} na {bg:<14} {contrast(COLORS[fg], COLORS[bg]):5.2f} : 1")
+    if failed:
+        raise SystemExit("Pod 4,5 : 1 – " + ", ".join(failed))

@@ -58,7 +58,7 @@ export function PayStrip() {
       aria-valuenow={value}
       aria-valuetext={kc((FREE * value) / 100)}
       style={{ left: `${left}%` }}
-      className="group absolute inset-y-0 -ml-[22px] flex w-11 cursor-ew-resize touch-none items-center justify-center"
+      className="group absolute inset-y-0 -ml-[22px] flex w-11 cursor-ew-resize touch-none justify-center"
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId);
         e.currentTarget.focus();
@@ -67,7 +67,11 @@ export function PayStrip() {
       onKeyDown={keys(kind)}
     >
       <span aria-hidden className="h-full w-1.5 bg-ink transition-[width] duration-150 group-hover:w-2.5" />
-      <span aria-hidden className="absolute bottom-3 h-9 w-5 rounded-sm bg-ink" />
+      {/* Úchyty jsou v různé výšce, aby se při nulové rezervě nepřekryly. */}
+      <span
+        aria-hidden
+        className={`absolute h-10 w-10 rounded-full border-4 border-ink bg-yellow transition-transform duration-150 group-hover:scale-110 ${kind === "fun" ? "bottom-3" : "bottom-[3.75rem] md:bottom-16"}`}
+      />
     </div>
   );
 
@@ -105,7 +109,7 @@ export function PayStrip() {
       >
         <path d={`M${share(PAY.housing + PAY.living)},0 L100,0 L100,10 L0,10 Z`} />
       </svg>
-      <div ref={track} className="relative flex h-36 select-none overflow-hidden md:h-52">
+      <div ref={track} className="relative flex h-44 select-none md:h-60">
         <Part label="Zábava" share={fun} className="bg-pink text-ink" />
         <Part label="Rezerva" share={reserve} className="bg-green text-paper" />
         <Part label="Investice" share={invest} className="bg-orange text-ink" />

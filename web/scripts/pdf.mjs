@@ -1,90 +1,225 @@
-// Vysází dokumenty z repozitáře do PDF ve vzhledu I4F.
-// Použití: npm run pdf -w web
-import { mkdir, readFile } from "node:fs/promises";
+// Vysází příručky, pracovní listy, plakát a šablony ve vzhledu I4F.
+// Zdroje: dokumenty v docs/ a minihra/ (Markdown), stránky v web/tisk/.
+// Použití: npm run pdf -w web [-- část názvu]
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import { marked } from "marked";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const ORANGE = "#F79321";
+const only = process.argv[2];
+const PUBLIC = "web/public/materialy/";
+
+// lead = titulní strana s barvou, onePage = natěsno na jednu A4
 const DOCS = [
+  { from: "minihra/02-metodika-pro-ucitele.md", to: `${PUBLIC}metodika-prvnich-10-let.pdf`, tone: "orange" },
   {
-    from: "minihra/02-metodika-pro-ucitele.md",
-    to: "web/public/materialy/metodika-prvnich-10-let.pdf",
-    color: "#F2A9B8",
+    from: "docs/08-prirucka-lektora.md",
+    to: `${PUBLIC}prirucka-lektora.pdf`,
+    tone: "green",
+    art: ["Do tašky", "testy", "propisky", "flashka", "redukce", "voda"],
+    lead: "Jak vést devadesát minut o penězích, co dělat, když třída mlčí, a co nikdy neříkat.",
+  },
+  {
+    from: "docs/09-prirucka-ambasadora.md",
+    to: `${PUBLIC}prirucka-ambasadora.pdf`,
+    tone: "pink",
+    art: ["První měsíc", "zahrát si hru", "najít učitele", "domluvit workshop", "rozběhnout ligu"],
+    lead: "První čtyři týdny, zprávy k odeslání a osm věcí, které na škole fungují.",
+  },
+  { from: "docs/10-pruvodce-pro-hosty.md", to: `${PUBLIC}prirucka-mentora.pdf`, tone: "orange" },
+  {
+    from: "docs/06-eticky-kodex-partnera.md",
+    to: `${PUBLIC}eticky-kodex.pdf`,
+    tone: "ink",
+    onePage: true,
+    text: "11.6pt",
   },
   {
     from: "docs/02-partnersky-one-pager.md",
     to: "docs/pdf/partnersky-one-pager.pdf",
-    color: ORANGE,
+    tone: "orange",
     onePage: true,
   },
-  { from: "docs/04-scenar-workshopu.md", to: "docs/pdf/scenar-workshopu.pdf", color: "#F2A9B8" },
-  { from: "docs/05-test-znalosti.md", to: "docs/pdf/test-znalosti.pdf", color: "#F2A9B8" },
-  { from: "docs/06-eticky-kodex-partnera.md", to: "docs/pdf/eticky-kodex-partnera.pdf", color: ORANGE },
-  { from: "docs/07-souhlasy.md", to: "docs/pdf/souhlasy.pdf", color: ORANGE },
+  { from: "docs/04-scenar-workshopu.md", to: "docs/pdf/scenar-workshopu.pdf", tone: "yellow" },
+  { from: "docs/05-test-znalosti.md", to: "docs/pdf/test-znalosti.pdf", tone: "yellow" },
+  { from: "docs/07-souhlasy.md", to: "docs/pdf/souhlasy.pdf", tone: "yellow" },
+  {
+    from: "docs/11-provozni-prirucka-summitu.md",
+    to: "docs/pdf/provozni-prirucka-summitu.pdf",
+    tone: "orange",
+    art: ["Ten den", "8:30 registrace", "9:30 zahájení", "13:15 mentoring", "17:00 odchod"],
+    lead: "Kdo, kdy a kde. Pro tým a dobrovolníky, vytisknout a mít v kapse.",
+  },
+];
+const LAYOUTS = [
+  { from: "pruvodce", to: `${PUBLIC}pruvodce-prvni-vyplatou.pdf`, title: "Průvodce první výplatou" },
+  { from: "listy", to: `${PUBLIC}pracovni-listy.pdf`, title: "Pracovní listy s řešením" },
+  { from: "prezentace", to: `${PUBLIC}prezentace-workshop.pdf`, title: "Prezentace k workshopu I4F" },
+  { from: "plakat", to: `${PUBLIC}plakat-a3.pdf`, title: "Kam jde výplata" },
+  { from: "manual", to: `${PUBLIC}design-manual.pdf`, title: "I4F design manuál" },
+  { from: "jmenovky", to: "docs/pdf/jmenovky-summit.pdf", title: "Jmenovky na I4F Summit" },
 ];
 
 const asset = async (path, type) => `data:${type};base64,${(await readFile(root + path)).toString("base64")}`;
-const [base, czech, dark, mono] = await Promise.all([
+const svg = (name) => asset(`web/public/brand/i4f-${name}.svg`, "image/svg+xml");
+const [base, czech, tmava, svetla, jednobarevna, styl] = await Promise.all([
   asset("web/design/fonts/archivo-zaklad.woff2", "font/woff2"),
   asset("web/design/fonts/archivo-cestina.woff2", "font/woff2"),
-  asset("web/public/brand/i4f-tmava.svg", "image/svg+xml"),
-  asset("web/public/brand/i4f-jednobarevna.svg", "image/svg+xml"),
+  svg("tmava"),
+  svg("svetla"),
+  svg("jednobarevna"),
+  readFile(`${root}web/tisk/styl.css`, "utf8"),
 ]);
+const logo = { tmava, svetla, jednobarevna };
+const DARK = ["green", "ink"];
+const fonts = [
+  [base, ""],
+  [czech, "unicode-range: U+0100-017F;"],
+]
+  .map(
+    ([src, range]) =>
+      `@font-face { font-family: Archivo; src: url(${src}); font-weight: 400 900; font-stretch: 62% 100%; ${range} }`,
+  )
+  .join("\n");
 
-const css = ({ color, onePage }) => `
-@font-face { font-family: Archivo; src: url(${base}); font-weight: 400 800; font-stretch: 70% 100%; }
-@font-face { font-family: Archivo; src: url(${czech}); font-weight: 400 800; font-stretch: 70% 100%; unicode-range: U+0100-017F; }
-* { box-sizing: border-box; }
-@page { size: A4; margin: ${onePage ? "0 0 6mm" : "14mm 0"}; }
-@page :first { margin-top: 0; }
-body { margin: 0; color: #26174A; font: ${onePage ? "10pt/1.42" : "10.2pt/1.42"} Archivo, "DejaVu Sans", sans-serif; }
-header { background: ${color}; padding: ${onePage ? "9mm 16mm 7mm" : "14mm 16mm 10mm"}; display: flex; justify-content: space-between; align-items: flex-start; gap: 12mm; }
-header img { height: ${onePage ? "11mm" : "13mm"}; }
-h1, h2, h3 { font-weight: 800; font-stretch: 78%; line-height: 1.05; margin: 0; break-after: avoid; text-wrap: balance; }
-h1 { font-size: ${onePage ? "26pt" : "32pt"}; }
-main { padding: ${onePage ? "5mm" : "8mm"} 16mm 0; }
-h2 { font-size: 18pt; margin: 6.5mm 0 2.5mm; }
-h3 { font-size: ${onePage ? "13pt" : "13pt"}; margin: ${onePage ? "4mm 0 1.5mm" : "5mm 0 2mm"}; }
-main > :first-child { margin-top: 0; }
-p, ul, ol { margin: 0 0 ${onePage ? "2mm" : "2.5mm"}; }
-ul, ol { padding-left: 5mm; }
-li { margin-bottom: 1mm; }
-li, tr, blockquote { break-inside: avoid; }
-table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; }
-th { text-align: left; border-bottom: 0.6mm solid; padding: 1mm 2mm 1mm 0; }
-td { border-bottom: 0.25mm solid #26174A; padding: ${onePage ? "0.9mm" : "1.8mm"} 2mm ${onePage ? "0.9mm" : "1.8mm"} 0; vertical-align: top; }
-thead:not(:has(th:not(:empty))) { display: none; }
-.check { list-style: none; margin-left: -5mm; }
-td:first-child, th:first-child { padding-right: 4mm; }
-tr:has(td:nth-child(3)) td:first-child { white-space: nowrap; }
-td:empty { height: 9mm; width: 60%; }
-a { color: inherit; }
-code { font: inherit; background: ${color}; padding: 0 1mm; }
-hr { border: 0; break-after: page; }
-`;
+// Předložky a čísla s jednotkou nesmí zůstat na konci řádku. Značek HTML se to netýká.
+const glue = (html) =>
+  html.replace(/(<style>[\s\S]*?<\/style>|<[^>]+>)|([^<]+)/g, (_, tag, text) =>
+    tag
+      ? tag
+      : text
+          .replace(/(?<![\p{L}\p{N}])([kszvuoaiKSZVUOAI]) (?=[\p{L}\p{N}„])/gu, "$1\u00a0")
+          .replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0")
+          .replace(/(\d) (?=(Kč|%|mm|px|let|dní|dnů)(?!\p{L}))/gu, "$1\u00a0"),
+  );
+const html = (title, css, body) =>
+  `<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>${title}</title><style>${fonts}\n${styl}\n${css}</style></head>${glue(body)}</html>`;
 
+async function markdown(doc) {
+  const source = await readFile(root + doc.from, "utf8");
+  // Odkazy na soubory v repozitáři nemají na papíře smysl
+  const [, title, rest] = source
+    .replace(/\[([^\]]+)\]\((?!https?:)[^)]+\)/g, "$1")
+    .match(/^# (.+)\n([\s\S]*)$/);
+  const content = marked
+    .parse(rest)
+    .replace(/<ul>(?=\s*<li>(<input|☐))/g, '<ul class="check">')
+    .replace(/<input[^>]*>\s*|☐\s*/g, "");
+  const mark = DARK.includes(doc.tone) ? svetla : jednobarevna;
+  const head = doc.lead
+    ? `<section class="cover ${doc.tone}"><img class="logo" style="height:18mm;align-self:flex-start" src="${mark}" alt="I4F"><h1>${title}</h1><p class="lead">${doc.lead}</p><div class="art box" style="transform:rotate(-4deg);width:92mm;padding:7mm 8mm;font-size:16pt"><p class="tight" style="font-size:24pt;text-transform:uppercase;margin-bottom:3mm">${doc.art[0]}</p><ul class="check">${doc.art
+        .slice(1)
+        .map((t) => `<li>${t}</li>`)
+        .join("")}</ul></div><p class="bottom">Invest4Future, projekt studentů pro studenty</p></section>`
+    : `<header class="band ${doc.tone}"><h1>${title}</h1><img class="logo" src="${mark}" alt="I4F"></header>`;
+  const css = `@page { size: A4; margin: ${doc.onePage ? "0 0 5mm" : "15mm 0 14mm"}; } @page :first { margin-top: 0; ${doc.lead ? "margin-bottom: 0;" : ""} }`;
+  const missing = source.match(/\[DOPLNIT/g)?.length ?? 0;
+  return {
+    ...doc,
+    missing,
+    html: html(
+      title,
+      css,
+      `<body class="${doc.onePage ? "dense" : ""}"${doc.text ? ` style="--text:${doc.text}"` : ""}>${head}<main class="md">${content}</main></body>`,
+    ),
+  };
+}
+
+async function layout(doc) {
+  const { default: render, size } = await import(`../tisk/${doc.from}.mjs`);
+  const css = `@page { size: ${size.join(" ")}; margin: 0; } :root { --w: ${size[0]}; --h: ${size[1]}; }`;
+  return { ...doc, fixed: true, html: html(doc.title, css, `<body>${render({ logo })}</body>`) };
+}
+
+const wanted = (list) => list.filter((d) => !only || d.to.includes(only));
+const jobs = await Promise.all([...wanted(DOCS).map(markdown), ...wanted(LAYOUTS).map(layout)]);
 const browser = await chromium.launch();
+let bad = 0;
 await Promise.all(
-  DOCS.map(async (doc) => {
-    const markdown = (await readFile(root + doc.from, "utf8"))
-      // Jednopísmenné předložky nesmí zůstat na konci řádku
-      .replace(/(?<![\p{L}\p{N}])([kszvuoaiKSZVUOAI]) (?=[\p{L}\p{N}])/gu, "$1\u00a0")
-      // Odkazy na soubory v repozitáři nemají na papíře smysl
-      .replace(/\[([^\]]+)\]\((?!https?:)[^)]+\)/g, "$1");
-    const [, title, rest] = markdown.match(/^# (.+)\n([\s\S]*)$/);
+  jobs.map(async (doc) => {
     const page = await browser.newPage();
-    await page.setContent(
-      `<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>${title}</title><style>${css(doc)}</style></head>
-      <body><header><h1>${title}</h1><img src="${doc.color === ORANGE ? mono : dark}" alt="I4F"></header><main>${marked.parse(rest).replaceAll("<li>☐", '<li class="check">☐')}</main></body></html>`,
-    );
+    await page.setContent(doc.html);
     await page.evaluate(() => document.fonts.ready);
+    if (doc.fixed) {
+      // Text, který přetekl přes patičku nebo přes okraj stránky, by v PDF tiše zmizel.
+      const over = await page.$$eval(".page", (pages) =>
+        pages.flatMap((p, i) => {
+          const box = p.getBoundingClientRect();
+          const foot = p.querySelector(".foot, .note")?.getBoundingClientRect().top ?? box.bottom - 8;
+          const low = [...p.querySelectorAll("p,li,h1,h2,h3,div,span,img")].filter(
+            (e) => !e.closest(".foot, .note") && e.getBoundingClientRect().bottom > foot + 1,
+          );
+          return low.length ? [`strana ${i + 1}: ${low.at(-1).textContent.trim().slice(0, 40)}`] : [];
+        }),
+      );
+      if (over.length) {
+        bad++;
+        console.error(`PŘETÉKÁ ${doc.to}: ${over.join(" | ")}`);
+      }
+    }
     await mkdir(dirname(root + doc.to), { recursive: true });
-    await page.pdf({ path: root + doc.to, preferCSSPageSize: true, printBackground: true, tagged: true });
-    const missing = markdown.match(/\[DOPLNIT/g)?.length ?? 0;
-    console.log(`${doc.to}${missing ? `, chybí doplnit: ${missing}` : ""}`);
+    const pdf = await page.pdf({
+      path: root + doc.to,
+      preferCSSPageSize: true,
+      printBackground: true,
+      tagged: true,
+    });
+    const pages = pdf.toString("latin1").match(/\/Type\s*\/Page(?!s)/g).length;
+    if (doc.onePage && pages > 1) {
+      bad++;
+      console.error(`PŘETÉKÁ ${doc.to}: má ${pages} strany`);
+    }
+    if (doc.to.startsWith(PUBLIC)) await preview(page, doc);
+    console.log(`${doc.to}, stran: ${pages}${doc.missing ? `, chybí doplnit: ${doc.missing}` : ""}`);
+    await page.close();
   }),
 );
+
+/** Náhled první strany pro stránku Ke stažení. */
+async function preview(page, doc) {
+  const [w, h] = doc.fixed ? await page.$eval(".page", (p) => [p.offsetWidth, p.offsetHeight]) : [794, 1123];
+  await page.setViewportSize({ width: w, height: h });
+  const shot = await page.screenshot({ clip: { x: 0, y: 0, width: w, height: h } });
+  const small = await browser.newPage();
+  const webp = await small.evaluate(
+    async (src) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const c = document.createElement("canvas");
+      c.width = 480;
+      c.height = Math.round((480 * img.height) / img.width);
+      const g = c.getContext("2d");
+      g.imageSmoothingQuality = "high";
+      g.drawImage(img, 0, 0, c.width, c.height);
+      return c.toDataURL("image/webp", 0.86);
+    },
+    `data:image/png;base64,${shot.toString("base64")}`,
+  );
+  await small.close();
+  await writeFile((root + doc.to).replace(".pdf", ".webp"), Buffer.from(webp.split(",")[1], "base64"));
+}
+
+if (!only || "sablony".includes(only)) {
+  const { default: posts } = await import("../tisk/site.mjs");
+  await mkdir(`${root}docs/sablony`, { recursive: true });
+  await Promise.all(
+    posts({ logo }).map(async (p) => {
+      const page = await browser.newPage({ viewport: { width: p.width, height: p.height } });
+      await page.setContent(html(p.file, "", `<body>${p.html}</body>`));
+      await page.evaluate(() => document.fonts.ready);
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+      if (wide) {
+        bad++;
+        console.error(`PŘETÉKÁ docs/sablony/${p.file}`);
+      }
+      await page.screenshot({ path: `${root}docs/sablony/${p.file}` });
+      await page.close();
+    }),
+  );
+  console.log("docs/sablony/");
+}
 await browser.close();
+if (bad) process.exit(1);

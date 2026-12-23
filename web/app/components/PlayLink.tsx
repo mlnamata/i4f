@@ -1,16 +1,11 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router";
-import { GAME_URL } from "../lib/config";
+import { GAME_PATH } from "../lib/config";
 
-/** Odkaz do hry. Dokud hra nemá adresu, vede na stránku o hře. */
+/** Hra je samostatná aplikace na stejné doméně, proto obyčejný odkaz a ne přechod v routeru. */
 export function PlayLink({ className, children }: { className?: string; children: ReactNode }) {
-  return GAME_URL ? (
-    <a href={GAME_URL} className={className}>
+  return (
+    <a href={GAME_PATH} className={className}>
       {children}
     </a>
-  ) : (
-    <Link to="/hra" className={className}>
-      {children}
-    </Link>
   );
 }

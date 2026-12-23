@@ -22,7 +22,7 @@ import {
   type YearDecision,
 } from "../../engine/index.ts";
 import { EventCard } from "../components/EventCard";
-import { Logo } from "../components/Logo";
+import { Bar } from "../components/Bar";
 import { MoneySlider } from "../components/MoneySlider";
 import { Page, Progress, Stats, Step } from "../components/Screen";
 import { SEGMENT, Strip } from "../components/Strip";
@@ -31,18 +31,19 @@ import { shift, type Shares } from "../lib/shares";
 interface Props {
   setup: StandardSetup;
   saved: YearDecision[];
+  onQuit: () => void;
   onProgress: (decisions: YearDecision[]) => void;
   onDone: (log: StandardLog) => void;
 }
 
-function resume(setup: StandardSetup, saved: YearDecision[]): GameState {
+export function resumeStandard(setup: StandardSetup, saved: YearDecision[]): GameState {
   let s = newGame(setup);
   for (const d of saved) s = endOfYear(applyEvent(applyAllocation(s, d), d.choice).state);
   return s;
 }
 
-export function StandardGame({ setup, saved, onProgress, onDone }: Props) {
-  const [game, setGame] = useState(() => resume(setup, saved));
+export function StandardGame({ setup, saved, onQuit, onProgress, onDone }: Props) {
+  const [game, setGame] = useState(() => resumeStandard(setup, saved));
   const [decisions, setDecisions] = useState(saved);
   const [shares, setShares] = useState<Shares>(() => {
     const last = saved.at(-1);
@@ -78,12 +79,16 @@ export function StandardGame({ setup, saved, onProgress, onDone }: Props) {
       tone={game.phase !== "allocate" && !closing ? "event" : "plain"}
       header={
         <>
-          <div className="flex items-center justify-between gap-4">
-            <Logo />
-            <p className="tnum small">
-              Rok {year} z {STANDARD.years}, je ti {STANDARD.startAge + game.year}
-            </p>
-          </div>
+          <Bar>
+            <span className="flex items-center gap-5">
+              <p className="tnum small">
+                Rok {year} z {STANDARD.years}, je ti {STANDARD.startAge + game.year}
+              </p>
+              <button type="button" className="link small min-h-11" onClick={onQuit}>
+                Odejít
+              </button>
+            </span>
+          </Bar>
           <div className="mt-4">
             <Progress now={year} total={STANDARD.years} label="Průběh hry" />
           </div>
@@ -239,17 +244,19 @@ function YearEnd({ game, onNext }: { game: GameState; onNext: () => void }) {
 
   return (
     <Step title={`Konec ${game.year + 1}. roku`}>
-      <p className="mt-6 text-muted">Tvoje čisté jmění</p>
-      <p className="tnum tight text-6xl leading-none sm:text-8xl">{kc(worth)}</p>
-      <p className="mt-2 text-muted">
+      <p className="mt-6 text-lg">Tvoje čisté jmění</p>
+      <p className="tnum mt-4 text-7xl font-black leading-none [font-stretch:66%] sm:text-9xl">
+        <mark>{kc(worth)}</mark>
+      </p>
+      <p className="mt-3 text-lg">
         {worth === before
           ? "Stejně jako loni."
           : `O ${kc(Math.abs(worth - before))} ${worth > before ? "víc" : "míň"} než ${game.year === 0 ? "na začátku" : "loni"}.`}
       </p>
       {rows.length > 0 && (
-        <dl className="mt-6 border-t border-border">
+        <dl className="bars mt-8 border-2 border-ink">
           {rows.map((r) => (
-            <div key={r.label} className="flex justify-between gap-4 border-b border-border py-3">
+            <div key={r.label} className="flex justify-between gap-4 px-4 py-3">
               <dt>{r.label}</dt>
               <dd className="tnum font-bold">{r.value}</dd>
             </div>

@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../build/client", import.meta.url));
+const root = fileURLToPath(new URL(`../${process.env.I4F_BUILD || "build"}/client`, import.meta.url));
 const port = Number(process.env.PORT ?? 4173);
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -15,6 +15,7 @@ const TYPES = {
   ".webp": "image/webp",
   ".woff2": "font/woff2",
   ".pdf": "application/pdf",
+  ".webmanifest": "application/manifest+json",
   ".xml": "application/xml",
   ".txt": "text/plain; charset=utf-8",
 };

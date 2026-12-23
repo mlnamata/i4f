@@ -25,19 +25,19 @@ const SIGN = "\n\nTým Invest4Future";
 const CONFIRMATIONS = {
   workshop: {
     subject: "Objednávku workshopu máme",
-    text: "Dobrý den,\n\ndíky za objednávku workshopu I4F. Do pěti pracovních dnů se ozveme a domluvíme termín.",
+    text: "Dobrý den,\n\ndíky za objednávku workshopu I4F. Do pěti pracovních dnů se ozveme a domluvíme termín.\n\nMezitím si můžete hru vyzkoušet sami, zabere asi čtvrt hodiny. Metodika a pracovní listy jsou na webu v sekci Ke stažení.",
   },
   partner: {
     subject: "Vaši poptávku máme",
-    text: "Dobrý den,\n\ndíky za zájem o partnerství s I4F. Do pěti pracovních dnů pošleme návrh termínu schůzky.",
+    text: "Dobrý den,\n\ndíky za zájem o partnerství s I4F. Do pěti pracovních dnů pošleme návrh termínu schůzky a nabídku s cenami.",
   },
   volunteer: {
     subject: "Přihláška dorazila",
-    text: "Ahoj,\n\ndíky za přihlášku do I4F. Ozveme se ti e-mailem s dalším krokem.",
+    text: "Ahoj,\n\ndíky za přihlášku do I4F. Do týdne ti napíšeme a domluvíme si čtvrt hodiny online.\n\nPříručka pro tvoji roli je už teď na webu v sekci Ke stažení.",
   },
   contact: {
     subject: "Vaše zpráva dorazila",
-    text: "Dobrý den,\n\nzprávu máme a odpovíme na ni e-mailem.",
+    text: "Dobrý den,\n\nzprávu máme a do pěti pracovních dnů na ni odpovíme.",
   },
 } as const;
 
@@ -51,7 +51,7 @@ export async function submitForm(body: unknown, caller: Caller, deps: Deps): Pro
   const name = form as FormName;
 
   if (!(await deps.allow(`form:${caller.ipHash}`, 5, 10)))
-    return fail(429, "Z tohohle připojení přišlo moc formulářů. Zkuste to za deset minut.");
+    return fail(429, "Z tohohle připojení přišlo moc formulářů. Další půjde poslat za deset minut.");
   if (typeof turnstileToken !== "string" || !(await deps.verifyHuman(turnstileToken)))
     return fail(403, "Nepodařilo se ověřit, že nejste robot. Obnovte stránku a zkuste to znovu.");
 

@@ -16,7 +16,7 @@ export const LESSON = [
     minutes: 25,
     title: "Hra Prvních 10 let",
     detail: "Každý na svém mobilu.",
-    className: "bg-green text-paper",
+    className: "on-green bg-green text-paper",
   },
   {
     minutes: 15,
@@ -28,6 +28,6 @@ export const LESSON = [
     minutes: 10,
     title: "Test a otázky",
     detail: "Pět otázek, stejné jako na začátku.",
-    className: "bg-orange",
+    className: "bg-yellow",
   },
 ];

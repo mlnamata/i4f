@@ -7,3 +7,4 @@
 - Barvy jen z design briefu; po změně spusť `python3 web/tools/contrast.py`.
 - Pravidla hry jen z `minihra/01-game-design.md`; po změně spusť `python3 minihra/tools/simulace.py` a aktualizuj tabulku výsledků.
 - Na akcích ani v materiálech nic neprodáváme a nesbíráme data studentů pro partnery (etický kodex). Nic, co by vypadalo jako investiční doporučení.
+- Tiskoviny jsou v `web/tisk/` a `docs/`, po změně spusť `npm run pdf -w web`. Zákonná čísla měň jen ve `web/app/content/cisla.ts`.

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "react-router dev",
-    "build": "react-router build && node scripts/postbuild.mjs",
+    "build": "npm run build -w @i4f/minihra --prefix .. && react-router build && node scripts/postbuild.mjs",
     "preview": "node scripts/serve.mjs",
     "typecheck": "react-router typegen && tsc --noEmit",
     "test": "vitest run",

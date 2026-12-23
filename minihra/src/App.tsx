@@ -1,12 +1,13 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import type { GameLog } from "../engine/index.ts";
+import { Atm } from "./components/Trouble";
 import { hasBackend } from "./lib/config";
 import { loadGame, saveGame, type SavedGame } from "./lib/storage";
 import { Home } from "./screens/Home";
-import { JuniorGame } from "./screens/JuniorGame";
+import { JuniorGame, resumeJunior } from "./screens/JuniorGame";
 import { Results } from "./screens/Results";
 import { JuniorSetupScreen, StandardSetupScreen } from "./screens/Setup";
-import { StandardGame } from "./screens/StandardGame";
+import { resumeStandard, StandardGame } from "./screens/StandardGame";
 
 const Teacher = lazy(() => import("./screens/Teacher"));
 const League = lazy(() => import("./screens/League"));
@@ -16,6 +17,19 @@ type View =
   | { name: "setup"; mode: SavedGame["mode"] }
   | { name: "play"; game: SavedGame }
   | { name: "results"; log: GameLog };
+
+/** Uloženou hru přehraje nanečisto. Poškozenou nebo ze staré verze zahodí. */
+function playable(saved: SavedGame | null) {
+  if (!saved) return null;
+  try {
+    if (saved.mode === "standard") resumeStandard(saved.setup, saved.decisions);
+    else resumeJunior(saved.setup, saved.decisions);
+    return saved;
+  } catch {
+    saveGame(null);
+    return null;
+  }
+}
 
 function useHash() {
   const [hash, setHash] = useState(location.hash);
@@ -29,19 +43,37 @@ function useHash() {
 
 export function App() {
   const hash = useHash();
-  if (hasBackend && hash.startsWith("#/ucitel"))
+  const online = hash.startsWith("#/ucitel") || hash === "#/liga";
+  if (online && !hasBackend) return <NotYet />;
+  if (hash.startsWith("#/ucitel"))
     return (
       <Suspense>
         <Teacher />
       </Suspense>
     );
-  if (hasBackend && hash === "#/liga")
+  if (hash === "#/liga")
     return (
       <Suspense>
         <League />
       </Suspense>
     );
   return <Game />;
+}
+
+function NotYet() {
+  return (
+    <Atm
+      title="Ligu teprve otevřeme"
+      text="Kódy tříd a žebříček spustíme se startem projektu na podzim 2027. Hrát se dá už teď, jen se výsledky nikam neposílají."
+    >
+      <a href="#/" className="btn btn-main">
+        Zahrát si hru
+      </a>
+      <a href="/ke-stazeni#skoly" className="btn btn-line">
+        Materiály pro hodinu
+      </a>
+    </Atm>
+  );
 }
 
 function Game() {
@@ -60,7 +92,7 @@ function Game() {
 
   switch (view.name) {
     case "home": {
-      const saved = loadGame();
+      const saved = playable(loadGame());
       return (
         <Home
           saved={saved}
@@ -87,6 +119,7 @@ function Game() {
         <StandardGame
           setup={game.setup}
           saved={game.decisions}
+          onQuit={home}
           onProgress={(decisions) => saveGame({ ...game, decisions })}
           onDone={finish}
         />
@@ -94,6 +127,7 @@ function Game() {
         <JuniorGame
           setup={game.setup}
           saved={game.decisions}
+          onQuit={home}
           onProgress={(decisions) => saveGame({ ...game, decisions })}
           onDone={finish}
         />

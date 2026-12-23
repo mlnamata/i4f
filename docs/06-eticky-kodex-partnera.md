@@ -1,6 +1,8 @@
 # Etický kodex partnera I4F
 
-Příloha smlouvy o partnerství. Podepisuje ho každý partner, i věcný a mediální. Před prvním podpisem ho projde právník `[DOPLNIT: kdo a kdy]`.
+Příloha smlouvy o partnerství. Podepisuje ho každý partner, i věcný a mediální.
+
+<!-- Před prvním podpisem ho projde právník. [DOPLNIT: kdo a kdy] Poznámka se do PDF netiskne. -->
 
 1. **Neprodáváme.** Partner na workshopech, na Summitu ani ve hře nenabízí finanční produkty, nesjednává schůzky k prodeji a nerozdává materiály s nabídkou produktů.
 2. **Nesbíráme kontakty.** Partner nezískává od studentů jména, telefony, e-maily ani profily na sítích, ani přes soutěž, QR kód nebo registraci. Kdo má zájem o stáž, najde si firmu sám přes kontakt zveřejněný u stánku.

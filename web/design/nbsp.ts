@@ -14,6 +14,7 @@ export function czechSpaces(): Plugin {
       return {
         code: code
           .replace(/(?<![\p{L}\p{N}_.$-])([kszvuoaiKSZVUOAI]) (?=[\p{L}\p{N}])/gu, "$1\u00a0")
+          .replace(/(\d) (?=(?:\d{3}[ \u00a0])+Kč)/gu, "$1\u00a0")
           .replace(/(\d) (?=(?:Kč|let|minut|měsíc|student|lid|škol|bod|%)[^:]*)/gu, "$1\u00a0"),
         map: null,
       };
