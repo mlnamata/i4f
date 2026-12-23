@@ -149,7 +149,7 @@ Vzory jsou v `web/.env.example` a `web/supabase/.env.example`. Hra si bere stejn
 3. **Mazání dat:** zapnout `pg_cron` a spustit příkazy na konci migrace.
 4. **Turnstile:** web v Cloudflare, klíče podle tabulky výše.
 5. **Brevo:** ověřit doménu odesílatele (SPF, DKIM).
-6. **Vercel:** jeden projekt, Root Directory `web`, zapnuté „Include files outside the root directory“ (hra je ve vedlejší složce), proměnné podle vzorů.
+6. **Vercel:** jeden projekt, Root Directory `web`, zapnuté „Include files outside the root directory“ (hra je ve vedlejší složce; proto se i knihovny instalují z kořene, viz `installCommand` ve `vercel.json`), proměnné podle vzorů.
 7. **Kontrola:** `npm run chybi -w web` vypíše, co ještě chybí. Odeslat každý formulář a dohrát jednu hru s kódem třídy.
 
 ## 12. Akceptační kritéria MVP (do 31. 8. 2027)
