@@ -70,7 +70,7 @@ Nasazení krok za krokem je v [technické specifikaci](web/04-technicka-specifik
 
 ## Stav a nejbližší kroky
 
-Web, hra i serverová část jsou naprogramované a otestované na počítači. Hra běží na webu na adrese `/hrat/`. Nasazené zatím nejsou, chybí doména a účty u Supabase, Vercelu, Cloudflare a Brevo.
+Web, hra i serverová část jsou naprogramované a otestované na počítači. Vercel nasazuje web z `main` na https://web-jrwc.vercel.app, hra běží pod `/hrat/`. Chybí doména a účty u Supabase, Cloudflare a Brevo, do té doby jsou formuláře a liga zavřené a web se neindexuje.
 
 Spuštění projektu: **září nebo říjen 2027** (přesný termín zatím otevřený).
 
