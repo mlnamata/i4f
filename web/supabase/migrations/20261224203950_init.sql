@@ -379,7 +379,3 @@ as $$
 $$;
 
 revoke all on function public.purge_expired_data() from public, anon, authenticated;
-
--- Po zapnutí rozšíření pg_cron:
--- select cron.schedule('i4f-limity', '30 3 * * *', $$delete from public.rate_limits where created_at < now() - interval '1 day';$$);
--- select cron.schedule('i4f-purge', '0 3 * * 1', $$select public.purge_expired_data();$$);

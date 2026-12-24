@@ -1,4 +1,4 @@
-import { admin, allowRequest, origins, required } from "../_shared/env.ts";
+import { admin, allowRequest, origins, salt } from "../_shared/env.ts";
 import { serve } from "../_shared/http.ts";
 import { submitGame } from "./handler.ts";
 
@@ -7,9 +7,9 @@ declare const Deno: { serve(handler: (req: Request) => Promise<Response>): void 
 const UNIQUE_VIOLATION = "23505";
 
 Deno.serve(
-  serve(origins(), required("HASH_SALT"), (body, caller) =>
+  serve(origins(), salt(), (body, caller) =>
     submitGame(body, caller, {
-      salt: required("HASH_SALT"),
+      salt: salt(),
       allow: allowRequest,
       async findClass(code) {
         const { data, error } = await admin().from("classes").select("id").eq("code", code).maybeSingle();

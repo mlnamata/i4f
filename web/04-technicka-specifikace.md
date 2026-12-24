@@ -61,13 +61,13 @@ Všechny formuláře posílají data na **jednu Edge Function `submit-form`**. P
 1. Formulář odešle `{ form: "workshop", data: {...}, turnstileToken, website: "" }` (`website` je honeypot – musí být prázdné).
 2. Funkce ověří Turnstile token, honeypot a limit (max. 5 odeslání z jedné IP za 10 minut).
 3. Zvaliduje data podle schématu (Zod) – stejné schéma používá i frontend.
-4. Uloží záznam do tabulky (viz [`init.sql`](supabase/migrations/20270101000000_init.sql)).
+4. Uloží záznam do tabulky (viz [`init.sql`](supabase/migrations/20261224203950_init.sql)).
 5. Pošle potvrzení odesílateli a upozornění týmu.
 6. Vrátí `{ ok: true }` nebo `{ ok: false, error: "srozumitelná česká hláška" }`.
 
 **Newsletter = double opt-in:** po odeslání přijde e-mail s odkazem na stránku `/newsletter?token=…&akce=potvrdit`. Odběr platí až po kliknutí na tlačítko na té stránce (`confirmed_at`), aby ho nepotvrdil antivirový program, který odkazy v e-mailech otevírá. Každý e-mail má odkaz na odhlášení.
 
-**Tabulky** (detail v [`init.sql`](supabase/migrations/20270101000000_init.sql)):
+**Tabulky** (detail v [`init.sql`](supabase/migrations/20261224203950_init.sql)):
 
 | Tabulka | Obsah | Doba uchování |
 | --- | --- | --- |
@@ -130,11 +130,12 @@ Shrnutí pro vývoj. Nejde o právní radu – texty zásad nechat před spušt�
 | `EMAIL_API_KEY` | Edge Functions | **tajná** |
 | `EMAIL_FROM` | Edge Functions | odesílatel s ověřenou doménou |
 | `TEAM_NOTIFY_EMAIL` | Edge Functions | kam chodí upozornění |
-| `ALLOWED_ORIGINS` | Edge Functions | adresa webu, víc adres oddělit čárkou |
-| `HASH_SALT` | Edge Functions | **tajná**, náhodný text pro otisky IP adres |
+| `ALLOWED_ORIGINS` | Edge Functions | adresa webu, víc adres oddělit čárkou. Když chybí, platí adresa na Vercelu. |
+| `HASH_SALT` | Edge Functions | **tajná**, nepovinná sůl pro otisky IP adres. Když chybí, poslouží service role klíč. |
 | `VITE_SITE_URL` | frontend | adresa webu bez lomítka na konci. Dokud chybí, web se neindexuje. |
+| `VITE_OTEVRENO` | frontend | `1` otevře formuláře a hru za třídu, jinak jsou zavřené |
 
-Vzory jsou v `web/.env.example` a `web/supabase/.env.example`. Hra si bere stejné proměnné jako web.
+Vzory jsou v `web/.env.example` a `web/supabase/.env.example`, veřejné hodnoty produkce ve `web/.env.production` (proměnná ve Vercelu má přednost). Hra si bere stejné proměnné jako web.
 
 ## 10. Vývojový postup
 
@@ -144,13 +145,18 @@ Vzory jsou v `web/.env.example` a `web/supabase/.env.example`. Hra si bere stejn
 
 ## 11. Spuštění krok za krokem
 
-1. **Supabase:** nový projekt v regionu Frankfurt. Ve složce `web`: `npx supabase link`, `npx supabase db push`, `npx supabase secrets set --env-file supabase/.env`, `npx supabase functions deploy`.
-2. **Přihlášení učitelů:** v Supabase nastavit vlastní SMTP (Brevo) a povolit `https://<doména>/hrat/**` v Auth → URL Configuration.
-3. **Mazání dat:** zapnout `pg_cron` a spustit příkazy na konci migrace.
-4. **Turnstile:** web v Cloudflare, klíče podle tabulky výše.
-5. **Brevo:** ověřit doménu odesílatele (SPF, DKIM).
-6. **Vercel:** jeden projekt, Root Directory `web`, zapnuté „Include files outside the root directory“ (hra je ve vedlejší složce; proto se i knihovny instalují z kořene, viz `installCommand` ve `vercel.json`), proměnné podle vzorů.
-7. **Kontrola:** `npm run chybi -w web` vypíše, co ještě chybí. Odeslat každý formulář a dohrát jednu hru s kódem třídy.
+Hotovo (24. 12. 2026): projekt Supabase `invest4future` ve Frankfurtu, tabulky, RLS, pravidelné mazání a serverové funkce. Veřejné klíče jsou ve [`web/.env.production`](.env.production), web běží na Vercelu.
+
+Zbývá v tomhle pořadí:
+
+1. **Údaje:** do `app/content/site.ts` doplnit spolek (název, IČO, sídlo) a hlavní e-mail. Zásady ochrany osobních údajů dát zkontrolovat právníkovi.
+2. **Doména:** připojit ve Vercelu a zapsat do `VITE_SITE_URL`. Tím se web začne indexovat. Stejnou adresu dát do `ALLOWED_ORIGINS` v Supabase.
+3. **Turnstile:** založit web v Cloudflare. Site Key patří do `VITE_TURNSTILE_SITE_KEY`, Secret Key do `TURNSTILE_SECRET_KEY`.
+4. **Brevo:** ověřit doménu odesílatele (SPF, DKIM). Do Supabase (Edge Functions → Secrets) zapsat `EMAIL_API_KEY`, `EMAIL_FROM` a `TEAM_NOTIFY_EMAIL`.
+5. **Přihlášení učitelů:** v Supabase nastavit vlastní SMTP (Brevo) a v Auth → URL Configuration povolit `https://<doména>/hrat/**`.
+6. **Otevření:** nastavit `VITE_OTEVRENO=1`. Bez kroků 1 a 3 sestavení schválně skončí chybou. Potom odeslat každý formulář a dohrát jednu hru s kódem třídy.
+
+`npm run chybi -w web` vypíše, co ještě chybí. Změnu databáze přidat jako novou migraci (`npx supabase db push`), funkce po úpravě nahrát přes `npx supabase functions deploy`.
 
 ## 12. Akceptační kritéria MVP (do 31. 8. 2027)
 

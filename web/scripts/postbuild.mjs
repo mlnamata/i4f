@@ -4,6 +4,7 @@ import { cp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { loadEnv } from "vite";
 import { PAGES } from "../app/content/pages.ts";
+import { site as facts } from "../app/content/site.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const out = `${root}${process.env.I4F_BUILD || "build"}/client/`;
@@ -11,6 +12,17 @@ const env = loadEnv("production", root, "VITE_");
 const site = env.VITE_SITE_URL ?? "";
 const supabase = env.VITE_SUPABASE_URL ?? "";
 const TURNSTILE = "https://challenges.cloudflare.com";
+
+// Sbírat údaje smíme, až když lidé vědí komu je dávají. Zkušební sestavení (I4F_BUILD) nikam nejde.
+if (env.VITE_OTEVRENO === "1" && !process.env.I4F_BUILD) {
+  const missing = [
+    [facts.association, "název, IČO a sídlo spolku (app/content/site.ts)"],
+    [facts.email, "hlavní e-mail (app/content/site.ts)"],
+    [env.VITE_SUPABASE_URL && env.VITE_SUPABASE_ANON_KEY, "VITE_SUPABASE_URL a VITE_SUPABASE_ANON_KEY"],
+    [env.VITE_TURNSTILE_SITE_KEY, "VITE_TURNSTILE_SITE_KEY"],
+  ].flatMap(([value, label]) => (value ? [] : [label]));
+  if (missing.length) throw new Error(`Formuláře nejde otevřít, chybí: ${missing.join("; ")}.`);
+}
 
 function withCsp(html) {
   const hashes = [...html.matchAll(/<script(?![^>]*(?:\ssrc=|ld\+json))[^>]*>([\s\S]*?)<\/script>/g)].map(

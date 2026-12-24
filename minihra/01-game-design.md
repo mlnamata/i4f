@@ -173,7 +173,7 @@ Sloupec „Většina her“ je rozmezí od 10. do 90. percentilu.
 | --- | --- |
 | Frontend | React 18 + TypeScript + Vite + Tailwind, PWA, běží na `/hrat/` na stejné doméně jako web, sestavuje se spolu s ním |
 | Herní logika | čistý TypeScript modul `engine/` bez závislosti na UI (stejný kód v prohlížeči i v Edge Function), deterministický podle `seed` |
-| Data | Supabase: tabulky `classes`, `game_results`, funkce `league_week` – viz [migrace databáze](../web/supabase/migrations/20270101000000_init.sql) |
+| Data | Supabase: tabulky `classes`, `game_results`, funkce `league_week` – viz [migrace databáze](../web/supabase/migrations/20261224203950_init.sql) |
 | Ukládání výsledku | Edge Function `submit-game` přepočítá skóre z `seed` a rozhodnutí a teprve pak uloží |
 | Analytika | anonymní: počet her, dokončení, průměrné skóre, nejčastější volby u událostí |
 | Testy | Vitest pro `engine/` (výpočty, skóre); simulace strategií jako test vyváženosti |

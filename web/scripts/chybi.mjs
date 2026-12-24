@@ -28,8 +28,8 @@ console.log("Na webu (web/app/content/site.ts):");
 for (const [key, label] of Object.entries(LABELS)) if (empty(site[key])) console.log(`  - ${label}`);
 
 const env = loadEnv("production", `${root}web`, "VITE_");
-console.log("\nNastavení (web/.env.local nebo Vercel):");
-for (const name of ["SITE_URL", "SUPABASE_URL", "SUPABASE_ANON_KEY", "TURNSTILE_SITE_KEY"])
+console.log("\nNastavení (web/.env.production nebo Vercel):");
+for (const name of ["SITE_URL", "SUPABASE_URL", "SUPABASE_ANON_KEY", "TURNSTILE_SITE_KEY", "OTEVRENO"])
   if (!env[`VITE_${name}`]) console.log(`  - VITE_${name}`);
 
 console.log("\nV dokumentech ([DOPLNIT]):");

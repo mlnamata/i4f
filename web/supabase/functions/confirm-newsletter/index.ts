@@ -1,4 +1,4 @@
-import { admin, origins, required } from "../_shared/env.ts";
+import { admin, origins, salt } from "../_shared/env.ts";
 import { serve } from "../_shared/http.ts";
 import { confirmNewsletter } from "./handler.ts";
 
@@ -15,7 +15,7 @@ async function update(token: string, change: Record<string, string | null>): Pro
 }
 
 Deno.serve(
-  serve(origins(), required("HASH_SALT"), (body) =>
+  serve(origins(), salt(), (body) =>
     confirmNewsletter(body, {
       confirm: (token) => update(token, { confirmed_at: new Date().toISOString(), unsubscribed_at: null }),
       unsubscribe: (token) => update(token, { unsubscribed_at: new Date().toISOString() }),

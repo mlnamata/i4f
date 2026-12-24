@@ -1,12 +1,12 @@
 import { brevo } from "../_shared/email.ts";
-import { admin, allowRequest, origins, required } from "../_shared/env.ts";
+import { admin, allowRequest, origins, required, salt } from "../_shared/env.ts";
 import { serve } from "../_shared/http.ts";
 import { submitForm } from "./handler.ts";
 
 declare const Deno: { serve(handler: (req: Request) => Promise<Response>): void };
 
 Deno.serve(
-  serve(origins(), required("HASH_SALT"), (body, caller) =>
+  serve(origins(), salt(), (body, caller) =>
     submitForm(body, caller, {
       siteUrl: origins()[0],
       teamEmail: required("TEAM_NOTIFY_EMAIL"),

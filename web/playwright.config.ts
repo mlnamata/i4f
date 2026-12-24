@@ -24,6 +24,7 @@ export default defineConfig({
       env: {
         PORT: "4175",
         I4F_BUILD: "build-test",
+        VITE_OTEVRENO: "1",
         VITE_SUPABASE_URL: "https://test.supabase.co",
         VITE_SUPABASE_ANON_KEY: "test",
         VITE_TURNSTILE_SITE_KEY: "test",
