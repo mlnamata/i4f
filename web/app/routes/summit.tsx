@@ -36,14 +36,10 @@ export default function Summit() {
   return (
     <>
       <PageHero
-        tone="orange"
-        title={
-          <>
-            I4F Summit <mark>2027</mark>
-          </>
-        }
+        title="I4F Summit 2027"
         lead="Jeden den, 300 studentů a asi 20 lidí z vedení bank, fondů a velkých firem. Žádné vizitky a žádný prodej. Ptáš se ty."
-        art={<AskTable />}
+        photo="sal"
+        caption="Ilustrační snímek. Sál teprve vybíráme."
       >
         <a href="#novinky" className="btn btn-main">
           Dát mi vědět o registraci
@@ -62,16 +58,16 @@ export default function Summit() {
           </p>
         </div>
         {/* Výška řádku odpovídá délce bloku. */}
-        <ol className="border-2 border-ink">
-          {PROGRAM.map((b, i) => (
+        <ol className="bars overflow-hidden rounded-xl border border-border">
+          {PROGRAM.map((b) => (
             <li
               key={b.from}
               style={{ minHeight: `${(b.to - b.from) * 1.7}px` }}
-              className={`flex gap-4 px-4 py-3 md:gap-8 md:px-6 ${b.highlight ? "bg-yellow" : i % 2 ? "" : "bg-mist"}`}
+              className={`flex gap-4 px-4 py-3 md:gap-8 md:px-6 ${b.highlight ? "bg-green text-paper" : ""}`}
             >
-              <time className="tight tnum w-16 shrink-0 text-2xl leading-tight">{clock(b.from)}</time>
+              <time className="tight tnum w-16 shrink-0 text-xl leading-snug">{clock(b.from)}</time>
               <div>
-                <h3 className="text-2xl leading-tight">{b.title}</h3>
+                <h3 className="text-xl">{b.title}</h3>
                 {b.detail && <p className="mt-0.5">{b.detail}</p>}
               </div>
             </li>
@@ -79,24 +75,29 @@ export default function Summit() {
         </ol>
       </section>
 
-      <section className="on-dark bg-ink text-paper">
+      <section className="on-green bg-green text-paper">
+        <div className="wrap sec grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="h2">Na co se zeptáš ty?</h2>
+            <p className="lead mt-5 max-w-lg">
+              U každého stolu sedí šest studentů a jeden host. Po patnácti minutách se hosté posunou o stůl
+              dál. Klepni na místo u stolu a uvidíš, na co se dá ptát.
+            </p>
+          </div>
+          <div className="on-light">
+            <AskTable />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border">
         <div className="wrap sec">
-          <h2 className="h2">Čtyři vstupenky</h2>
-          <ul className="mt-10 grid gap-5 text-ink sm:grid-cols-2 lg:grid-cols-4">
+          <h2 className="h2">Čtyři cesty dovnitř</h2>
+          <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {WAYS.map((w) => (
-              <li key={w.title} className="flex flex-col bg-yellow">
-                <div className="border-b-4 border-dashed border-ink px-5 py-4">
-                  <span className="font-bold">I4F Summit 2027</span>
-                </div>
-                <div className="grow px-5 pb-8 pt-5">
-                  <h3 className="h3">{w.title}</h3>
-                  <p className="mt-2">{w.text}</p>
-                </div>
-                <span aria-hidden className="flex justify-between bg-ink">
-                  {Array.from({ length: 9 }, (_, i) => (
-                    <span key={i} className="-mt-3 h-6 w-6 rounded-full bg-ink" />
-                  ))}
-                </span>
+              <li key={w.title} className="border-t border-border pt-5">
+                <h3 className="h3">{w.title}</h3>
+                <p className="mt-2 text-muted">{w.text}</p>
               </li>
             ))}
           </ul>

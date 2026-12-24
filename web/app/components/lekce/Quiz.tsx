@@ -67,7 +67,7 @@ export function Quiz({ questions, onDone }: { questions: Question[]; onDone: () 
       </ol>
       {all && (
         <p role="status" className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <span className="stamp text-3xl text-yellow">Hotovo</span>
+          <span className="stamp text-yellow">Hotovo</span>
           <span className="lead">
             {right === questions.length
               ? "Všechno správně."

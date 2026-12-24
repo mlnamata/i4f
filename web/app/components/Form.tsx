@@ -30,7 +30,7 @@ interface Props {
 }
 
 const control =
-  "mt-1.5 block w-full rounded-lg border-2 border-ink bg-paper px-3 text-base text-ink aria-[invalid=true]:border-error";
+  "mt-1.5 block w-full rounded-lg border border-muted bg-paper px-3 text-base text-ink aria-[invalid=true]:border-error";
 
 export function Form({ form, fields, consent, submit, success, polite = false }: Props) {
   const id = useId();
@@ -121,9 +121,14 @@ export function Form({ form, fields, consent, submit, success, polite = false }:
 
   if (state === "done")
     return (
-      <div ref={done} tabIndex={-1} role="status" className="tear bg-mist p-6 text-ink outline-none md:p-10">
-        <p className="stamp text-3xl text-green md:text-4xl">Přijato</p>
-        <p className="h3 tight mt-6 uppercase">{success.title}</p>
+      <div
+        ref={done}
+        tabIndex={-1}
+        role="status"
+        className="panel bg-paper p-6 text-ink outline-none md:p-10"
+      >
+        <p className="stamp text-green md:text-4xl">Přijato</p>
+        <p className="h3 tight mt-6 ">{success.title}</p>
         <ol className="mt-4 list-decimal space-y-2 pl-6 text-lg">
           {success.next.map((n) => (
             <li key={n}>{n}</li>
@@ -132,7 +137,7 @@ export function Form({ form, fields, consent, submit, success, polite = false }:
       </div>
     );
 
-  const errorClass = "mt-1.5 w-fit bg-error px-2 py-1 text-[0.9375rem] font-bold text-paper";
+  const errorClass = "mt-1.5 w-fit rounded bg-error px-2 py-1 text-[0.9375rem] font-semibold text-paper";
 
   return (
     <form
@@ -191,7 +196,7 @@ export function Form({ form, fields, consent, submit, success, polite = false }:
               <div className="mt-1 flex flex-wrap gap-x-6">
                 {f.options!.map((o) => (
                   <label key={o.value} className="flex min-h-11 items-center gap-2">
-                    <input type="radio" name={f.name} value={o.value} className="h-5 w-5 accent-ink" />
+                    <input type="radio" name={f.name} value={o.value} className="h-5 w-5 accent-green" />
                     {o.label}
                   </label>
                 ))}
@@ -248,7 +253,7 @@ export function Form({ form, fields, consent, submit, success, polite = false }:
               name="consent"
               aria-invalid={Boolean(errors.consent)}
               aria-describedby={errors.consent ? `${id}-consent-error` : undefined}
-              className="mt-0.5 h-6 w-6 shrink-0 accent-ink"
+              className="mt-0.5 h-6 w-6 shrink-0 accent-green"
             />
             <span>{consent}</span>
           </label>
@@ -286,9 +291,9 @@ export function Form({ form, fields, consent, submit, success, polite = false }:
 /** Dokud není nastavený server, formulář se vůbec neukáže, ať nikdo nepíše do prázdna. */
 function FormClosed({ polite }: { polite: boolean }) {
   return (
-    <div className="self-start border-2 border-ink bg-paper p-6 text-ink md:p-10">
-      <p className="stamp text-2xl text-error">Ještě neotevřeno</p>
-      <p className="h3 tight mt-6 uppercase">Formulář spustíme se startem projektu</p>
+    <div className="self-start rounded-xl border border-border bg-paper p-6 text-ink md:p-10">
+      <p className="stamp text-error">Ještě neotevřeno</p>
+      <p className="h3 tight mt-6 ">Formulář spustíme se startem projektu</p>
       <p className="mt-3 max-w-prose text-lg">
         {polite
           ? "Do té doby můžete použít materiály ke stažení a hru, obojí funguje bez objednávky i registrace."

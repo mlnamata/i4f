@@ -11,11 +11,7 @@ export default function LoanLesson() {
   return (
     <LessonPage
       slug="pujcka"
-      title={
-        <>
-          Půjčka, která stojí <mark>víc než mobil</mark>
-        </>
-      }
+      title="Půjčka, která stojí víc než mobil"
       lead="Pět tisíc do výplaty, peníze do deseti minut, jen 1 250 Kč navíc. Zní to jako drobné. Spočítáme si, co to je doopravdy."
       quiz={[
         {
@@ -109,7 +105,7 @@ function ShortLoan() {
   // Sloupce jsou ve stejném měřítku, plná výška je RPSN 1 500 %.
   const height = Math.min(100, (rate / 15) * 100);
   return (
-    <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
       <div className="space-y-6">
         <Slider
           id="dny"
@@ -136,7 +132,7 @@ function ShortLoan() {
           na poplatcích {kc((fee * 365) / days)}.
         </p>
       </div>
-      <div className="flex h-72 items-end gap-3 border-b-4 border-ink md:h-80 md:gap-6">
+      <div className="flex h-72 items-end gap-3 border-b border-border md:h-80 md:gap-6">
         {[
           { label: "Úvěr v bance", value: 0.1, h: 0.7, tone: "bg-green", text: "kolem 10 %" },
           { label: "Kreditka", value: 0.25, h: 1.7, tone: "bg-ink", text: "kolem 25 %" },
@@ -166,7 +162,7 @@ function Instalments() {
   const monthly = payment(18_000, rate / 100, months);
   const extra = monthly * months - 18_000;
   return (
-    <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
       <div className="space-y-6">
         <Slider
           id="rpsn"

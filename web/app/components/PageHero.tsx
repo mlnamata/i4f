@@ -1,35 +1,34 @@
 import type { ReactNode } from "react";
+import type { FotoName } from "../content/foto";
+import { Photo } from "./Photo";
 
-export const TONES = {
-  green: "on-green bg-green text-paper",
-  yellow: "on-yellow bg-yellow text-ink",
-  orange: "bg-orange text-ink",
-  pink: "bg-pink text-ink",
-  ink: "on-dark bg-ink text-paper",
-  mist: "bg-mist text-ink",
-};
-
-/** Hlavička stránky: vlevo slib a jedna akce, vpravo předmět, o který na stránce jde. */
+/** Hlavička stránky: vlevo slib a jedna akce, vpravo fotka nebo předmět, o který na stránce jde. */
 export function PageHero(props: {
   title: ReactNode;
   lead?: ReactNode;
-  tone: keyof typeof TONES;
+  photo?: FotoName;
+  caption?: string;
   art?: ReactNode;
   children?: ReactNode;
 }) {
+  const side = props.photo || props.art;
   return (
-    <section className={`overflow-hidden ${TONES[props.tone]}`}>
+    <section className="border-b border-border bg-mist">
       <div
-        className={`wrap grid gap-12 py-12 md:py-20 ${props.art ? "lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16" : ""}`}
+        className={`wrap grid gap-10 py-12 md:py-16 ${side ? "lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-20" : "lg:py-24"}`}
       >
         <div>
-          <h1 className="h1 max-w-5xl">{props.title}</h1>
-          {props.lead && <p className="lead mt-6 max-w-xl md:mt-8">{props.lead}</p>}
+          <h1 className="h1 max-w-4xl">{props.title}</h1>
+          {props.lead && <p className="lead mt-5 max-w-xl text-muted">{props.lead}</p>}
           {props.children && (
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">{props.children}</div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">{props.children}</div>
           )}
         </div>
-        {props.art}
+        {props.photo ? (
+          <Photo name={props.photo} caption={props.caption} className="aspect-[3/2]" first />
+        ) : (
+          props.art
+        )}
       </div>
     </section>
   );

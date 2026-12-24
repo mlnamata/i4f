@@ -1,14 +1,14 @@
 import type { ReactNode } from "react";
 import type { LessonSlug } from "../../content/lekce";
 
-const paper = "border-2 border-ink bg-paper text-ink";
+const paper = "rounded-xl border border-border bg-paper text-ink";
 const row = "flex justify-between gap-3 px-3 py-1.5";
 
 /** Zmenšené doklady, podle kterých se lekce poznají. Jen ozdoba, čtečky je přeskočí. */
 const COVERS: Record<LessonSlug, ReactNode> = {
   "vyplatni-paska": (
     <div className={`bars tnum ${paper}`}>
-      <p className={`${row} tight text-xl uppercase`}>
+      <p className={`${row} tight text-xl`}>
         <span>Výplatní páska</span>
       </p>
       <p className={row}>
@@ -37,15 +37,18 @@ const COVERS: Record<LessonSlug, ReactNode> = {
   ),
   brigada: (
     <div className={`${paper} px-4 pb-5 pt-4`}>
-      <p className="tight text-xl uppercase leading-none">Dohoda o provedení práce</p>
+      <p className="tight text-xl leading-none">Dohoda o provedení práce</p>
       <p className="mt-3 leading-snug">
         Odměna činí <mark>148,30 Kč za hodinu</mark> a je splatná měsíčně.
       </p>
       <p className="mt-2 leading-snug">Rozsah nejvýš 300 hodin ročně.</p>
       <div className="mt-7 flex gap-6">
-        <span className="flex-1 border-t-2 border-ink pt-1">firma</span>
-        <span className="relative flex-1 border-t-2 border-ink pt-1">
-          <svg viewBox="0 0 100 40" className="absolute -top-9 left-0 h-10 w-24 fill-none stroke-green">
+        <span className="flex-1 border-t border-border pt-1">firma</span>
+        <span className="relative flex-1 border-t border-border pt-1">
+          <svg
+            viewBox="0 0 100 40"
+            className="absolute -top-9 left-0 h-10 w-full max-w-24 fill-none stroke-green"
+          >
             <path
               strokeWidth="3"
               strokeLinecap="round"
@@ -58,7 +61,7 @@ const COVERS: Record<LessonSlug, ReactNode> = {
     </div>
   ),
   rozpocet: (
-    <div className="grid gap-1.5">
+    <div className="grid gap-0.5 overflow-hidden rounded-xl">
       {[
         ["Nájem", "9 000", "bg-ink text-paper"],
         ["Jídlo a doprava", "8 000", "bg-ink text-paper"],
@@ -74,21 +77,21 @@ const COVERS: Record<LessonSlug, ReactNode> = {
     </div>
   ),
   pujcka: (
-    <div className="bg-error p-4 text-paper">
-      <p className="tight text-4xl uppercase leading-[0.95]">Peníze do 10 minut</p>
+    <div className="rounded-xl bg-error p-4 text-paper">
+      <p className="tight text-4xl leading-[0.95]">Peníze do 10 minut</p>
       <p className="mt-2 text-lg font-bold">5 000 Kč ihned na účet</p>
-      <p className="mt-6 inline-block bg-yellow px-2 py-1 text-ink">
+      <p className="mt-6 inline-block rounded bg-yellow px-2 py-1 text-ink">
         RPSN <strong className="tight text-2xl">1 410 %</strong>
       </p>
     </div>
   ),
   sporeni: (
-    <div className="bg-green p-4 text-paper">
+    <div className="rounded-xl bg-green p-4 text-paper">
       <p className="text-lg font-bold leading-tight">Spořicí účet s úrokem až</p>
       <p className="tight text-[5.5rem] leading-[0.9] text-yellow">
         5 %<sup className="text-5xl">*</sup>
       </p>
-      <p className="mt-3 border-t-2 border-paper pt-2 leading-tight">
+      <p className="mt-3 border-t border-paper/40 pt-2 leading-tight">
         * první tři měsíce, do 50 000 Kč, při pěti platbách kartou
       </p>
     </div>
@@ -106,7 +109,7 @@ const COVERS: Record<LessonSlug, ReactNode> = {
         />
         <circle cx="116" cy="104" r="11" className="fill-none stroke-error" strokeWidth="4" />
       </svg>
-      <p className="tight mt-3 text-2xl uppercase leading-none">Co teď?</p>
+      <p className="tight mt-3 text-2xl leading-none">Co teď?</p>
     </div>
   ),
   podvody: (

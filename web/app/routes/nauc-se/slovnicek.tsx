@@ -17,12 +17,7 @@ export default function Glossary() {
   return (
     <>
       <PageHero
-        tone="yellow"
-        title={
-          <>
-            Slova, která <mark>stojí peníze</mark>
-          </>
-        }
+        title="Slova, která stojí peníze"
         lead="Když jim nerozumíš, nic nepodepisuj. Každé je tu vysvětlené tak, jak bychom ho řekli kamarádovi."
       />
       <section className="wrap sec">
@@ -35,7 +30,7 @@ export default function Glossary() {
           value={query}
           autoComplete="off"
           onChange={(e) => setQuery(e.target.value)}
-          className="mt-2 block h-14 w-full max-w-xl rounded-lg border-2 border-ink px-4 text-lg"
+          className="mt-2 block h-14 w-full max-w-xl rounded-lg border border-muted px-4 text-lg"
         />
         <p role="status" className="mt-4">
           {found.length === 0 && (
@@ -50,12 +45,12 @@ export default function Glossary() {
         </p>
         <dl className="mt-6 gap-x-14 md:columns-2">
           {found.map((t) => (
-            <div key={t.term} className="break-inside-avoid border-t-2 border-ink py-5">
-              <dt className="h3 tight uppercase">{t.term}</dt>
-              <dd className="mt-1.5 text-lg">
+            <div key={t.term} className="break-inside-avoid border-t border-border py-5">
+              <dt className="h3 tight ">{t.term}</dt>
+              <dd className="mt-1.5 text-muted">
                 {t.text}{" "}
                 {t.lesson && (
-                  <Link to={`/nauc-se/${t.lesson}`} className="link small whitespace-nowrap">
+                  <Link to={`/nauc-se/${t.lesson}`} className="link small whitespace-nowrap text-green">
                     Lekce {lekce(t.lesson).title}
                   </Link>
                 )}

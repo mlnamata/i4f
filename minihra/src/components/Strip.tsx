@@ -23,7 +23,11 @@ export function Strip({ segments, label }: { segments: Segment[]; label: string 
   const total = visible.reduce((sum, s) => sum + s.value, 0);
   const summary = visible.map((s) => `${s.label} ${kc(s.value)}`).join(", ");
   return (
-    <div role="img" aria-label={`${label}: ${summary}`} className="flex h-28 gap-0.5 sm:h-32">
+    <div
+      role="img"
+      aria-label={`${label}: ${summary}`}
+      className="flex h-24 gap-0.5 overflow-hidden rounded-xl sm:h-28"
+    >
       {visible.map((s) => (
         <div
           key={s.key}

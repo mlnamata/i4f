@@ -5,16 +5,16 @@ Při změně palety uprav slovník COLORS a páry v PAIRS.
 """
 
 COLORS = {
-    "green": "#00694C",
-    "yellow": "#FFE033",
-    "orange": "#FF7A1A",
-    "pink": "#F9A8C6",
-    "ink": "#10231C",
+    "green": "#0B4F3C",
+    "yellow": "#FFD84D",
+    "orange": "#EE8A3C",
+    "pink": "#EFB4C6",
+    "ink": "#14221C",
     "paper": "#FFFFFF",
-    "mist": "#EAF3E4",
-    "muted": "#465A4F",
-    "border": "#B7CBBB",
-    "error": "#BF2418",
+    "mist": "#F2F5F1",
+    "muted": "#55645C",
+    "border": "#CBD5CD",
+    "error": "#B3261E",
 }
 
 # (text, pozadí)

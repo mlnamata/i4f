@@ -16,9 +16,9 @@ export const size = ["148mm", "210mm"];
 export default ({ logo }) => `
 <style>
   .page { padding: 11mm 12mm 14mm; font-size: 10.3pt; line-height: 1.43; }
-  .page h1 { font-size: 45pt; line-height: 1.08; }
-  .page h2 { font-size: 27pt; margin-bottom: 4mm; }
-  .page h3 { font-size: 13pt; margin: 4.5mm 0 1.2mm; }
+  .page h1 { font-size: 36pt; line-height: 1.08; }
+  .page h2 { font-size: 21pt; margin-bottom: 4mm; }
+  .page h3 { font-size: 12pt; margin: 4.5mm 0 1.2mm; }
   .page .lead { font-size: 12.5pt; }
   .page p + p { margin-top: 2mm; }
   .bars p + p { margin-top: 0; }
@@ -28,10 +28,10 @@ export default ({ logo }) => `
 </style>
 <section class="page green">
   <img class="logo" src="${logo.svetla}" alt="I4F">
-  <h1 style="margin-top:20mm">Průvodce první <mark>výplatou</mark></h1>
+  <h1 style="margin-top:20mm">Průvodce první výplatou</h1>
   <p class="lead" style="margin-top:7mm;font-size:14pt;max-width:100mm">Sedm papírů, které brzy dostaneš do ruky, a na co se v nich podívat dřív, než je podepíšeš.</p>
-  <div class="box bars" style="position:absolute;left:34mm;right:-8mm;bottom:26mm;transform:rotate(-3deg);font-size:12pt">
-    <p class="tight" style="font-size:17pt;text-transform:uppercase"><span>Výplatní páska</span></p>
+  <div class="box bars" style="position:absolute;left:12mm;right:12mm;bottom:26mm;font-size:12pt">
+    <p class="tight" style="font-size:17pt"><span>Výplatní páska</span></p>
     ${row("Hrubá mzda", kc(32_000))}${row("Na účet", `<b>${kc(pay.net)}</b>`)}
   </div>
   <p class="foot"><span>Čísla pro rok ${CISLA.rok}, ověřeno ${CISLA.overeno}</span><span>zdarma, kopíruj</span></p>
@@ -54,15 +54,15 @@ export default ({ logo }) => `
   <p>Dones potvrzení o studiu. Do 26 let ti sníží daň o dalších ${kc(CISLA.slevaStudent)} měsíčně.</p>
   <h3>Kolik stojíš firmu</h3>
   <p>Při ${kc(32_000)} hrubého zaplatí zaměstnavatel celkem ${kc(employerCost(32_000))}. Pojištění za tebe platí i on.</p>
-  <p class="yellow" style="padding:3mm 4mm;margin-top:5mm"><b>Zkontroluj na první pásce:</b> hrubá mzda odpovídá smlouvě, sleva na poplatníka tam je, sedí počet hodin.</p>
+  <p class="mist" style="border-radius:2mm;padding:3mm 4mm;margin-top:5mm"><b>Zkontroluj na první pásce:</b> hrubá mzda odpovídá smlouvě, sleva na poplatníka tam je, sedí počet hodin.</p>
   ${foot(2)}
 </section>
 
 <section class="page">
   <h2>Smlouva na brigádu</h2>
   <div class="grid two" style="gap:4mm">
-    <div class="ink" style="padding:4mm"><h3 style="margin-top:0">DPP</h3><p>Dohoda o provedení práce. Nejvýš ${CISLA.hodinyDpp} hodin za rok u jedné firmy. Pojistné se platí od ${kc(CISLA.limitDpp)} měsíčně.</p></div>
-    <div class="mist" style="padding:4mm"><h3 style="margin-top:0">DPČ</h3><p>Dohoda o pracovní činnosti. V průměru nejvýš 20 hodin týdně. Pojistné se platí od ${kc(CISLA.limitDpc)} měsíčně.</p></div>
+    <div class="ink" style="border-radius:2mm;padding:4mm"><h3 style="margin-top:0">DPP</h3><p>Dohoda o provedení práce. Nejvýš ${CISLA.hodinyDpp} hodin za rok u jedné firmy. Pojistné se platí od ${kc(CISLA.limitDpp)} měsíčně.</p></div>
+    <div class="mist" style="border-radius:2mm;padding:4mm"><h3 style="margin-top:0">DPČ</h3><p>Dohoda o pracovní činnosti. V průměru nejvýš 20 hodin týdně. Pojistné se platí od ${kc(CISLA.limitDpc)} měsíčně.</p></div>
   </div>
   <h3>Pozor na jednu korunu</h3>
   <div class="box bars slip" style="margin-top:2mm">
@@ -98,20 +98,20 @@ export default ({ logo }) => `
           `<div class="${tone}" style="display:grid;grid-template-columns:1fr 24mm 34mm;align-items:center;padding:2.4mm 4mm"><b>${label}</b><span>${value} Kč</span><span class="box" style="height:8mm;padding:1.5mm 2mm;text-align:right">Kč</span></div>`,
       )
       .join("")}
-    <div style="display:grid;grid-template-columns:1fr 24mm 34mm;align-items:center;padding:2mm 4mm;border-top:0.6mm solid"><b>Dohromady</b><b>26 000 Kč</b><span class="box" style="height:8mm;padding:1.5mm 2mm;text-align:right">Kč</span></div>
+    <div style="display:grid;grid-template-columns:1fr 24mm 34mm;align-items:center;padding:2mm 4mm;border-top:0.25mm solid"><b>Dohromady</b><b>26 000 Kč</b><span class="box" style="height:8mm;padding:1.5mm 2mm;text-align:right">Kč</span></div>
   </div>
   <h3>50/30/20 ber jako kompas</h3>
   <p>Půlka na nutné věci, třetina na to, co chceš, pětina stranou. S první výplatou a vlastním bydlením to většinou nevyjde. Hledej pak levnější bydlení nebo vyšší příjem, ne slevu na kafe.</p>
   <h3>Rezerva</h3>
   <p>Tři až šest měsíců nutných výdajů na spořicím účtu, odkud je máš hned. Začni jedním měsícem.</p>
-  <p class="yellow" style="padding:3mm 4mm;margin-top:4mm"><b>Nejlepší trik:</b> trvalý příkaz na spořicí účet den po výplatě.</p>
+  <p class="mist" style="border-radius:2mm;padding:3mm 4mm;margin-top:4mm"><b>Nejlepší trik:</b> trvalý příkaz na spořicí účet den po výplatě.</p>
   ${foot(4)}
 </section>
 
 <section class="page">
   <h2>Půjčka</h2>
-  <div class="red" style="padding:5mm;transform:rotate(-1deg)">
-    <p class="tight" style="font-size:21pt;line-height:1;text-transform:uppercase">Peníze do 10 minut</p>
+  <div class="red" style="border-radius:2mm;padding:5mm;">
+    <p class="tight" style="font-size:18pt;line-height:1.1">Peníze do 10 minut</p>
     <p style="margin-top:2mm">Půjčíš si 5 000 Kč, za 30 dní vrátíš 6 250 Kč.</p>
     <p style="margin-top:2mm"><span class="yellow" style="color:var(--ink);padding:1mm 2mm">RPSN <b class="tight" style="font-size:16pt">${pct(rpsn(5_000, 1_250, 30))}</b></span></p>
   </div>
@@ -131,7 +131,7 @@ export default ({ logo }) => `
 <section class="page">
   <h2>Spoření a investice</h2>
   <div class="grid two" style="gap:4mm">
-    <div class="green" style="padding:4mm"><p class="tight" style="font-size:36pt;line-height:1;color:var(--yellow)">5 %*</p><p>* první tři měsíce, do 50 000 Kč, při pěti platbách kartou</p></div>
+    <div class="green" style="border-radius:2mm;padding:4mm"><p class="tight" style="font-size:36pt;line-height:1;color:var(--yellow)">5 %*</p><p>* první tři měsíce, do 50 000 Kč, při pěti platbách kartou</p></div>
     <div><h3 style="margin-top:0">Tři otázky k účtu</h3><p>Jaký úrok dostanu, když podmínky nesplním? Do jaké částky platí? Kdy skončí?</p></div>
   </div>
   <h3>Inflace</h3>
@@ -140,13 +140,13 @@ export default ({ logo }) => `
   <ul class="check"><li>máš rezervu aspoň na tři měsíce,</li><li>nemáš kontokorent, kreditku ani půjčku s vysokým RPSN,</li><li>peníze nebudeš potřebovat aspoň pět, líp deset let.</li></ul>
   <h3>Na čem záleží</h3>
   <p><b>Čas</b> udělá víc než výběr správné akcie. <b>Poplatek</b> 2 % ročně sežere za třicet let velkou část výnosu. <b>Rozložení</b> do stovek firem znamená, že tě nepoloží krach jedné.</p>
-  <p class="ink" style="padding:3mm 4mm;margin-top:4mm"><b>Trh jednou spadne o třetinu.</b> Kdo v tu chvíli prodá, ztrátu si zamkne. Rozhodni se předem, co uděláš, a napiš si to.</p>
+  <p class="ink" style="border-radius:2mm;padding:3mm 4mm;margin-top:4mm"><b>Trh jednou spadne o třetinu.</b> Kdo v tu chvíli prodá, ztrátu si zamkne. Rozhodni se předem, co uděláš, a napiš si to.</p>
   <p class="muted" style="margin-top:3mm">Tohle není investiční doporučení. Výnosy z minulosti nezaručují výnosy v budoucnu.</p>
   ${foot(6)}
 </section>
 
-<section class="page ink">
-  <h2>Podvod poznáš <span style="color:var(--yellow)">podle čtyř věcí</span></h2>
+<section class="page">
+  <h2>Podvod poznáš podle čtyř věcí</h2>
   <div class="grid" style="gap:2.5mm">
     ${[
       ["Spěch", "Účet se zablokuje, sleva končí dnes, balík se vrátí."],
@@ -157,10 +157,7 @@ export default ({ logo }) => `
       ["Tajemství", "„Nikomu to neříkejte, ani v bance.“"],
       ["Snadný výdělek", "Zaručený zisk, přeposílání peněz, dávání lajků za tisíce."],
     ]
-      .map(
-        ([t, d]) =>
-          `<div class="box" style="padding:3mm 4mm;border:0;border-radius:4mm 4mm 4mm 0"><b>${t}.</b> ${d}</div>`,
-      )
+      .map(([t, d]) => `<div class="box" style="padding:3mm 4mm"><b>${t}.</b> ${d}</div>`)
       .join("")}
   </div>
   <h2 style="margin-top:9mm">Už se to stalo?</h2>
@@ -170,13 +167,13 @@ export default ({ logo }) => `
     <li><b>Nic nemaž.</b> Vyfoť zprávy, čísla, odkazy a potvrzení o platbě.</li>
     <li><b>Změň hesla</b> do banky a e-mailu, z jiného zařízení.</li>
   </ol>
-  <div class="yellow" style="color:var(--ink);padding:4mm;margin-top:6mm"><p>Číslo na zablokování mojí karty</p><div class="line"></div></div>
+  <div class="mist" style="border-radius:2mm;padding:4mm;margin-top:6mm"><p>Číslo na zablokování mojí karty</p><div class="line"></div></div>
   <p style="margin-top:4mm">A řekni to doma. Podvodníci spoléhají na to, že se budeš stydět. Naletět může kdokoli.</p>
   <p class="foot"><span>Průvodce první výplatou ${CISLA.rok}</span><span>7</span></p>
 </section>
 
-<section class="page yellow on-yellow">
-  <h2 style="font-size:36pt">Do konce měsíce</h2>
+<section class="page mist">
+  <h2 style="font-size:27pt">Do konce měsíce</h2>
   <ul class="check" style="font-size:13pt;line-height:1.35">
     <li>Mám podepsanou kopii smlouvy.</li>
     <li>Mám podepsané prohlášení poplatníka u jedné firmy.</li>
@@ -190,5 +187,5 @@ export default ({ logo }) => `
   <p>Na webu I4F najdeš ke každé straně lekci s kalkulačkou a hru Prvních 10 let. Zdarma a bez registrace.</p>
   <h3>Odkud to víme</h3>
   <p style="font-size:8.6pt">Peníze.cz (čistá mzda ${CISLA.rok}), Měšec.cz a Podnikatel.cz (dohody ${CISLA.rok}), MPSV (minimální mzda), ČNB (spotřebitelský úvěr, podvodné nabídky), ČSÚ (inflace), Policie ČR (kyberkriminalita). Ověřeno ${CISLA.overeno}, odkazy jsou u lekcí na webu. Průvodce není daňové ani investiční poradenství.</p>
-  <img class="logo" src="${logo.jednobarevna}" alt="I4F" style="position:absolute;left:12mm;bottom:12mm">
+  <img class="logo" src="${logo.tmava}" alt="I4F" style="position:absolute;left:12mm;bottom:12mm">
 </section>`;

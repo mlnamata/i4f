@@ -79,7 +79,7 @@ export function StandardSetupScreen(props: { onBack: () => void; onStart: (setup
               detail: `${kc(STANDARD.housing[h])} měsíčně`,
             }))}
           />
-          <p aria-live="polite" className="bg-yellow px-5 py-4 text-lg">
+          <p aria-live="polite" className="rounded-xl bg-mist px-5 py-4 text-lg">
             {left >= 0
               ? `Po bydlení a jídle, dopravě a mobilu (${kc(livingCost)}) ti první rok zbyde ${kc(left)} měsíčně.`
               : `Pozor: s jídlem, dopravou a mobilem (${kc(livingCost)}) ti první rok bude chybět ${kc(-left)} měsíčně. Co chybí, si půjčuješ s úrokem 25 % ročně.`}

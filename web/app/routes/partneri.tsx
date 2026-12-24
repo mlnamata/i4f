@@ -61,14 +61,9 @@ export default function Partners() {
   return (
     <>
       <PageHero
-        tone="ink"
-        title={
-          <>
-            Sedněte si s nimi <mark>k jednomu stolu</mark>
-          </>
-        }
+        title="Sedněte si s nimi k jednomu stolu"
         lead="Než si vyberou banku a zaměstnavatele. I4F učí studenty zacházet s penězi a propojuje je s lidmi, kteří o penězích rozhodují. Připravujeme první ročník a hledáme firmy, které u něj chtějí být od začátku."
-        art={<Contract />}
+        photo="schuzka"
       >
         <a href="#schuzka" className="btn btn-main">
           Domluvit schůzku
@@ -82,14 +77,11 @@ export default function Partners() {
 
       <section className="wrap sec">
         <h2 className="h2 max-w-3xl">Co z toho budete mít</h2>
-        <div className="mt-10 space-y-10">
+        <div className="mt-10 grid gap-10 md:grid-cols-3">
           {GAINS.map((g) => (
-            <div
-              key={g.title}
-              className="grid gap-x-14 gap-y-2 border-t-4 border-ink pt-5 lg:grid-cols-[6fr_6fr]"
-            >
-              <h3 className="text-[2rem] leading-none md:text-5xl">{g.title}</h3>
-              <p className="lead">{g.text}</p>
+            <div key={g.title} className="border-t border-border pt-5">
+              <h3 className="h3">{g.title}</h3>
+              <p className="mt-2 text-muted">{g.text}</p>
             </div>
           ))}
         </div>
@@ -98,7 +90,7 @@ export default function Partners() {
       <section className="bg-mist">
         <div className="wrap sec">
           <h2 className="h2">Čtyři způsoby, jak pomoct</h2>
-          <ul className="bars mt-8 border-2 border-ink bg-paper">
+          <ul className="bars mt-8 rounded-xl border border-border bg-paper">
             {PACKAGES.map((p) => (
               <li
                 key={p.title}
@@ -106,14 +98,14 @@ export default function Partners() {
               >
                 <div>
                   <h3 className="h3">{p.title}</h3>
-                  <p>{p.count}</p>
+                  <p className="text-muted">{p.count}</p>
                 </div>
                 <p>
-                  <strong className="block">Dáte</strong>
+                  <span className="small block text-muted">Dáte</span>
                   {p.gives}
                 </p>
                 <p>
-                  <strong className="block">Dostanete</strong>
+                  <span className="small block text-muted">Dostanete</span>
                   {p.gets}
                 </p>
               </li>
@@ -139,12 +131,10 @@ export default function Partners() {
             Etický kodex (PDF)
           </a>
         </div>
-        <ul className="space-y-4">
+        <ul className="bars">
           {RULES.map((r) => (
-            <li key={r.text} className="flex items-baseline gap-5 text-xl leading-snug">
-              <span
-                className={`tight w-14 shrink-0 text-2xl uppercase ${r.ok ? "text-green" : "text-error"}`}
-              >
+            <li key={r.text} className="flex items-baseline gap-5 py-4 text-lg leading-snug">
+              <span className={`w-10 shrink-0 font-semibold ${r.ok ? "text-green" : "text-error"}`}>
                 {r.ok ? "Ano" : "Ne"}
               </span>
               {r.text}
@@ -153,7 +143,7 @@ export default function Partners() {
         </ul>
       </section>
 
-      <section id="schuzka" className="on-yellow bg-yellow">
+      <section id="schuzka" className="border-t border-border bg-mist">
         <div className="wrap sec grid gap-10 lg:grid-cols-[4fr_8fr] lg:gap-16">
           <div>
             <h2 className="h2">Dvacet minut vám řekne víc než prezentace</h2>
@@ -198,33 +188,5 @@ export default function Partners() {
         </div>
       </section>
     </>
-  );
-}
-
-/** Partnerská smlouva s jednou zvýrazněnou větou a volným místem na podpis. */
-function Contract() {
-  return (
-    <div aria-hidden className="mx-auto w-full max-w-sm -rotate-2 bg-paper p-6 text-lg text-ink sm:p-8">
-      <p className="tight text-3xl uppercase leading-none">Smlouva o partnerství</p>
-      <p className="mt-5 leading-snug">
-        Partner na akcích I4F <mark className="font-bold">nic neprodává</mark> a nesbírá kontakty na studenty.
-      </p>
-      <p className="mt-3 leading-snug">
-        I4F partnerovi <mark className="font-bold">doloží</mark>, kolika studentům pomohl.
-      </p>
-      <div className="mt-14 grid grid-cols-2 gap-6">
-        <span className="relative border-t-2 border-ink pt-1">
-          <svg viewBox="0 0 120 50" className="absolute -top-12 left-0 w-28 fill-none stroke-green">
-            <path
-              strokeWidth="4"
-              strokeLinecap="round"
-              d="M5 38C18 2 32 4 27 30s18 8 26-8 7 26 18 8 10 18 20 2 17 6 26-10"
-            />
-          </svg>
-          za I4F
-        </span>
-        <span className="border-t-2 border-ink pt-1">vaše firma</span>
-      </div>
-    </div>
   );
 }

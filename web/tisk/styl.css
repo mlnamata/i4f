@@ -1,15 +1,15 @@
 /* Tisk ve vzhledu I4F. Barvy odpovídají web/design/tokens.ts, hlídá je test. */
 :root {
-  --green: #00694c;
-  --yellow: #ffe033;
-  --orange: #ff7a1a;
-  --pink: #f9a8c6;
-  --ink: #10231c;
+  --green: #0b4f3c;
+  --yellow: #ffd84d;
+  --orange: #ee8a3c;
+  --pink: #efb4c6;
+  --ink: #14221c;
   --paper: #ffffff;
-  --mist: #eaf3e4;
-  --muted: #465a4f;
-  --border: #b7cbbb;
-  --error: #bf2418;
+  --mist: #f2f5f1;
+  --muted: #55645c;
+  --border: #cbd5cd;
+  --error: #b3261e;
 }
 * {
   box-sizing: border-box;
@@ -27,16 +27,16 @@ body {
 h1,
 h2,
 h3 {
-  font-weight: 900;
-  font-stretch: 66%;
-  text-transform: uppercase;
-  line-height: 1;
+  font-weight: 700;
+  font-stretch: 88%;
+  letter-spacing: -0.018em;
+  line-height: 1.1;
   text-wrap: balance;
   break-after: avoid;
 }
 h3 {
-  font-weight: 800;
-  font-stretch: 72%;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 p {
   text-wrap: pretty;
@@ -46,17 +46,16 @@ a {
 }
 mark {
   color: var(--ink);
-  background: linear-gradient(178.6deg, transparent 3%, var(--yellow) 5%, var(--yellow) 94%, transparent 96%);
-  padding: 0.05em 0.12em 0;
+  background: var(--yellow);
+  border-radius: 0.12em;
+  padding: 0.02em 0.18em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.on-yellow mark {
-  background: linear-gradient(178.6deg, transparent 3%, var(--paper) 5%, var(--paper) 94%, transparent 96%);
-}
 .tight {
-  font-weight: 800;
-  font-stretch: 72%;
+  font-weight: 700;
+  font-stretch: 86%;
+  letter-spacing: -0.015em;
 }
 .green {
   background: var(--green);
@@ -88,23 +87,6 @@ mark {
 .right {
   text-align: right;
 }
-.stamp {
-  display: inline-block;
-  border: 1mm solid;
-  padding: 1.5mm 3mm 1mm;
-  font-weight: 900;
-  font-stretch: 72%;
-  text-transform: uppercase;
-  line-height: 1;
-  transform: rotate(-6deg);
-}
-.tear {
-  --zub: 5mm;
-  padding-bottom: 9mm;
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--zub)
-    100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--zub) 100%;
-}
 
 /* ---- Pevné stránky ---- */
 .page {
@@ -119,13 +101,13 @@ mark {
   break-after: auto;
 }
 .page h1 {
-  font-size: 40pt;
+  font-size: 34pt;
 }
 .page h2 {
-  font-size: 22pt;
+  font-size: 20pt;
 }
 .page h3 {
-  font-size: 15pt;
+  font-size: 13pt;
 }
 .page .lead {
   font-size: 13.5pt;
@@ -157,16 +139,17 @@ mark {
   gap: 5mm;
   padding: 1.7mm 4mm;
 }
-.bars > :nth-child(odd) {
-  background: var(--mist);
+.bars > * + * {
+  border-top: 0.25mm solid var(--border);
 }
 .box {
-  border: 0.6mm solid var(--ink);
+  border: 0.25mm solid var(--muted);
+  border-radius: 2mm;
   background: var(--paper);
   color: var(--ink);
 }
 .line {
-  border-bottom: 0.4mm solid var(--ink);
+  border-bottom: 0.25mm solid var(--muted);
   height: 9mm;
 }
 .check {
@@ -185,7 +168,8 @@ mark {
   top: 0.4mm;
   width: 4mm;
   height: 4mm;
-  border: 0.5mm solid;
+  border: 0.3mm solid;
+  border-radius: 0.6mm;
 }
 ol,
 ul {
@@ -202,8 +186,8 @@ ul {
   break-after: page;
 }
 .cover h1 {
-  font-size: 66pt;
-  line-height: 1.05;
+  font-size: 48pt;
+  line-height: 1.08;
   margin-top: 26mm;
 }
 .cover .lead {
@@ -229,7 +213,7 @@ ul {
   gap: 12mm;
 }
 .band h1 {
-  font-size: 34pt;
+  font-size: 27pt;
 }
 .md {
   padding: 0 17mm;
@@ -238,11 +222,11 @@ ul {
   padding-top: 8mm;
 }
 .md h2 {
-  font-size: 22pt;
+  font-size: 17pt;
   margin: 9mm 0 3.5mm;
 }
 .md h3 {
-  font-size: 14pt;
+  font-size: 12.5pt;
   margin: 5.5mm 0 2mm;
 }
 .md > :first-child {
@@ -280,12 +264,11 @@ ul {
   width: 100%;
   border-collapse: collapse;
   margin: 3mm 0 5mm;
-  border: 0.6mm solid var(--ink);
+  border-bottom: 0.25mm solid var(--muted);
 }
 .md th {
   text-align: left;
-  background: var(--ink);
-  color: var(--paper);
+  border-bottom: 0.5mm solid var(--green);
   padding: 1.8mm 3mm;
 }
 .md td {
@@ -298,8 +281,8 @@ ul {
 .md table:not(:has(tr:nth-child(12))) {
   break-inside: avoid;
 }
-.md tbody tr:nth-child(odd) {
-  background: var(--mist);
+.md tbody tr + tr td {
+  border-top: 0.25mm solid var(--border);
 }
 .md thead:not(:has(th:not(:empty))) {
   display: none;
@@ -312,7 +295,8 @@ ul {
   width: 60%;
 }
 .md blockquote {
-  background: var(--yellow);
+  background: var(--mist);
+  border-radius: 2mm;
   padding: 4mm 5mm 1.5mm;
   margin: 3mm 0 5mm;
   break-inside: avoid;
@@ -332,7 +316,7 @@ ul {
   padding: 9mm 17mm 6mm;
 }
 .dense .band h1 {
-  font-size: 27pt;
+  font-size: 22pt;
 }
 .dense .md {
   font-size: var(--text, 10.1pt);
@@ -340,7 +324,7 @@ ul {
   padding-top: 5mm;
 }
 .dense .md h3 {
-  font-size: 13pt;
+  font-size: 12pt;
   margin: 3.4mm 0 1.2mm;
 }
 .dense .md p,

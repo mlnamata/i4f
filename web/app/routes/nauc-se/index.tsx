@@ -11,17 +11,13 @@ export default function Learn() {
   return (
     <>
       <PageHero
-        tone="yellow"
-        title={
-          <>
-            Sedm papírů, které tě <mark>budou stát peníze</mark>
-          </>
-        }
+        photo="papiry"
+        title="Sedm papírů, které tě budou stát peníze"
         lead="Výplatní páska, smlouva na brigádu, reklama na půjčku. Každá lekce je jeden doklad, který v příštích letech dostaneš do ruky. Vezmi si ho dřív nanečisto."
       >
-        <span className="font-bold">Zdarma, bez registrace. Postup se ukládá jen do tvého prohlížeče.</span>
+        <span className="text-muted">Zdarma, bez registrace. Postup se ukládá jen do tvého prohlížeče.</span>
       </PageHero>
-      <section className="bg-mist">
+      <section>
         <div className="wrap sec">
           <h2 className="sr-only">Lekce</h2>
           <Desk />
@@ -37,7 +33,7 @@ export default function Learn() {
             </p>
             <PlayLink className="btn btn-main mt-8">Zahrát si hru</PlayLink>
           </div>
-          <div className="lg:border-l-2 lg:border-paper lg:pl-16">
+          <div className="lg:border-l lg:border-paper/30 lg:pl-16">
             <h2 className="h2">Nerozumíš slovu?</h2>
             <p className="lead mt-4 max-w-prose">
               RPSN, jistina, fixace, prohlášení poplatníka. Ve slovníčku jsou vysvětlené jednou větou.

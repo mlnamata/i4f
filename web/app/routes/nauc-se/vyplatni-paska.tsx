@@ -12,11 +12,7 @@ export default function PayslipLesson() {
   return (
     <LessonPage
       slug="vyplatni-paska"
-      title={
-        <>
-          Kam zmizelo <mark>šest tisíc?</mark>
-        </>
-      }
+      title="Kam zmizelo šest tisíc?"
       lead="Ve smlouvě máš 32 000 Kč hrubého. Na účet přijde 26 058 Kč. Nikdo tě neokradl, jen je potřeba umět přečíst pásku."
       quiz={[
         {
@@ -118,7 +114,7 @@ function Payslip() {
   ];
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
       <div className="space-y-6 self-start">
         <Slider
           id="hruba"
@@ -143,8 +139,8 @@ function Payslip() {
           onChange={setStudent}
         />
       </div>
-      <div className="tear bars bg-paper">
-        <p className="tight flex justify-between gap-4 px-5 py-4 text-2xl uppercase leading-none md:px-7">
+      <div className="panel bars bg-paper">
+        <p className="tight flex justify-between gap-4 px-5 py-4 text-2xl leading-none md:px-7">
           <span>Výplatní páska</span>
           <span>leden {CISLA.rok}</span>
         </p>
@@ -154,7 +150,7 @@ function Payslip() {
               type="button"
               aria-expanded={open === r.key}
               onClick={() => setOpen(open === r.key ? "" : r.key)}
-              className="flex min-h-12 w-full items-baseline justify-between gap-4 px-5 py-3 text-left text-lg hover:bg-yellow md:px-7"
+              className="flex min-h-12 w-full items-baseline justify-between gap-4 px-5 py-3 text-left text-lg hover:bg-mist md:px-7"
             >
               <span
                 className={open === r.key ? "font-bold" : "underline decoration-dotted underline-offset-4"}
@@ -168,7 +164,7 @@ function Payslip() {
         ))}
         <p className="flex items-baseline justify-between gap-4 px-5 py-5 md:px-7" aria-live="polite">
           <span className="text-lg font-bold">Na účet</span>
-          <span className="tight tnum whitespace-nowrap text-5xl leading-none md:text-6xl">
+          <span className="tight tnum whitespace-nowrap text-3xl leading-none sm:text-5xl">
             <mark>{kc(p.net)}</mark>
           </span>
         </p>

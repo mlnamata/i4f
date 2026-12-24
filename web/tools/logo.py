@@ -14,7 +14,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parents[2]
 FONT = ROOT / "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"
-INK, YELLOW, PAPER = "#10231C", "#FFE033", "#FFFFFF"
+INK, YELLOW, PAPER = "#14221C", "#FFD84D", "#FFFFFF"
 
 
 def load(weight: int, width: int) -> TTFont:
@@ -71,7 +71,7 @@ for variant, letters, note, digit in [
     f_path, end = outline(heavy, "F", SIZE, note_x + NOTE_W + 4, BASE)
     mark = (
         f'<path fill="{letters}" d="{i_path}{f_path}"/>'
-        f'<rect x="{note_x:.1f}" width="{NOTE_W}" height="{NOTE_H}" fill="{note}"/>'
+        f'<rect x="{note_x:.1f}" width="{NOTE_W}" height="{NOTE_H}" rx="7" fill="{note}"/>'
         f'<path fill="{digit}" d="{four}"/>'
     )
     (brand / f"i4f-{variant}.svg").write_text(svg(end, NOTE_H, mark, "I4F"))
@@ -79,7 +79,7 @@ for variant, letters, note, digit in [
     full = mark + f'<path fill="{letters}" d="{label}"/>'
     (brand / f"i4f-plna-{variant}.svg").write_text(svg(max(end, label_end) + 2, 134, full, "Invest4Future"))
 
-icon = svg(64, 64, f'<rect width="64" height="64" fill="{YELLOW}"/><path fill="{INK}" d="{centered(heavy, "4", 66, 32, 32)}"/>', "I4F")
+icon = svg(64, 64, f'<rect width="64" height="64" rx="10" fill="{YELLOW}"/><path fill="{INK}" d="{centered(heavy, "4", 66, 32, 32)}"/>', "I4F")
 (brand / "ikona.svg").write_text(icon)
 for target in ("web/public", "minihra/public"):
     (ROOT / target).mkdir(parents=True, exist_ok=True)

@@ -12,15 +12,25 @@ Pravidla psaní: studentům tykáme, učitelům a partnerům vykáme. Píšeme k
 *Titulek: Invest4Future – nauč se s penězi, než přijde výplata*\
 *Popis: Studenti učí studenty zacházet s penězi. Sedm lekcí a hra zdarma, workshopy do škol a na podzim 2027 Summit s lidmi z vedení bank a firem.*
 
-Zaplať nájem a jídlo a uvidíš. Jsme studenti a učíme studenty zacházet s penězi, než přijde první skutečná výplata.
+Jsme studenti a učíme studenty zacházet s penězi dřív, než přijde první skutečná výplata. V lekcích, ve hře, ve třídách a na konferenci s lidmi z vedení bank a firem.
 
 [Zahrát si hru]
 
-Na účtu máš 26 000 Kč
+**Čistá výplata**
 
-[Zaplatit nájem]
++26 000 Kč
 
-[Zaplatit jídlo, dopravu a mobil]
+**Nájem**
+
+−9 000 Kč
+
+**Jídlo, doprava a mobil**
+
+−8 000 Kč
+
+**Zbývá ti**
+
+9 000 Kč
 
 - Studuju Sedm lekcí a hra. Zdarma, bez registrace, na mobilu.
 - Učím Přijedeme s hotovou hodinou. Nebo si ji stáhněte a odučte sami.
@@ -39,6 +49,7 @@ Táhni za předěly mezi barvami. Počítáme podle pravidel naší hry, s vymy�
 Každý z nich tě může stát peníze, když ho neumíš přečíst. Projdi si je dřív nanečisto, jeden zabere asi šest minut.
 
 - První měsíc ve vlastním Vyjdeš s 26 tisíci, i když se rozbije pračka? 6 minut
+- Hra Prvních 10 let Všech sedm lekcí najednou. Každý rok rozdělíš výplatu a pak se něco stane. Zahrát si hru
 
 ### Je ti osmnáct. Každý rok se něco stane.
 
@@ -54,31 +65,19 @@ Bere si úvěr 50 000 Kč a banka chce ručitele. „Je to jen podpis,“ řík�
 
 [Odmítnout spokojenost −5]
 
-### Vezměte si třídu o dvaceti lidech
+### Přijedeme k vám na jednu hodinu
 
-O penězích se ve škole mluví málo a od stolu. Přijedeme k vám na jednu hodinu, bez učebnice a bez prodeje.
+O penězích se ve škole mluví málo a od stolu. Workshop vede proškolený student, třída u něj hraje hru a vy na konci dostanete výsledky. Bez učebnice, bez prodeje, zdarma.
 
 [Workshop pro školy]
+
+#### Jak to vypadá ve třídě o dvaceti lidech
 
 3 z dvaceti nemají v patnácti ani základní finanční gramotnost.
 
 6 z dvaceti zvládne tři základní otázky o penězích.
 
 15 z dvaceti řekne, že se škola penězům nevěnuje dost.
-
-Jaká byla vaše nejdražší chyba s penězi?
-
-[?]
-
-[?]
-
-[?]
-
-[?]
-
-[?]
-
-[?]
 
 ### Šest studentů, jeden host z vedení, patnáct minut
 
@@ -133,6 +132,7 @@ Výplatní páska, smlouva na brigádu, reklama na půjčku. Každá lekce je je
 ### Lekce
 
 - První měsíc ve vlastním Vyjdeš s 26 tisíci, i když se rozbije pračka? 6 minut
+- Hra Prvních 10 let Všech sedm lekcí najednou. Každý rok rozdělíš výplatu a pak se něco stane. Zahrát si hru
 
 ### Vyzkoušej to ve hře
 
@@ -931,14 +931,6 @@ Je ti osmnáct a přišla první výplata. Rozděl ji, přežij deset let událo
 
 [Spustit hru]
 
-### Kamarád potřebuje ručitele
-
-Bere si úvěr 50 000 Kč a banka chce ručitele. „Je to jen podpis,“ říká.
-
-[Podepsat když nezaplatí, platíš ty]
-
-[Odmítnout spokojenost −5]
-
 ### Jeden rok, jedno kolo
 
 #### 1. Rozdělíš výplatu
@@ -952,6 +944,18 @@ Rozbitý mobil, kamarád s půjčkou, SMS od banky, nabídka lepší práce.
 #### 3. Pohne se trh
 
 Úroky se připíšou, investice povyrostou, nebo spadnou.
+
+### Zkus si jeden rok hned tady
+
+Čtyři z dvanácti událostí, které na tebe ve hře čekají. Na každou je víc odpovědí a ne vždycky je jedna správná.
+
+### Kamarád potřebuje ručitele
+
+Bere si úvěr 50 000 Kč a banka chce ručitele. „Je to jen podpis,“ říká.
+
+[Podepsat když nezaplatí, platíš ty]
+
+[Odmítnout spokojenost −5]
 
 ### Škudlit nestačí. Skóre má pět částí.
 
@@ -993,7 +997,7 @@ Učitel vytvoří kód a třída sbírá průměrné skóre. Nejlepší třídy 
 
 ### Učíte? Máte hotovou hodinu.
 
-Třída hraje na mobilech, vy vedete rozbor. V metodice najdete časový plán, otázky do diskuze i odpovědi na to, na co se žáci ptají.
+Třída hraje na mobilech, vy vedete rozbor. V metodice najdete časový plán, otázky k rozboru a seznam věcí, které ve hře nejsou jako doopravdy.
 
 [Stáhnout metodiku (PDF)]
 
@@ -1012,20 +1016,6 @@ Jeden den, 300 studentů a asi 20 lidí z vedení bank, fondů a velkých firem.
 [Dát mi vědět o registraci]
 
 Podzim 2027, vstup zdarma. Den a město oznámíme, jakmile podepíšeme sál.
-
-Jaká byla vaše nejdražší chyba s penězi?
-
-[?]
-
-[?]
-
-[?]
-
-[?]
-
-[?]
-
-[?]
 
 ### Den od devíti do pěti
 
@@ -1067,7 +1057,25 @@ Otázky ze sálu i online, bez připravených odpovědí
 
 Ceny jsou stáže a mentoring
 
-### Čtyři vstupenky
+### Na co se zeptáš ty?
+
+U každého stolu sedí šest studentů a jeden host. Po patnácti minutách se hosté posunou o stůl dál. Klepni na místo u stolu a uvidíš, na co se dá ptát.
+
+Jaká byla vaše nejdražší chyba s penězi?
+
+[?]
+
+[?]
+
+[?]
+
+[?]
+
+[?]
+
+[?]
+
+### Čtyři cesty dovnitř
 
 #### Se třídou
 
@@ -1344,7 +1352,7 @@ Do té doby můžeš projít lekce a zahrát si hru, obojí funguje bez registra
 *Titulek: Materiály o penězích ke stažení zdarma – Invest4Future*\
 *Popis: Průvodce první výplatou, pracovní listy s řešením, metodika ke hře, plakát do třídy a příručky pro lektory, ambasadory a mentory.*
 
-Průvodci, pracovní listy a příručky. Všechno zdarma, bez zadávání e-mailu. Školy a spolky je můžou kopírovat a upravovat.
+Průvodci, pracovní listy a příručky. Všechno zdarma, bez zadávání e-mailu. Školy a spolky je můžou volně kopírovat.
 
 ### Pro studenty
 
@@ -1354,7 +1362,7 @@ Vytiskni si to, nebo si to nech v mobilu.
 
 ### Pro učitele
 
-Můžete kopírovat, upravovat a používat bez nás.
+Kopírujte je, jak potřebujete. Používat je můžete i bez nás.
 
 - Metodika ke hře Jedna vyučovací hodina po minutách, otázky k rozboru a co ve hře není jako doopravdy. PDF, 2 strany
 - Pracovní listy s řešením Pět listů na 10 až 15 minut: páska, smlouva, obálky, půjčka a podvodné zprávy. PDF, 7 stran
@@ -1553,7 +1561,7 @@ Tip: skutečný trvalý příkaz na spořicí účet nastav na den po výplatě.
 
 Web právě opravujeme. Zkus to za chvíli znovu, o nic nepřijdeš: hotové lekce i rozehraná hra zůstávají v tvém prohlížeči.
 
-A když ti skutečný bankomat nevydá peníze? Vyfoť si obrazovku a adresu, zapiš si čas a zavolej na číslo na kartě. Banka výběr dohledá a peníze vrátí.
+A když ti skutečný bankomat nevydá peníze? Vyfoť si obrazovku a adresu, zapiš si čas a hned zavolej své bance na číslo na kartě. Výběr u ní reklamuj.
 
 ---
 

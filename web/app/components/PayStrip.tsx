@@ -66,11 +66,11 @@ export function PayStrip() {
       onPointerMove={drag(kind)}
       onKeyDown={keys(kind)}
     >
-      <span aria-hidden className="h-full w-1.5 bg-ink transition-[width] duration-150 group-hover:w-2.5" />
+      <span aria-hidden className="h-full w-1 bg-paper transition-[width] duration-150 group-hover:w-1.5" />
       {/* Úchyty jsou v různé výšce, aby se při nulové rezervě nepřekryly. */}
       <span
         aria-hidden
-        className={`absolute h-10 w-10 rounded-full border-4 border-ink bg-yellow transition-transform duration-150 group-hover:scale-110 ${kind === "fun" ? "bottom-3" : "bottom-[3.75rem] md:bottom-16"}`}
+        className={`absolute h-10 w-10 rounded-full border border-muted bg-paper transition-transform duration-150 group-hover:scale-110 ${kind === "fun" ? "bottom-3" : "bottom-[3.75rem] md:bottom-16"}`}
       />
     </div>
   );
@@ -85,7 +85,7 @@ export function PayStrip() {
 
   return (
     <div>
-      <div className="flex h-14 md:h-16">
+      <div className="flex h-14 overflow-hidden rounded-t-xl md:h-16">
         {fixed.map((f) => (
           <div
             key={f.label}
@@ -109,7 +109,7 @@ export function PayStrip() {
       >
         <path d={`M${share(PAY.housing + PAY.living)},0 L100,0 L100,10 L0,10 Z`} />
       </svg>
-      <div ref={track} className="relative flex h-44 select-none md:h-60">
+      <div ref={track} className="relative flex h-40 select-none overflow-hidden rounded-b-xl md:h-52">
         <Part label="Zábava" share={fun} className="bg-pink text-ink" />
         <Part label="Rezerva" share={reserve} className="bg-green text-paper" />
         <Part label="Investice" share={invest} className="bg-orange text-ink" />
@@ -136,7 +136,7 @@ function Part({ label, share, className }: { label: string; share: number; class
       {share >= 15 && (
         <div className="px-2.5 py-3 leading-tight md:px-5 md:py-4">
           <span className="block truncate md:text-xl">{label}</span>
-          <span className="tight tnum block truncate text-2xl md:text-5xl">{kc((FREE * share) / 100)}</span>
+          <span className="tight tnum block truncate text-xl md:text-4xl">{kc((FREE * share) / 100)}</span>
         </div>
       )}
     </div>

@@ -48,11 +48,11 @@ export function Results({ log, onAgain }: Props) {
     >
       <Step title={result.rating}>
         {/* Žlutý pruh přes celou šířku obrazovky, i když je obsah užší. */}
-        <p className="mx-[calc(50%-50vw)] mt-6 flex items-end gap-4 bg-yellow px-[calc(50vw-50%)] py-6">
-          <span className="tnum text-[10rem] font-black leading-[0.75] [font-stretch:66%] sm:text-[15rem]">
+        <p className="on-green mt-6 flex items-end gap-5 rounded-xl bg-green p-6 text-paper sm:p-8">
+          <span className="tight tnum text-[6.5rem] leading-[0.8] text-yellow sm:text-[8.5rem]">
             {result.score}
           </span>
-          <span className="max-w-40 pb-2 text-lg leading-tight">ze 100 bodů finančního zdraví</span>
+          <span className="max-w-40 pb-0.5 text-lg leading-tight">ze 100 bodů finančního zdraví</span>
         </p>
         <Saved log={log} />
         <Parts result={result} />
@@ -125,7 +125,7 @@ function Saved({ log }: { log: GameLog }) {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-12">
-      <h2 className="text-4xl">{title}</h2>
+      <h2 className="text-[1.75rem] sm:text-3xl">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -144,7 +144,10 @@ function Parts({ result }: { result: GameResult }) {
               </span>
             </div>
             {/* Délka dráhy odpovídá váze složky, takže pruhy jdou porovnat mezi sebou. */}
-            <div className="mt-1 h-5 bg-border" style={{ width: `${p.max * 2}%` }}>
+            <div
+              className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-border"
+              style={{ width: `${p.max * 2}%` }}
+            >
               <div className="h-full bg-green" style={{ width: `${(p.points / p.max) * 100}%` }} />
             </div>
           </li>
@@ -160,8 +163,8 @@ function InsightRow({ insight }: { insight: Insight }) {
   return (
     <li className="border-b border-border py-4">
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="text-2xl">{insight.title}</h3>
-        <span className={`tnum whitespace-nowrap tight text-2xl ${gain ? "text-green" : "text-error"}`}>
+        <h3 className="text-lg">{insight.title}</h3>
+        <span className={`tnum whitespace-nowrap tight text-xl ${gain ? "text-green" : "text-error"}`}>
           {gain ? "+" : ""}
           {kc(insight.impact)}
         </span>
@@ -235,7 +238,7 @@ function JuniorReview({ log, result }: { log: JuniorLog; result: GameResult }) {
     <Section title="Co si z toho vzít">
       <ul className="max-w-prose space-y-3">
         {tips.map((t) => (
-          <li key={t} className="bg-mist px-4 py-3 text-lg">
+          <li key={t} className="rounded-lg bg-mist px-4 py-3">
             {t}
           </li>
         ))}

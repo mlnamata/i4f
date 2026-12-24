@@ -48,7 +48,7 @@ export default function NewsletterAction() {
   }
 
   return (
-    <section className="on-yellow bg-yellow">
+    <section className="bg-mist">
       <div className="wrap grid gap-12 py-12 md:py-20 lg:grid-cols-[6fr_5fr] lg:items-center lg:gap-16">
         <div>
           <h1 className="h1">{broken ? "Odkaz se cestou utrhl" : text.title}</h1>
@@ -102,7 +102,7 @@ export default function NewsletterAction() {
             </p>
           </Receipt>
           {state === "done" && (
-            <p className="stamp absolute left-1/2 top-1/3 -translate-x-1/2 bg-paper text-4xl text-green md:text-5xl">
+            <p className="stamp absolute left-1/2 top-1/3 -translate-x-1/2 bg-paper text-green">
               {text.stamp}
             </p>
           )}

@@ -44,19 +44,14 @@ export default function Schools() {
   return (
     <>
       <PageHero
-        tone="pink"
-        title={
-          <>
-            Hodina, na které se <mark>smí na mobil</mark>
-          </>
-        }
+        title="Hodina, na které se smí na mobil"
         lead="Přijedeme k vám s workshopem o penězích. Vede ho proškolený student, třída u něj hraje hru a vy na konci dostanete výsledky. Škola neplatí nic."
-        art={<Timetable />}
+        photo="lavice"
       >
         <a href="#objednavka" className="btn btn-main">
           Objednat workshop
         </a>
-        <Link to="/ke-stazeni" className="link inline-flex min-h-11 items-center text-lg font-bold">
+        <Link to="/ke-stazeni" className="link inline-flex min-h-11 items-center text-lg font-semibold">
           Stáhnout materiály
         </Link>
       </PageHero>
@@ -73,16 +68,16 @@ export default function Schools() {
             co si třída odnesla.
           </p>
         </div>
-        <ol className="border-2 border-ink">
+        <ol className="bars overflow-hidden rounded-xl border border-border">
           {LESSON.map((l) => (
             <li
               key={l.title}
               style={{ minHeight: `${l.minutes * 0.31}rem` }}
               className={`flex gap-4 px-4 py-2.5 md:gap-8 md:px-6 ${l.className}`}
             >
-              <span className="tight tnum w-20 shrink-0 text-2xl leading-tight">{l.minutes} min</span>
+              <span className="tight tnum w-20 shrink-0 text-xl leading-snug">{l.minutes} min</span>
               <span className="leading-snug">
-                <strong className="md:text-xl">{l.title}</strong>
+                <strong className="md:text-lg">{l.title}</strong>
                 {l.minutes > 10 && <span className="block">{l.detail}</span>}
               </span>
             </li>
@@ -93,15 +88,15 @@ export default function Schools() {
       <section className="bg-mist">
         <div className="wrap sec">
           <h2 className="h2">Vyberte téma</h2>
-          <ul className="bars mt-8 border-2 border-ink bg-paper">
+          <ul className="bars mt-8 rounded-xl border border-border bg-paper">
             {MODULES.map((m) => (
               <li
                 key={m.key}
-                className="grid gap-x-10 gap-y-1 px-4 py-4 md:grid-cols-[5fr_6fr_2.5fr] md:items-baseline md:px-7"
+                className="grid gap-x-10 gap-y-1 px-4 py-4 md:grid-cols-[4fr_7fr_2.5fr] md:items-baseline md:px-7"
               >
                 <h3 className="h3">{m.title}</h3>
                 <p>{m.outcome}</p>
-                <p className="font-bold md:text-right">{PARTS[m.zs]}</p>
+                <p className="text-muted md:text-right">{PARTS[m.zs]}</p>
               </li>
             ))}
           </ul>
@@ -113,8 +108,8 @@ export default function Schools() {
         <dl className="mt-10 grid gap-x-14 gap-y-9 md:grid-cols-2">
           {WORRIES.map((w) => (
             <div key={w.q}>
-              <dt className="text-xl font-bold">{w.q}</dt>
-              <dd className="mt-1.5 max-w-prose">{w.a}</dd>
+              <dt className="text-lg font-semibold">{w.q}</dt>
+              <dd className="mt-1.5 max-w-prose text-muted">{w.a}</dd>
             </div>
           ))}
         </dl>
@@ -134,7 +129,7 @@ export default function Schools() {
               </a>
               <Link
                 to="/ke-stazeni#skoly"
-                className="link inline-flex min-h-11 items-center text-lg font-bold"
+                className="link inline-flex min-h-11 items-center text-lg font-semibold"
               >
                 Pracovní listy a plakát
               </Link>
@@ -206,43 +201,5 @@ export default function Schools() {
         />
       </section>
     </>
-  );
-}
-
-const WEEK = [
-  ["Po", "Mat", "Čj", "Dě", "Tv"],
-  ["Út", "Aj", "Peníze", "Peníze", "Bi"],
-  ["St", "Fy", "Mat", "Čj", "Hv"],
-  ["Čt", "Ch", "Aj", "Ze", "Tv"],
-  ["Pá", "Čj", "Inf", "Mat", "Aj"],
-];
-
-/** Rozvrh hodin, ve kterém je jedna dvouhodinovka zvýrazněná. */
-function Timetable() {
-  return (
-    <div aria-hidden className="mx-auto w-full max-w-md rotate-2 border-4 border-ink bg-paper p-3 sm:p-4">
-      <p className="tight text-2xl uppercase">Rozvrh 3. B</p>
-      <div className="mt-2 grid grid-cols-[2.5rem_repeat(4,1fr)] gap-1 text-lg">
-        {WEEK.flat().map((cell, i) =>
-          cell === "Peníze" ? (
-            WEEK.flat()[i - 1] === "Peníze" ? null : (
-              <span
-                key={i}
-                className="tight col-span-2 flex -rotate-3 items-center justify-center border-4 border-ink bg-yellow text-3xl uppercase leading-none"
-              >
-                Peníze
-              </span>
-            )
-          ) : (
-            <span
-              key={i}
-              className={`flex h-12 items-center justify-center ${i % 5 === 0 ? "font-bold" : "bg-mist"}`}
-            >
-              {cell}
-            </span>
-          ),
-        )}
-      </div>
-    </div>
   );
 }

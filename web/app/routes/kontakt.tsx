@@ -33,14 +33,8 @@ export default function Contact() {
   return (
     <>
       <PageHero
-        tone="yellow"
-        title={
-          <>
-            Napište <mark>nám</mark>
-          </>
-        }
+        title="Napište nám"
         lead="Čteme všechno a odpovídáme do pěti pracovních dnů. Studenti, tykejte nám."
-        art={<Envelope />}
       />
       <section className="wrap sec grid gap-14 lg:grid-cols-[7fr_4fr] lg:gap-20">
         <Form
@@ -100,17 +94,17 @@ export default function Contact() {
           )}
           <ul className="space-y-6">
             {SHORTCUTS.map((s) => (
-              <li key={s.to} className="border-t-2 border-ink pt-4">
+              <li key={s.to} className="border-t border-border pt-4">
                 <Link to={s.to} className="group block">
-                  <span className="h3 tight block uppercase decoration-4 underline-offset-4 group-hover:underline">
+                  <span className="h3 tight block decoration-2 underline-offset-4 group-hover:underline">
                     {s.title}
                   </span>
-                  <span className="mt-1 block">{s.text}</span>
+                  <span className="mt-1 block text-muted">{s.text}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          <div id="media" className="border-t-2 border-ink pt-4">
+          <div id="media" className="border-t border-border pt-4">
             <h2 className="h3">Pro média</h2>
             <p className="mt-2">Logo ve vektorech a pravidla, jak ho použít.</p>
             <ul className="mt-2">
@@ -131,27 +125,5 @@ export default function Contact() {
         </div>
       </section>
     </>
-  );
-}
-
-function Envelope() {
-  return (
-    <div
-      aria-hidden
-      className="mx-auto hidden w-full max-w-md -rotate-2 border-4 border-ink bg-paper p-6 lg:block"
-    >
-      <div className="flex items-start justify-between">
-        <p className="text-lg leading-snug">
-          Od:
-          <br />
-          <strong>kohokoli</strong>
-        </p>
-        <div className="flex h-24 w-20 items-center justify-center border-4 border-dashed border-ink bg-green">
-          <img src="/brand/i4f-svetla.svg" alt="" width={65} height={44} className="w-14" />
-        </div>
-      </div>
-      <p className="tight ml-auto mt-10 w-2/3 border-b-4 border-ink pb-1 text-4xl uppercase">Invest4Future</p>
-      <p className="ml-auto mt-3 w-2/3 border-b-4 border-ink pb-1 text-xl">Česko</p>
-    </div>
   );
 }

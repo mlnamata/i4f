@@ -24,8 +24,8 @@ export default defineConfig({
         start_url: BASE,
         scope: BASE,
         display: "standalone",
-        background_color: "#00694C",
-        theme_color: "#00694C",
+        background_color: "#0B4F3C",
+        theme_color: "#0B4F3C",
         icons: [
           { src: "icon-192.png", sizes: "192x192", type: "image/png" },
           { src: "icon-512.png", sizes: "512x512", type: "image/png" },

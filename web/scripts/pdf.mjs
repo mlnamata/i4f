@@ -13,7 +13,7 @@ const PUBLIC = "web/public/materialy/";
 
 // lead = titulní strana s barvou, onePage = natěsno na jednu A4
 const DOCS = [
-  { from: "minihra/02-metodika-pro-ucitele.md", to: `${PUBLIC}metodika-prvnich-10-let.pdf`, tone: "orange" },
+  { from: "minihra/02-metodika-pro-ucitele.md", to: `${PUBLIC}metodika-prvnich-10-let.pdf`, tone: "green" },
   {
     from: "docs/08-prirucka-lektora.md",
     to: `${PUBLIC}prirucka-lektora.pdf`,
@@ -24,11 +24,11 @@ const DOCS = [
   {
     from: "docs/09-prirucka-ambasadora.md",
     to: `${PUBLIC}prirucka-ambasadora.pdf`,
-    tone: "pink",
+    tone: "green",
     art: ["První měsíc", "zahrát si hru", "najít učitele", "domluvit workshop", "rozběhnout ligu"],
     lead: "První čtyři týdny, zprávy k odeslání a osm věcí, které na škole fungují.",
   },
-  { from: "docs/10-pruvodce-pro-hosty.md", to: `${PUBLIC}prirucka-mentora.pdf`, tone: "orange" },
+  { from: "docs/10-pruvodce-pro-hosty.md", to: `${PUBLIC}prirucka-mentora.pdf`, tone: "green" },
   {
     from: "docs/06-eticky-kodex-partnera.md",
     to: `${PUBLIC}eticky-kodex.pdf`,
@@ -39,16 +39,16 @@ const DOCS = [
   {
     from: "docs/02-partnersky-one-pager.md",
     to: "docs/pdf/partnersky-one-pager.pdf",
-    tone: "orange",
+    tone: "green",
     onePage: true,
   },
-  { from: "docs/04-scenar-workshopu.md", to: "docs/pdf/scenar-workshopu.pdf", tone: "yellow" },
-  { from: "docs/05-test-znalosti.md", to: "docs/pdf/test-znalosti.pdf", tone: "yellow" },
-  { from: "docs/07-souhlasy.md", to: "docs/pdf/souhlasy.pdf", tone: "yellow" },
+  { from: "docs/04-scenar-workshopu.md", to: "docs/pdf/scenar-workshopu.pdf", tone: "green" },
+  { from: "docs/05-test-znalosti.md", to: "docs/pdf/test-znalosti.pdf", tone: "green" },
+  { from: "docs/07-souhlasy.md", to: "docs/pdf/souhlasy.pdf", tone: "green" },
   {
     from: "docs/11-provozni-prirucka-summitu.md",
     to: "docs/pdf/provozni-prirucka-summitu.pdf",
-    tone: "orange",
+    tone: "green",
     art: ["Ten den", "8:30 registrace", "9:30 zahájení", "13:15 mentoring", "17:00 odchod"],
     lead: "Kdo, kdy a kde. Pro tým a dobrovolníky, vytisknout a mít v kapse.",
   },
@@ -73,6 +73,7 @@ const [base, czech, tmava, svetla, jednobarevna, styl] = await Promise.all([
   readFile(`${root}web/tisk/styl.css`, "utf8"),
 ]);
 const logo = { tmava, svetla, jednobarevna };
+const foto = await asset("web/public/img/trida-1600.webp", "image/webp");
 const DARK = ["green", "ink"];
 const fonts = [
   [base, ""],
@@ -109,7 +110,7 @@ async function markdown(doc) {
     .replace(/<input[^>]*>\s*|☐\s*/g, "");
   const mark = DARK.includes(doc.tone) ? svetla : jednobarevna;
   const head = doc.lead
-    ? `<section class="cover ${doc.tone}"><img class="logo" style="height:18mm;align-self:flex-start" src="${mark}" alt="I4F"><h1>${title}</h1><p class="lead">${doc.lead}</p><div class="art box" style="transform:rotate(-4deg);width:92mm;padding:7mm 8mm;font-size:16pt"><p class="tight" style="font-size:24pt;text-transform:uppercase;margin-bottom:3mm">${doc.art[0]}</p><ul class="check">${doc.art
+    ? `<section class="cover ${doc.tone}"><img class="logo" style="height:18mm;align-self:flex-start" src="${mark}" alt="I4F"><h1>${title}</h1><p class="lead">${doc.lead}</p><div class="art box" style="width:92mm;padding:7mm 8mm;font-size:16pt"><p class="tight" style="font-size:18pt;margin-bottom:3mm">${doc.art[0]}</p><ul class="check">${doc.art
         .slice(1)
         .map((t) => `<li>${t}</li>`)
         .join("")}</ul></div><p class="bottom">Invest4Future, projekt studentů pro studenty</p></section>`
@@ -130,7 +131,7 @@ async function markdown(doc) {
 async function layout(doc) {
   const { default: render, size } = await import(`../tisk/${doc.from}.mjs`);
   const css = `@page { size: ${size.join(" ")}; margin: 0; } :root { --w: ${size[0]}; --h: ${size[1]}; }`;
-  return { ...doc, fixed: true, html: html(doc.title, css, `<body>${render({ logo })}</body>`) };
+  return { ...doc, fixed: true, html: html(doc.title, css, `<body>${render({ logo, foto })}</body>`) };
 }
 
 const wanted = (list) => list.filter((d) => !only || d.to.includes(only));

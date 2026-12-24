@@ -13,9 +13,9 @@ export function Atm(props: { title: string; text: string; children: ReactNode })
         <Bar />
       </header>
       <main className="mx-auto flex w-full max-w-2xl flex-1 items-center py-10">
-        <div className="w-full rounded-3xl bg-border p-4 text-ink sm:p-8">
+        <div className="w-full rounded-2xl bg-mist p-4 text-ink sm:p-8">
           <div className="on-dark rounded-xl bg-ink p-6 text-paper sm:p-10">
-            <h1 className="text-5xl sm:text-7xl">{props.title}</h1>
+            <h1 className="text-3xl sm:text-5xl">{props.title}</h1>
             <p className="mt-4 max-w-prose text-lg">{props.text}</p>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">{props.children}</div>

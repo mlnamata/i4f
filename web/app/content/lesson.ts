@@ -4,7 +4,7 @@ export const LESSON = [
     minutes: 10,
     title: "Kolik stojí měsíc po maturitě?",
     detail: "Každý si tipne, pak počítáme.",
-    className: "bg-ink text-paper",
+    className: "bg-paper",
   },
   {
     minutes: 30,
@@ -28,6 +28,6 @@ export const LESSON = [
     minutes: 10,
     title: "Test a otázky",
     detail: "Pět otázek, stejné jako na začátku.",
-    className: "bg-yellow",
+    className: "bg-paper",
   },
 ];

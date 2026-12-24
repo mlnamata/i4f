@@ -3,6 +3,7 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import { colors } from "../design/tokens.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const icon = await readFile(`${root}web/public/brand/ikona.svg`, "utf8");
@@ -17,7 +18,9 @@ for (const [size, path] of [
   [192, "minihra/public/icon-192.png"],
 ]) {
   await page.setViewportSize({ width: size, height: size });
-  await page.setContent(`<style>*{margin:0}svg{display:block;width:100vw}</style>${icon}`);
+  await page.setContent(
+    `<style>*{margin:0}body{background:${colors.yellow}}svg{display:block;width:100vw}</style>${icon}`,
+  );
   await page.screenshot({ path: root + path });
 }
 await browser.close();

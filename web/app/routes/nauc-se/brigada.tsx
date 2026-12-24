@@ -12,11 +12,7 @@ export default function JobLesson() {
   return (
     <LessonPage
       slug="brigada"
-      title={
-        <>
-          Než podepíšeš <mark>brigádu</mark>
-        </>
-      }
+      title="Než podepíšeš brigádu"
       lead="Většina brigád běží na dohodu o provedení práce, zkráceně DPP. Je to jeden list papíru a rozhoduje o tom, kolik ti přijde a co ti kdo může udělat."
       quiz={[
         {
@@ -122,8 +118,8 @@ const CLAUSES = [
 function Contract() {
   const [open, setOpen] = useState<string | null>(null);
   return (
-    <div className="border-2 border-ink bg-paper px-5 py-8 md:px-10 md:py-12">
-      <p className="tight text-3xl uppercase leading-none md:text-4xl">Dohoda o provedení práce</p>
+    <div className="rounded-xl border border-border bg-paper px-5 py-8 md:px-10 md:py-12">
+      <p className="tight text-3xl leading-none md:text-4xl">Dohoda o provedení práce</p>
       <p className="small mt-2 text-muted">
         Vymyšlená smlouva, podobné věty se v těch skutečných ale objevují.
       </p>
@@ -139,7 +135,7 @@ function Contract() {
               <mark>{c.text}</mark>
             </button>
             {open === c.id && (
-              <p className={`mt-2 border-l-8 py-2 pl-4 text-base ${c.ok ? "border-green" : "border-error"}`}>
+              <p className={`mt-2 border-l-2 py-2 pl-4 text-base ${c.ok ? "border-green" : "border-error"}`}>
                 {c.why}
               </p>
             )}
@@ -159,7 +155,7 @@ function AgreementCalc() {
   const limit = kind === "dpp" ? CISLA.limitDpp : CISLA.limitDpc;
 
   return (
-    <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
       <div className="space-y-6">
         <fieldset>
           <legend className="font-bold">Druh dohody</legend>
@@ -167,7 +163,7 @@ function AgreementCalc() {
             {(["dpp", "dpc"] as const).map((k) => (
               <label
                 key={k}
-                className="flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-full border-2 border-ink px-5 font-bold has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2"
+                className="flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-lg border border-muted px-5 font-bold has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2"
               >
                 <input
                   type="radio"
@@ -200,7 +196,7 @@ function AgreementCalc() {
               key={v}
               type="button"
               onClick={() => setGross(v)}
-              className="tnum min-h-11 rounded-full border-2 border-ink px-4 font-bold hover:bg-ink hover:text-paper"
+              className="tnum min-h-11 rounded-lg border border-muted px-4 font-bold hover:bg-ink hover:text-paper"
             >
               {kc(v)}
             </button>
@@ -213,7 +209,7 @@ function AgreementCalc() {
           onChange={setSigned}
         />
       </div>
-      <div className="tear self-start bg-paper p-6 md:p-8" aria-live="polite">
+      <div className="panel self-start bg-paper p-6 md:p-8" aria-live="polite">
         <dl className="tnum space-y-2 text-lg">
           {[
             ["Odměna", kc(p.gross)],
@@ -225,9 +221,9 @@ function AgreementCalc() {
               <dd>{value}</dd>
             </div>
           ))}
-          <div className="flex items-baseline justify-between gap-4 border-t-2 border-ink pt-4">
+          <div className="flex items-baseline justify-between gap-4 border-t border-border pt-4">
             <dt className="font-bold">Na ruku</dt>
-            <dd className="tight text-5xl leading-none">
+            <dd className="tight whitespace-nowrap text-3xl leading-none sm:text-5xl">
               <mark>{kc(p.net)}</mark>
             </dd>
           </div>

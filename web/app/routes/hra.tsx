@@ -18,7 +18,7 @@ const TURN = [
 const TONE_OF: Record<string, string> = {
   rezerva: "on-green bg-green text-paper",
   investice: "bg-orange",
-  jmeni: "bg-yellow",
+  jmeni: "bg-border",
   dluhy: "on-dark bg-ink text-paper",
   spokojenost: "bg-pink",
 };
@@ -47,18 +47,9 @@ export default function Game() {
   return (
     <>
       <PageHero
-        tone="ink"
-        title={
-          <>
-            Prvních <mark>10 let</mark>
-          </>
-        }
+        title="Prvních 10 let"
         lead="Je ti osmnáct a přišla první výplata. Rozděl ji, přežij deset let událostí a zjisti, kolik ti zůstane. Zdarma, v mobilu, bez instalace a bez registrace."
-        art={
-          <div className="on-light">
-            <TryEvent />
-          </div>
-        }
+        photo="chodba"
       >
         <PlayLink className="btn btn-main">Spustit hru</PlayLink>
         <span>Jedna hra trvá asi čtvrt hodiny.</span>
@@ -68,20 +59,35 @@ export default function Game() {
         <h2 className="h2">Jeden rok, jedno kolo</h2>
         <ol className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
           {TURN.map((t, i) => (
-            <li key={t.title} className="border-t-4 border-ink pt-4">
+            <li key={t.title} className="border-t border-border pt-4">
               <h3 className="h3">
                 {i + 1}. {t.title}
               </h3>
-              <p className="mt-2 text-lg">{t.text}</p>
+              <p className="mt-2 text-muted">{t.text}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="bg-mist">
+      <section className="on-green bg-green text-paper">
+        <div className="wrap sec grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          <div>
+            <h2 className="h2">Zkus si jeden rok hned tady</h2>
+            <p className="lead mt-5 max-w-lg">
+              Čtyři z dvanácti událostí, které na tebe ve hře čekají. Na každou je víc odpovědí a ne vždycky
+              je jedna správná.
+            </p>
+          </div>
+          <div className="on-light self-start">
+            <TryEvent />
+          </div>
+        </div>
+      </section>
+
+      <section>
         <div className="wrap sec">
           <h2 className="h2 max-w-3xl">Škudlit nestačí. Skóre má pět částí.</h2>
-          <div className="mt-8 flex max-md:flex-col">
+          <div className="mt-8 flex overflow-hidden rounded-xl max-md:flex-col">
             {SCORE.map((s) => (
               <div
                 key={s.key}
@@ -89,7 +95,7 @@ export default function Game() {
                 className={`basis-0 px-4 py-5 md:min-h-40 ${TONE_OF[s.key]}`}
               >
                 <p className="font-bold">{s.label}</p>
-                <p className="tight tnum text-4xl leading-none md:text-6xl">{s.max}</p>
+                <p className="tight tnum mt-1 text-3xl leading-none md:text-4xl">{s.max}</p>
               </div>
             ))}
           </div>
@@ -100,22 +106,24 @@ export default function Game() {
         </div>
       </section>
 
-      <section className="wrap sec grid gap-10 lg:grid-cols-[4fr_8fr] lg:gap-16">
-        <h2 className="h2">Tři způsoby hraní</h2>
-        <dl className="space-y-8">
-          {MODES.map((m) => (
-            <div key={m.title} className="grid gap-x-10 gap-y-1 sm:grid-cols-[1fr_2fr]">
-              <dt>
-                <span className="h3 tight block uppercase">{m.title}</span>
-                {m.who}
-              </dt>
-              <dd className="lead">{m.text}</dd>
-            </div>
-          ))}
-        </dl>
+      <section className="border-t border-border">
+        <div className="wrap sec grid gap-10 lg:grid-cols-[4fr_8fr] lg:gap-16">
+          <h2 className="h2">Tři způsoby hraní</h2>
+          <dl className="space-y-8">
+            {MODES.map((m) => (
+              <div key={m.title} className="grid gap-x-10 gap-y-1 sm:grid-cols-[1fr_2fr]">
+                <dt>
+                  <span className="h3 tight block ">{m.title}</span>
+                  {m.who}
+                </dt>
+                <dd className="lead">{m.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
-      <section className="bg-pink">
+      <section className="border-y border-border bg-mist">
         <div className="wrap sec grid gap-8 lg:grid-cols-2 lg:gap-16">
           <h2 className="h2">Učíte? Máte hotovou hodinu.</h2>
           <div>

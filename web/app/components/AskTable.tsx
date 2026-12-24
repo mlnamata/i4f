@@ -23,13 +23,13 @@ export function AskTable() {
   const [active, setActive] = useState(1);
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
-      <div className="absolute inset-[17%] rounded-full border-4 border-ink bg-paper" />
-      <div className="absolute left-1/2 top-[6%] flex h-[21%] w-[21%] -translate-x-1/2 flex-col items-center justify-center rounded-full border-4 border-ink bg-ink text-center font-bold leading-tight text-paper">
+      <div className="absolute inset-[17%] rounded-full border border-border bg-paper" />
+      <div className="absolute left-1/2 top-[6%] flex h-[21%] w-[21%] -translate-x-1/2 flex-col items-center justify-center rounded-full bg-ink text-center font-semibold leading-tight text-paper">
         host
       </div>
       <p
         aria-live="polite"
-        className="tight absolute inset-[26%] flex items-center justify-center pt-[6%] text-center text-2xl leading-[1.08] text-ink sm:text-4xl"
+        className="tight absolute inset-[26%] flex items-center justify-center pt-[6%] text-center text-xl leading-snug text-ink sm:text-[1.75rem]"
       >
         {QUESTIONS[active]}
       </p>
@@ -41,7 +41,7 @@ export function AskTable() {
           aria-pressed={i === active}
           onClick={() => setActive(i)}
           style={{ left: `${x}%`, top: `${y}%` }}
-          className="absolute h-[16%] w-[16%] -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-ink bg-paper text-2xl font-black text-ink transition-colors duration-150 hover:bg-yellow aria-pressed:bg-yellow"
+          className="absolute h-[16%] w-[16%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-muted bg-paper text-xl font-semibold text-ink transition-colors duration-150 hover:bg-mist aria-pressed:border-yellow aria-pressed:bg-yellow"
         >
           ?
         </button>

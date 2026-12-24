@@ -11,11 +11,7 @@ export default function InvestLesson() {
   return (
     <LessonPage
       slug="investovani"
-      title={
-        <>
-          Investice na <mark>třicet let</mark>
-        </>
-      }
+      title="Investice na třicet let"
       lead="Investovat můžeš i s pětistovkou měsíčně. Nejdůležitější přitom není, co přesně koupíš, ale kolik máš času, kolik platíš na poplatcích a co uděláš, až to spadne."
       quiz={[
         {
@@ -101,7 +97,7 @@ function Ready() {
   const [checks, setChecks] = useState([false, false, false]);
   const n = checks.filter(Boolean).length;
   return (
-    <div className="border-2 border-ink p-6 md:p-8">
+    <div className="border border-border p-6 md:p-8">
       <div className="space-y-5 text-lg">
         {CONDITIONS.map((c, i) => (
           <Check
@@ -113,7 +109,7 @@ function Ready() {
           />
         ))}
       </div>
-      <p aria-live="polite" className="lead mt-6 border-t-2 border-ink pt-5 font-bold">
+      <p aria-live="polite" className="lead mt-6 border-t border-border pt-5 font-bold">
         {n === 3
           ? "Základy máš. Teď dává smysl učit se, do čeho investovat."
           : "Zatím spoř a splácej. Trh ti neuteče."}
@@ -138,7 +134,7 @@ function Growth() {
       )
       .join("");
   return (
-    <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
       <div className="space-y-6">
         <Slider
           id="mesicne"
@@ -225,10 +221,10 @@ const MOVES = {
 function Crash() {
   const [move, setMove] = useState<keyof typeof MOVES | null>(null);
   return (
-    <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-      <div className="on-dark self-start rounded-3xl bg-ink p-6 text-paper">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+      <div className="on-dark self-start rounded-2xl bg-ink p-6 text-paper">
         <p>Akciový fond</p>
-        <p className="tight tnum text-6xl leading-none">{kc(47_000)}</p>
+        <p className="tight tnum text-5xl leading-none">{kc(47_000)}</p>
         <p className="tnum mt-1 text-xl font-bold text-pink">−23 000 Kč, −33 %</p>
         <svg viewBox="0 0 300 120" aria-hidden className="mt-6 block w-full">
           <path
@@ -247,7 +243,7 @@ function Crash() {
                 type="button"
                 aria-pressed={move === m}
                 onClick={() => setMove(m)}
-                className="min-h-14 w-full rounded-lg border-2 border-ink bg-paper px-5 py-3 text-left text-lg font-bold hover:bg-yellow aria-pressed:bg-ink aria-pressed:text-paper"
+                className="min-h-14 w-full rounded-lg border border-muted bg-paper px-5 py-3 text-left text-lg font-bold hover:bg-mist aria-pressed:bg-ink aria-pressed:text-paper"
               >
                 {MOVES[m].label}
               </button>

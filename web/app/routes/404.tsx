@@ -14,9 +14,7 @@ export default function NotFound() {
     <section className="on-green overflow-hidden bg-green text-paper">
       <div className="wrap grid gap-12 py-12 md:py-20 lg:grid-cols-[6fr_5fr] lg:items-center lg:gap-16">
         <div>
-          <h1 className="h1">
-            Tohle jsme ti <mark>nenamarkovali</mark>
-          </h1>
+          <h1 className="h1">Tohle jsme ti nenamarkovali</h1>
           <p className="lead mt-6 max-w-lg">
             Stránka na téhle adrese není. Buď je v ní překlep, nebo jsme ji přesunuli. Nic tě to nestálo.
           </p>

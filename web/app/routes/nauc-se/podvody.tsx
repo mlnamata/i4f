@@ -10,11 +10,7 @@ export default function ScamLesson() {
   return (
     <LessonPage
       slug="podvody"
-      title={
-        <>
-          Osm zpráv a&nbsp;<mark>tvoje peníze</mark>
-        </>
-      }
+      title={<>Osm zpráv a&nbsp;tvoje peníze</>}
       lead="Podvodníci nehackují banku. Napíšou ti a počkají, až peníze pošleš ty. Projdi osm zpráv a rozhodni, které jsou v pořádku."
       quiz={[
         {
@@ -73,13 +69,11 @@ export default function ScamLesson() {
       </Block>
       <section className="on-dark bg-ink text-paper">
         <div className="wrap sec">
-          <h2 className="h2 max-w-4xl">
-            Už se to stalo? <span className="text-yellow">Rozhodují minuty.</span>
-          </h2>
+          <h2 className="h2 max-w-4xl">Už se to stalo? Rozhodují minuty.</h2>
           <ol className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {FIRST_AID.map((s, i) => (
               <li key={s.title}>
-                <p className="tight text-7xl leading-none text-yellow">{i + 1}</p>
+                <p className="tight text-4xl leading-none text-yellow">{i + 1}</p>
                 <h3 className="mt-2 text-2xl">{s.title}</h3>
                 <p className="mt-2">{s.text}</p>
               </li>
@@ -177,7 +171,7 @@ function Inbox() {
 
   if (done)
     return (
-      <div className="tear max-w-2xl bg-paper p-6 md:p-10">
+      <div className="panel max-w-2xl bg-paper p-6 md:p-10">
         <h3 className="h3">
           Poznáno {right} z {MESSAGES.length}
         </h3>
@@ -202,8 +196,8 @@ function Inbox() {
   const m = MESSAGES[i];
   const ok = answered && answers[i] === m.scam;
   return (
-    <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-      <div className="on-dark min-h-64 self-start rounded-[2rem] bg-ink p-5 text-paper md:p-7">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+      <div className="on-dark min-h-64 self-start rounded-2xl bg-ink p-5 text-paper md:p-7">
         <p className="flex justify-between gap-4">
           <strong>{m.from}</strong>
           <span className="tnum">
@@ -234,7 +228,7 @@ function Inbox() {
           </div>
         ) : (
           <div>
-            <p className={`stamp text-3xl md:text-4xl ${m.scam ? "text-error" : "text-green"}`}>
+            <p className={`stamp ${m.scam ? "text-error" : "text-green"}`}>
               {m.scam ? "Podvod" : "V pořádku"}
             </p>
             <button type="button" className="btn btn-main mt-8 w-full sm:w-auto" onClick={() => setI(i + 1)}>

@@ -14,15 +14,15 @@ export function Terminal() {
             Stránka se zasekla a může za to náš kód, ne ty. Zelená klávesa ji načte znovu, červená tě vrátí na
             úvod.
           </p>
-          <p className="mt-6 max-w-lg border-t-2 border-muted pt-5">
+          <p className="mt-6 max-w-lg border-t border-border pt-5">
             Stalo se ti to v obchodě a částka v aplikaci přesto zmizela? Většinou je jen zablokovaná a banka
             ji za pár dní sama uvolní. Účtenku se zamítnutím si nech.
           </p>
         </div>
-        <div className="mx-auto w-full max-w-xs rounded-[2rem] bg-border p-5 text-ink">
+        <div className="mx-auto w-full max-w-xs rounded-2xl bg-border p-5 text-ink">
           <div className="rounded-xl bg-green p-5 text-paper">
             <p>Invest4Future</p>
-            <p className="tight mt-3 text-4xl uppercase leading-none">Zkuste kartu znovu</p>
+            <p className="tight mt-3 text-4xl leading-none">Zkuste kartu znovu</p>
             <p className="mt-3">kód: rozbitá stránka</p>
           </div>
           <div aria-hidden className="mt-5 grid grid-cols-3 gap-2">

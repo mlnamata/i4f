@@ -3,16 +3,16 @@
 import type { Config } from "tailwindcss";
 
 export const colors = {
-  green: "#00694C", // hlavní plocha webu, rezerva
-  yellow: "#FFE033", // zvýrazňovač, mince, hlavní tlačítko
-  orange: "#FF7A1A", // investice, Summit
-  pink: "#F9A8C6", // zábava, události
-  ink: "#10231C", // text, povinné výdaje
+  green: "#0B4F3C", // tlačítka, hlavní plocha, rezerva
+  yellow: "#FFD84D", // tlačítko na zelené, výsledná částka
+  orange: "#EE8A3C", // investice, jen v grafech
+  pink: "#EFB4C6", // zábava, jen v grafech
+  ink: "#14221C", // text, povinné výdaje
   paper: "#FFFFFF",
-  mist: "#EAF3E4", // proužky na papíře do tiskárny výplatních pásek
-  muted: "#465A4F",
-  border: "#B7CBBB",
-  error: "#BF2418", // dluhy a chyby
+  mist: "#F2F5F1", // klidná plocha pod sekcí
+  muted: "#55645C",
+  border: "#CBD5CD",
+  error: "#B3261E", // dluhy a chyby
 };
 
 export const theme = {

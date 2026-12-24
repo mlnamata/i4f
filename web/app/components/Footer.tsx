@@ -44,17 +44,23 @@ export function Footer() {
     <footer className="on-dark bg-ink text-paper">
       <div className="wrap grid gap-12 pb-10 pt-16 md:pt-20 lg:grid-cols-[5fr_7fr]">
         <div>
-          <p className="h2 tight uppercase leading-none">
-            Tvoje peníze.
-            <br />
-            <span className="text-yellow">Tvoje budoucnost.</span>
+          <img
+            src="/brand/i4f-plna-svetla.svg"
+            alt="Invest4Future"
+            width={136}
+            height={92}
+            loading="lazy"
+            className="h-20 w-auto"
+          />
+          <p className="lead mt-6 max-w-sm">
+            Studenti učí studenty zacházet s penězi. Lekce, hra, workshopy ve školách a konference.
           </p>
-          <PlayLink className="btn btn-main mt-8">Zahrát si hru</PlayLink>
+          <PlayLink className="btn btn-main mt-7">Zahrát si hru</PlayLink>
         </div>
         <nav aria-label="Patička" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {COLUMNS.map((c) => (
             <div key={c.title}>
-              <h2 className="tight text-xl normal-case text-yellow">{c.title}</h2>
+              <h2 className="text-base font-semibold tracking-normal text-border">{c.title}</h2>
               <ul className="mt-2">
                 {c.links.map((l) => (
                   <li key={l.to}>
@@ -68,33 +74,28 @@ export function Footer() {
           ))}
         </nav>
       </div>
-      <div className="wrap flex flex-wrap items-center gap-x-8 gap-y-2 border-t-2 border-muted pb-8 pt-5">
-        <img
-          src="/brand/i4f-svetla.svg"
-          alt="I4F"
-          width={52}
-          height={35}
-          loading="lazy"
-          className="h-9 w-auto"
-        />
-        {site.association && (
-          <p className="small">
-            {site.association.name}, IČO {site.association.ico}
+      <div className="wrap pb-8">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-muted pt-6">
+          {site.association && (
+            <p className="small">
+              {site.association.name}, IČO {site.association.ico}
+            </p>
+          )}
+          {site.email && (
+            <a href={`mailto:${site.email}`} className={link}>
+              {site.email}
+            </a>
+          )}
+          {socials.map((s) => (
+            <a key={s.label} href={s.href!} className={link}>
+              {s.label}
+            </a>
+          ))}
+          <p className="small text-border">Vzděláváme, neradíme s konkrétní investicí a nic neprodáváme.</p>
+          <p className="small text-border md:ml-auto">
+            Fotky jsou ilustrační, vytvořila je umělá inteligence.
           </p>
-        )}
-        {site.email && (
-          <a href={`mailto:${site.email}`} className={link}>
-            {site.email}
-          </a>
-        )}
-        {socials.map((s) => (
-          <a key={s.label} href={s.href!} className={link}>
-            {s.label}
-          </a>
-        ))}
-        <p className="small max-w-prose text-border md:ml-auto">
-          Vzděláváme, neradíme s konkrétní investicí a nic neprodáváme.
-        </p>
+        </div>
       </div>
     </footer>
   );

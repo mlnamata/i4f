@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { drop, REST, settle } from "../app/lib/coins";
 import { agreementPay, employerCost, netPay } from "../app/lib/mzda";
 import { eaten, invest, realValue } from "../app/lib/rust";
 import { payment, rpsn } from "../app/lib/uver";
@@ -56,8 +55,4 @@ describe("půjčky a růst", () => {
   it("investice bez výnosu je součet vkladů", () => {
     expect(invest(500, 2, 0).at(-1)).toBeCloseTo(12_000);
   });
-});
-
-it("uložená hromádka mincí odpovídá fyzice", () => {
-  expect(settle(drop(26)).map((c) => [c.x, c.y, c.turn])).toEqual(REST);
 });

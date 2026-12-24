@@ -29,11 +29,10 @@ export function LessonPage({ slug, title, lead, children, quiz, today }: Props) 
   return (
     <article>
       <PageHero
-        tone="yellow"
         title={title}
         lead={lead}
         art={
-          <div aria-hidden className="mx-auto hidden w-full max-w-sm rotate-2 lg:block">
+          <div aria-hidden className="mx-auto hidden w-full max-w-sm lg:block">
             <Cover slug={slug} />
           </div>
         }
@@ -41,7 +40,7 @@ export function LessonPage({ slug, title, lead, children, quiz, today }: Props) 
         <Link to="/nauc-se" className="link inline-flex min-h-11 items-center font-bold">
           Všechny lekce
         </Link>
-        <span>
+        <span className="text-muted">
           Lekce {index + 1} ze {LEKCE.length}, asi {plural(lesson.minutes, "minuta", "minuty", "minut")}
         </span>
       </PageHero>
@@ -55,7 +54,7 @@ export function LessonPage({ slug, title, lead, children, quiz, today }: Props) 
         </div>
       </section>
 
-      <section className="on-yellow bg-yellow">
+      <section className="border-b border-border bg-mist">
         <div className="wrap grid gap-6 py-12 md:py-16 lg:grid-cols-[4fr_8fr] lg:gap-16">
           <h2 className="h2">Udělej dneska</h2>
           <div className="lead max-w-prose space-y-4">{today}</div>
@@ -67,19 +66,17 @@ export function LessonPage({ slug, title, lead, children, quiz, today }: Props) 
           {next ? (
             <Link
               to={`/nauc-se/${next.slug}`}
-              className="group grid items-center gap-6 sm:grid-cols-[13rem_1fr]"
+              className="group grid grid-cols-1 items-center gap-6 sm:grid-cols-[13rem_1fr]"
             >
-              <span aria-hidden className="block">
-                <span className="sheet block [--tilt:-2deg]">
-                  <Cover slug={next.slug} />
-                </span>
+              <span aria-hidden className="block max-sm:max-w-[15rem]">
+                <Cover slug={next.slug} />
               </span>
               <span>
-                <span className="block">Další lekce</span>
-                <span className="h2 tight block uppercase leading-none underline-offset-8 group-hover:underline">
+                <span className="small block text-muted">Další lekce</span>
+                <span className="tight block text-3xl leading-tight underline-offset-8 group-hover:underline">
                   {next.title}
                 </span>
-                <span className="lead mt-2 block">{next.question}</span>
+                <span className="mt-1.5 block text-lg text-muted">{next.question}</span>
               </span>
             </Link>
           ) : (
@@ -101,8 +98,8 @@ export function LessonPage({ slug, title, lead, children, quiz, today }: Props) 
 
 function Sources({ slug }: { slug: LessonSlug }) {
   return (
-    <div className="small border-t-2 border-ink pt-4">
-      <h2 className="tight text-xl normal-case">Odkud to víme</h2>
+    <div className="small border-t border-border pt-4">
+      <h2 className="text-lg">Odkud to víme</h2>
       <ul className="mt-2 space-y-1.5">
         {lekce(slug).sources.map((s) => (
           <li key={s.url}>

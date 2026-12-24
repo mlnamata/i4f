@@ -12,11 +12,7 @@ export default function SavingsLesson() {
   return (
     <LessonPage
       slug="sporeni"
-      title={
-        <>
-          Úrok 5 % <mark>s hvězdičkou</mark>
-        </>
-      }
+      title="Úrok 5 % s hvězdičkou"
       lead="Banky se předhánějí v úrocích na spořicích účtech. Nejvyšší číslo na plakátu ale skoro nikdy nedostaneš na všechny peníze a na celý rok."
       quiz={[
         {
@@ -105,30 +101,30 @@ function BankAd() {
   // Tři měsíce 5 % z 50 000 Kč, jinak 0,2 %. Po dani 15 %.
   const real = (50_000 * 0.05 * 0.25 + 30_000 * 0.002 * 0.25 + amount * 0.002 * 0.75) * (1 - CISLA.danUrok);
   return (
-    <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
       <div className="on-green self-start bg-green p-6 text-paper md:p-10">
         <p className="text-2xl font-bold leading-tight md:text-3xl">Vaše úspory si zaslouží víc. Úrok až</p>
-        <p className="tight flex items-start text-[8rem] leading-[0.95] text-yellow md:text-[12rem]">
+        <p className="tight flex items-start text-[6.5rem] leading-[0.95] text-yellow md:text-[9rem]">
           5&nbsp;%
           <button
             type="button"
             aria-expanded={open}
             aria-label="Hvězdička: ukázat podmínky"
             onClick={() => setOpen(!open)}
-            className="-ml-1 min-h-14 min-w-14 text-7xl leading-none hover:text-paper md:text-9xl"
+            className="-ml-1 min-h-14 min-w-14 text-6xl leading-none hover:text-paper md:text-8xl"
           >
             *
           </button>
         </p>
         {open && (
-          <ul className="mt-4 flex flex-wrap gap-2 border-t-2 border-paper pt-5">
+          <ul className="mt-4 flex flex-wrap gap-2 border-t border-paper/40 pt-5">
             {TERMS.map((t) => (
               <li key={t.id}>
                 <button
                   type="button"
                   aria-pressed={read.includes(t.id)}
                   onClick={() => setRead(read.includes(t.id) ? read : [...read, t.id])}
-                  className="min-h-11 rounded-full border-2 border-paper px-4 font-bold hover:bg-paper hover:text-ink aria-pressed:bg-yellow aria-pressed:text-ink"
+                  className="min-h-11 rounded-lg border border-paper px-4 font-bold hover:bg-paper hover:text-ink aria-pressed:bg-yellow aria-pressed:text-ink"
                 >
                   {t.text}
                 </button>
@@ -141,12 +137,12 @@ function BankAd() {
         {!open && <p className="lead">Reklama slibuje 5 %. Podmínky otevřeš hvězdičkou.</p>}
         {open && read.length === 0 && <p className="lead">Teď klikni na jednotlivé podmínky.</p>}
         {TERMS.filter((t) => read.includes(t.id)).map((t) => (
-          <p key={t.id} className="border-l-8 border-green pl-4">
+          <p key={t.id} className="border-l-2 border-green pl-4">
             <strong>{t.text[0].toUpperCase() + t.text.slice(1)}.</strong> {t.why}
           </p>
         ))}
         {read.length === TERMS.length && (
-          <p className="tear bg-paper p-6">
+          <p className="panel bg-paper p-6">
             Uložíš {kc(amount)} na rok a čekáš {kc(amount * 0.05)}. I když pokaždé splníš podmínky, přijde ti
             zhruba <mark className="tight whitespace-nowrap text-3xl">{kc(real)}</mark>. To je{" "}
             {percent(real / amount)}.
@@ -161,7 +157,7 @@ function Inflation() {
   const max = Math.max(...CISLA.inflace.map((i) => i.mira));
   return (
     <figure>
-      <ul className="flex h-72 items-end gap-2 border-b-4 border-ink md:gap-4">
+      <ul className="flex h-72 items-end gap-2 border-b border-border md:gap-4">
         {CISLA.inflace.map((i) => (
           <li key={i.rok} className="flex h-full flex-1 flex-col justify-end text-center">
             <span className="tight tnum text-xl leading-tight md:text-3xl">{percent(i.mira / 100)}</span>
@@ -194,7 +190,7 @@ function RealReturn() {
   const real = realValue(50_000, years, interest / 100, inflation / 100);
   const diff = real - 50_000;
   return (
-    <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
       <div className="space-y-6">
         <Slider
           id="urok"
@@ -229,7 +225,7 @@ function RealReturn() {
       </div>
       <div aria-live="polite" className="self-center">
         <p className="lead">Za úspory pak koupíš to, co dneska stojí</p>
-        <p className="tight tnum mt-2 text-6xl leading-none md:text-8xl">
+        <p className="tight tnum mt-2 text-4xl leading-none md:text-6xl">
           <mark>{kc(real)}</mark>
         </p>
         <p className="lead mt-5">

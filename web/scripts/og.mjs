@@ -6,31 +6,29 @@ import { PAGES } from "../app/content/pages.ts";
 import { colors } from "../design/tokens.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-// Barva plochy a lístek v rohu: [řádek, velký text]
+// Údaj v pravém dolním rohu: [popisek, částka]
 const LOOK = {
-  domu: ["green", "Na účet", "26 058 Kč"],
-  "nauc-se": ["green", "Sedm lekcí", "zdarma"],
-  "vyplatni-paska": ["yellow", "Hrubá mzda", "32 000 Kč"],
-  brigada: ["pink", "Limit na DPP", "12 500 Kč"],
-  rozpocet: ["yellow", "Nájem", "9 000 Kč"],
-  pujcka: ["error", "RPSN", "1 410 %"],
-  sporeni: ["green", "Úrok", "5 %*"],
-  investovani: ["orange", "Dnes", "−33 %"],
-  podvody: ["ink", "Zpráva", "Doplaťte 29 Kč"],
-  slovnicek: ["yellow", "Co je to", "RPSN?"],
-  hra: ["green", "Rok 1 z 10", "Zbývá 9 000 Kč"],
-  skoly: ["pink", "Cena pro školu", "0 Kč"],
-  summit: ["orange", "Podzim 2027", "300 studentů"],
-  partneri: ["ink", "Na našich akcích", "bez prodeje"],
-  "zapoj-se": ["yellow", "Měsíčně", "2 hodiny"],
+  domu: ["Na účet", "26 058 Kč"],
+  "nauc-se": ["Sedm lekcí", "zdarma"],
+  "vyplatni-paska": ["Hrubá mzda", "32 000 Kč"],
+  brigada: ["Limit na DPP", "12 500 Kč"],
+  rozpocet: ["Nájem", "9 000 Kč"],
+  pujcka: ["RPSN", "1 410 %"],
+  sporeni: ["Úrok", "5 %*"],
+  investovani: ["Dnes", "−33 %"],
+  podvody: ["Zpráva", "Doplaťte 29 Kč"],
+  slovnicek: ["Co je to", "RPSN?"],
+  hra: ["Rok 1 z 10", "Zbývá 9 000 Kč"],
+  skoly: ["Cena pro školu", "0 Kč"],
+  summit: ["Podzim 2027", "300 studentů"],
+  partneri: ["Na našich akcích", "bez prodeje"],
+  "zapoj-se": ["Měsíčně", "2 hodiny"],
 };
-const DARK = ["green", "ink", "error"];
 const data = async (path, type) => `data:${type};base64,${(await readFile(root + path)).toString("base64")}`;
-const [base, czech, svetla, jednobarevna] = await Promise.all([
+const [base, czech, svetla] = await Promise.all([
   data("design/fonts/archivo-zaklad.woff2", "font/woff2"),
   data("design/fonts/archivo-cestina.woff2", "font/woff2"),
   data("public/brand/i4f-svetla.svg", "image/svg+xml"),
-  data("public/brand/i4f-jednobarevna.svg", "image/svg+xml"),
 ]);
 await mkdir(`${root}public/og`, { recursive: true });
 
@@ -47,20 +45,19 @@ await Promise.all(
     const title = headline
       .replace(/(?<=^| )([kszvuoai]) /gi, "$1\u00a0")
       .replace(/(\d) (?=\d|tisíc)/g, "$1\u00a0");
-    const [tone, label, value] = LOOK[og] ?? ["green"];
-    const dark = DARK.includes(tone);
+    const [label, value] = LOOK[og] ?? [];
     await page.setContent(`<!doctype html><style>
     @font-face { font-family: Archivo; src: url(${base}); font-weight: 400 900; font-stretch: 62% 100%; }
     @font-face { font-family: Archivo; src: url(${czech}); font-weight: 400 900; font-stretch: 62% 100%; unicode-range: U+0100-017F; }
     body { margin: 0; height: 630px; box-sizing: border-box; padding: 58px 68px; overflow: hidden; position: relative;
-      background: ${colors[tone]}; color: ${dark ? colors.paper : colors.ink}; font-family: Archivo; }
-    h1 { margin: 0; font-weight: 900; font-stretch: 64%; text-transform: uppercase; line-height: 1.04; text-wrap: balance; max-width: 1060px;
-      font-size: ${title.length > 34 ? 116 : title.length > 22 ? 132 : 158}px; }
+      background: ${colors.green}; color: ${colors.paper}; font-family: Archivo; }
+    h1 { margin: 0; font-weight: 700; font-stretch: 88%; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; max-width: 1060px;
+      font-size: ${title.length > 34 ? 88 : title.length > 22 ? 100 : 116}px; }
     img { position: absolute; left: 68px; bottom: 58px; height: 92px; }
-    .slip { position: absolute; right: 56px; bottom: 44px; transform: rotate(-4deg); background: ${colors.paper}; color: ${colors.ink};
-      border: 4px solid ${colors.ink}; padding: 18px 28px 16px; font-size: 27px; }
-    .slip b { display: block; font-weight: 800; font-stretch: 70%; font-size: 64px; line-height: 1.05; }
-  </style><h1>${title}</h1><img src="${dark ? svetla : jednobarevna}">${label ? `<div class="slip">${label}<b>${value}</b></div>` : ""}`);
+    .slip { position: absolute; right: 68px; bottom: 54px; background: ${colors.paper}; color: ${colors.ink};
+      border-radius: 14px; padding: 18px 28px 16px; font-size: 25px; }
+    .slip b { display: block; font-weight: 700; font-stretch: 86%; letter-spacing: -0.015em; font-size: 54px; line-height: 1.05; }
+  </style><h1>${title}</h1><img src="${svetla}">${label ? `<div class="slip">${label}<b>${value}</b></div>` : ""}`);
     await page.evaluate(() => document.fonts.ready);
     const hit = await page.evaluate(() => {
       const range = document.createRange();

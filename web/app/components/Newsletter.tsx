@@ -11,11 +11,11 @@ export function Newsletter({
   lead = "Nová lekce, výzva ve hře, pořadí tříd a termíny. Odhlásíš se jedním klikem.",
 }: Props) {
   return (
-    <section id="novinky" className="on-yellow bg-yellow text-ink">
+    <section id="novinky" className="border-t border-border bg-mist">
       <div className="wrap sec grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 className="h2">{title}</h2>
-          <p className="lead mt-4 max-w-md">{lead}</p>
+          <p className="lead mt-4 max-w-md text-muted">{lead}</p>
         </div>
         <Form
           form="newsletter"

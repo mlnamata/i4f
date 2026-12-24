@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export function Receipt({ title, note, children }: { title: string; note: string; children: ReactNode }) {
   return (
     <div className="tear mx-auto w-full max-w-md bg-paper px-6 pt-7 text-ink sm:px-8">
-      <p className="tight text-center text-4xl uppercase leading-none">{title}</p>
+      <p className="tight text-center text-4xl leading-none">{title}</p>
       <p className="mt-1 text-center">{note}</p>
       <div className="mt-5 border-t-2 border-dashed border-ink pt-4">{children}</div>
     </div>
@@ -15,7 +15,7 @@ export function Receipt({ title, note, children }: { title: string; note: string
 export function ReceiptRow({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
     <div
-      className={`flex items-baseline justify-between gap-4 py-1 ${strong ? "tight mt-3 border-t-2 border-dashed border-ink pt-3 text-3xl uppercase" : "text-lg"}`}
+      className={`flex items-baseline justify-between gap-4 py-1 ${strong ? "tight mt-3 border-t-2 border-dashed border-ink pt-3 text-3xl " : "text-lg"}`}
     >
       <dt>{label}</dt>
       <dd className="tnum whitespace-nowrap">{value}</dd>

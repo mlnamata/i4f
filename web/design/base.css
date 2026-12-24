@@ -27,46 +27,25 @@
   h1,
   h2,
   h3 {
-    @apply font-black uppercase;
-    font-stretch: 66%;
-    /* Pod 0,98 by háčky narážely do řádku nad nimi. */
-    line-height: 1;
+    @apply font-bold;
+    font-stretch: 88%;
+    letter-spacing: -0.018em;
+    line-height: 1.08;
     text-wrap: balance;
   }
   h3 {
-    @apply font-extrabold;
-    font-stretch: 72%;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
   }
   p {
     text-wrap: pretty;
   }
-  /* Zvýrazňovač přejetý přes slovo, trochu nakřivo jako rukou. */
+  /* Zvýrazněný údaj v dokladu nebo výsledek výpočtu. Do nadpisů nepatří. */
   mark {
-    @apply text-ink;
-    background: linear-gradient(
-      178.6deg,
-      transparent 3%,
-      theme("colors.yellow") 5%,
-      theme("colors.yellow") 94%,
-      transparent 96%
-    );
-    /* Horní přesah, aby se vešly háčky a čárky nad verzálkami */
-    padding: 0.05em 0.12em 0;
-    margin: 0 -0.04em;
+    @apply rounded bg-yellow text-ink;
+    padding: 0.02em 0.18em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-  }
-  h1:has(mark) {
-    line-height: 1.1;
-  }
-  .on-yellow mark {
-    background: linear-gradient(
-      178.6deg,
-      transparent 3%,
-      theme("colors.paper") 5%,
-      theme("colors.paper") 94%,
-      transparent 96%
-    );
   }
   :focus-visible {
     outline: 3px solid theme("colors.ink");
@@ -91,10 +70,11 @@
 }
 
 @layer components {
-  /* Zúžený řez pro čísla a krátké nadpisy mimo h1–h3 */
+  /* Řez pro částky a krátké popisky mimo h1–h3 */
   .tight {
-    @apply font-extrabold;
-    font-stretch: 72%;
+    @apply font-bold;
+    font-stretch: 86%;
+    letter-spacing: -0.015em;
   }
   .small {
     @apply text-[0.9375rem] leading-normal;
@@ -103,44 +83,47 @@
     font-variant-numeric: tabular-nums;
   }
   .btn {
-    @apply inline-flex min-h-[3.25rem] items-center justify-center rounded-full px-7 py-3 text-center text-lg font-bold leading-none no-underline transition-colors duration-150;
+    @apply inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 text-center text-[1.0625rem] font-semibold leading-tight no-underline transition-colors duration-150;
   }
   .btn-main {
-    @apply bg-ink text-paper hover:bg-green;
+    @apply bg-green text-paper hover:bg-ink;
   }
   .on-dark .btn-main,
   .on-green .btn-main {
     @apply bg-yellow text-ink hover:bg-paper;
   }
   .on-light .btn-main {
-    @apply bg-ink text-paper hover:bg-green;
+    @apply bg-green text-paper hover:bg-ink;
   }
   .btn-line {
-    @apply border-2 border-current bg-transparent hover:bg-ink hover:text-paper;
+    @apply border border-current bg-transparent hover:bg-ink hover:text-paper;
   }
   .btn:disabled {
     @apply cursor-not-allowed bg-border text-ink;
   }
   .link {
-    @apply underline decoration-2 underline-offset-4 hover:decoration-4;
+    @apply underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  /* Bílý panel na barevné nebo světlé ploše */
+  .panel {
+    @apply rounded-xl border border-border;
   }
 
-  /* Papír s natrženým spodním okrajem, jako z tiskárny účtenek */
+  /* Papír s natrženým spodním okrajem, jen pro účtenku na stránce 404 */
   .tear {
-    --zub: 14px;
+    --zub: 12px;
     padding-bottom: calc(var(--zub) + 0.75rem);
     -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--zub)
       100%;
     mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--zub) 100%;
   }
-  /* Pruhovaný papír, na kterém se tisknou výplatní pásky */
-  .bars > :nth-child(odd) {
-    @apply bg-mist;
+  /* Výpis: řádky oddělené linkou */
+  .bars > * + * {
+    @apply border-t border-border;
   }
+  /* Stav: hotovo, přijato, ještě neotevřeno */
   .stamp {
-    @apply inline-block border-[3px] border-current px-3 py-1 font-black uppercase leading-none;
-    font-stretch: 72%;
-    transform: rotate(-6deg);
+    @apply inline-flex items-center rounded-md border border-current px-2.5 py-1 text-[0.9375rem] font-semibold leading-tight;
   }
 
   /* Posuvník */
@@ -148,18 +131,19 @@
     @apply h-11 w-full cursor-pointer appearance-none bg-transparent;
   }
   .money-range::-webkit-slider-runnable-track {
-    @apply h-1.5 rounded-full bg-ink;
+    @apply h-1 rounded-full bg-muted;
   }
   .money-range::-moz-range-track {
-    @apply h-1.5 rounded-full bg-ink;
+    @apply h-1 rounded-full bg-muted;
   }
-  /* Úchyt je mince */
   .money-range::-webkit-slider-thumb {
-    @apply h-9 w-9 appearance-none rounded-full border-[3px] border-ink bg-yellow;
-    margin-top: -0.9375rem;
+    @apply h-7 w-7 appearance-none rounded-full border-[3px] border-paper bg-green;
+    margin-top: -0.75rem;
+    box-shadow: 0 0 0 1px theme("colors.green");
   }
   .money-range::-moz-range-thumb {
-    @apply h-9 w-9 rounded-full border-[3px] border-ink bg-yellow;
+    @apply h-7 w-7 rounded-full border-[3px] border-paper bg-green;
     box-sizing: border-box;
+    box-shadow: 0 0 0 1px theme("colors.green");
   }
 }

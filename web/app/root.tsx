@@ -32,7 +32,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <meta httpEquiv="Content-Security-Policy" content="__CSP__" suppressHydrationWarning />
         )}
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#00694C" />
+        <meta name="theme-color" content="#0B4F3C" />
         <Meta />
         <Links />
       </head>

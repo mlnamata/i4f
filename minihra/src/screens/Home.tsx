@@ -16,14 +16,14 @@ const MODES = [
     title: "Je mi 15 a víc",
     text: "Vybereš si práci nebo vysokou a deset let řešíš výplatu, nájem, dluhy a investice.",
     time: "Standard, asi čtvrt hodiny",
-    className: "bg-yellow hover:bg-paper",
+    className: "bg-paper hover:bg-yellow",
   },
   {
     mode: "junior" as const,
     title: "Jsem ještě na základce",
     text: "Máš kapesné, v létě brigádu a rok na to našetřit si na velkou věc.",
     time: "Junior, jeden školní rok",
-    className: "bg-pink hover:bg-paper",
+    className: "bg-paper hover:bg-yellow",
   },
 ];
 
@@ -38,9 +38,7 @@ export function Home({ saved, onContinue, onMode }: Props) {
         </Bar>
       </header>
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 pb-6 pt-8 sm:px-6 sm:pt-12">
-        <h1 className="text-[clamp(4rem,24vw,11rem)]">
-          Prvních <mark>10&nbsp;let</mark>
-        </h1>
+        <h1 className="text-[clamp(3rem,13vw,5.5rem)]">Prvních 10&nbsp;let</h1>
         <p className="mt-6 max-w-md text-xl leading-snug">
           Každé kolo rozdělíš výplatu a pak se něco stane. Na konci uvidíš, kolik ti zůstalo a co tě stálo
           nejvíc.
@@ -59,11 +57,11 @@ export function Home({ saved, onContinue, onMode }: Props) {
               <button
                 type="button"
                 onClick={() => onMode(m.mode)}
-                className={`flex w-full flex-col rounded-lg p-5 text-left text-ink transition-colors duration-150 ${m.className}`}
+                className={`flex w-full flex-col rounded-xl p-5 sm:p-6 text-left text-ink transition-colors duration-150 ${m.className}`}
               >
-                <span className="tight text-[2rem] uppercase leading-none">{m.title}</span>
+                <span className="tight text-2xl leading-tight">{m.title}</span>
                 <span className="mt-2 block leading-snug">{m.text}</span>
-                <span className="mt-auto block pt-4 font-bold">{m.time}</span>
+                <span className="small mt-auto block pt-5 font-semibold text-green">{m.time}</span>
               </button>
             </li>
           ))}
@@ -138,7 +136,7 @@ function ClassForm() {
     }
   }
 
-  const field = "mt-1 h-12 w-full rounded-lg border-2 border-ink bg-paper px-3 text-base text-ink";
+  const field = "mt-1 h-12 w-full rounded-lg border border-muted bg-paper px-3 text-base text-ink";
   return (
     <details className="mt-6">
       <summary className="flex min-h-11 cursor-pointer items-center font-bold link">Mám kód třídy</summary>

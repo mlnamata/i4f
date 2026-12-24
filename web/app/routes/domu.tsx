@@ -1,10 +1,10 @@
 import { Link } from "react-router";
-import { AskTable } from "../components/AskTable";
 import { ClassSeats } from "../components/ClassSeats";
-import { CoinJar } from "../components/CoinJar";
 import { Desk } from "../components/lekce/Desk";
 import { Newsletter } from "../components/Newsletter";
+import { Payday } from "../components/Payday";
 import { PayStrip } from "../components/PayStrip";
+import { Photo } from "../components/Photo";
 import { PlayLink } from "../components/PlayLink";
 import { SummitFacts } from "../components/SummitFacts";
 import { TryEvent } from "../components/TryEvent";
@@ -47,39 +47,44 @@ const DOORS = [
 export default function Home() {
   return (
     <>
-      <section className="on-green overflow-hidden bg-green text-paper">
-        <div className="wrap grid gap-x-14 gap-y-10 pb-12 pt-8 md:pb-16 lg:grid-cols-[6fr_5fr] lg:items-end lg:pt-10">
-          <div className="lg:self-center">
-            <h1 className="text-[clamp(3.4rem,15vw,5.5rem)] lg:text-[min(8.2vw,7.9rem)]">
-              Na pásce 26&nbsp;tisíc. Zbyde ti <mark>devět.</mark>
-            </h1>
-            <p className="lead mt-6 max-w-xl">
-              Zaplať nájem a jídlo a uvidíš. Jsme studenti a učíme studenty zacházet s penězi, než přijde
-              první skutečná výplata.
+      <section className="bg-mist">
+        <div className="wrap grid gap-12 py-12 md:py-16 lg:grid-cols-[6fr_5fr] lg:items-center lg:gap-20 lg:py-20">
+          <div>
+            <h1 className="text-[clamp(2.75rem,6.2vw,5.25rem)]">Na pásce 26&nbsp;tisíc. Zbyde ti devět.</h1>
+            <p className="lead mt-6 max-w-xl text-muted">
+              Jsme studenti a učíme studenty zacházet s penězi dřív, než přijde první skutečná výplata. V
+              lekcích, ve hře, ve třídách a na konferenci s lidmi z vedení bank a firem.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
               <PlayLink className="btn btn-main">Zahrát si hru</PlayLink>
-              <Link
-                to="/nauc-se/vyplatni-paska"
-                className="link inline-flex min-h-11 items-center text-lg font-bold"
-              >
-                Proč je na pásce míň než ve smlouvě?
+              <Link to="/skoly" className="link inline-flex min-h-11 items-center text-lg font-semibold">
+                Pozvat nás do školy
               </Link>
             </div>
           </div>
-          <CoinJar />
+          <div className="relative pb-24 sm:pb-16">
+            <Photo
+              name="byt"
+              first
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              className="aspect-[4/5] sm:aspect-[4/3] sm:object-[50%_50%] lg:aspect-[5/5.2]"
+            />
+            <div className="absolute inset-x-4 bottom-0 sm:left-auto sm:right-6 sm:w-96 lg:-left-10 lg:right-auto">
+              <Payday />
+            </div>
+          </div>
         </div>
       </section>
 
-      <nav aria-label="Kam dál" className="on-yellow bg-yellow">
-        <ul className="wrap grid divide-ink max-md:divide-y-2 md:grid-cols-3 md:divide-x-2">
+      <nav aria-label="Kam dál" className="border-y border-border">
+        <ul className="wrap grid divide-border max-md:divide-y md:grid-cols-3 md:divide-x">
           {DOORS.map((d) => (
             <li key={d.to} className="md:px-8 md:first:pl-0 md:last:pr-0">
               <Link to={d.to} className="group block py-7 md:py-9">
-                <span className="h2 tight block uppercase leading-none decoration-[5px] underline-offset-8 group-hover:underline">
+                <span className="tight block text-2xl leading-tight underline-offset-4 group-hover:text-green group-hover:underline">
                   {d.title}
                 </span>
-                <span className="mt-2 block max-w-xs text-lg leading-snug">{d.text}</span>
+                <span className="mt-1.5 block max-w-sm text-muted">{d.text}</span>
               </Link>
             </li>
           ))}
@@ -87,32 +92,32 @@ export default function Home() {
       </nav>
 
       <section className="wrap sec">
-        <div className="mb-8 grid gap-4 md:mb-12 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-16">
+        <div className="mb-10 max-w-2xl md:mb-14">
           <h2 className="h2">Co s těmi devíti tisíci uděláš ty?</h2>
-          <p className="lead">
+          <p className="lead mt-4 text-muted">
             Zábava, rezerva, nebo investice. Posuň hranice a podívej se, kde s tím budeš za deset let.
           </p>
         </div>
         <PayStrip />
       </section>
 
-      <section className="bg-mist">
+      <section className="border-y border-border bg-mist">
         <div className="wrap sec">
-          <h2 className="h2 max-w-4xl">Sedm papírů, které v příštích letech dostaneš do ruky</h2>
-          <p className="lead mb-14 mt-4 max-w-prose">
-            Každý z nich tě může stát peníze, když ho neumíš přečíst. Projdi si je dřív nanečisto, jeden
-            zabere asi šest minut.
-          </p>
+          <div className="mb-10 max-w-2xl md:mb-14">
+            <h2 className="h2">Sedm papírů, které v příštích letech dostaneš do ruky</h2>
+            <p className="lead mt-4 text-muted">
+              Každý z nich tě může stát peníze, když ho neumíš přečíst. Projdi si je dřív nanečisto, jeden
+              zabere asi šest minut.
+            </p>
+          </div>
           <Desk row />
         </div>
       </section>
 
-      <section className="on-dark bg-ink text-paper">
-        <div className="wrap sec grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+      <section className="on-green bg-green text-paper">
+        <div className="wrap sec grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <div>
-            <h2 className="h2">
-              Je ti osmnáct. <span className="text-pink">Každý rok se něco stane.</span>
-            </h2>
+            <h2 className="h2">Je ti osmnáct. Každý rok se něco stane.</h2>
             <p className="lead mt-5 max-w-lg">
               Tohle je jedna z dvanácti událostí ze hry Prvních 10 let. Rozhodni se a uvidíš, co by
               následovalo. Celá hra zabere asi čtvrt hodiny a na konci ti řekne, co tě stálo nejvíc.
@@ -125,32 +130,33 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-pink">
-        <div className="wrap sec">
-          <div className="grid gap-6 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-16">
-            <h2 className="h2">Vezměte si třídu o dvaceti lidech</h2>
-            <div>
-              <p className="lead">
-                O penězích se ve škole mluví málo a od stolu. Přijedeme k vám na jednu hodinu, bez učebnice a
-                bez prodeje.
-              </p>
-              <Link to="/skoly" className="btn btn-main mt-6">
-                Workshop pro školy
-              </Link>
-            </div>
+      <section className="wrap sec">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
+          <Photo name="trida" className="aspect-[3/2]" />
+          <div>
+            <h2 className="h2">Přijedeme k vám na jednu hodinu</h2>
+            <p className="lead mt-5 max-w-lg text-muted">
+              O penězích se ve škole mluví málo a od stolu. Workshop vede proškolený student, třída u něj
+              hraje hru a vy na konci dostanete výsledky. Bez učebnice, bez prodeje, zdarma.
+            </p>
+            <Link to="/skoly" className="btn btn-main mt-8">
+              Workshop pro školy
+            </Link>
           </div>
-          <div className="mt-14">
-            <ClassSeats />
-          </div>
+        </div>
+        <h3 className="tight mt-16 border-t border-border pt-10 text-2xl md:mt-24">
+          Jak to vypadá ve třídě o dvaceti lidech
+        </h3>
+        <div className="mt-8">
+          <ClassSeats />
         </div>
       </section>
 
-      <section className="bg-orange">
-        <div className="wrap sec grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <AskTable />
-          <div>
+      <section className="border-y border-border bg-mist">
+        <div className="wrap sec grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+          <div className="max-lg:order-2">
             <h2 className="h2">Šest studentů, jeden host z vedení, patnáct minut</h2>
-            <p className="lead mt-5">
+            <p className="lead mt-5 text-muted">
               Na I4F Summitu si sedneš k jednomu stolu s někým, kdo řídí banku, fond nebo velkou firmu. Ptáš
               se ty. Chystáme místo pro 300 studentů a asi 20 hostů.
             </p>
@@ -161,16 +167,17 @@ export default function Home() {
               Program Summitu
             </Link>
           </div>
+          <Photo name="stul" className="aspect-[3/2]" />
         </div>
       </section>
 
-      <section className="wrap sec grid gap-8 lg:grid-cols-[4fr_8fr] lg:gap-16">
+      <section className="wrap sec grid gap-8 lg:grid-cols-[4fr_8fr] lg:gap-20">
         <h2 className="h2">Na co se lidi ptají</h2>
-        <dl className="gap-x-12 md:columns-2">
+        <dl className="bars">
           {FAQ.map((f) => (
-            <div key={f.q} className="mb-8 break-inside-avoid">
-              <dt className="text-xl font-bold leading-snug">{f.q}</dt>
-              <dd className="mt-1.5">{f.a}</dd>
+            <div key={f.q} className="grid gap-x-10 gap-y-1.5 py-6 first:pt-0 md:grid-cols-[5fr_7fr]">
+              <dt className="text-lg font-semibold leading-snug">{f.q}</dt>
+              <dd className="text-muted">{f.a}</dd>
             </div>
           ))}
         </dl>

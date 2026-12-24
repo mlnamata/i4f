@@ -9,11 +9,11 @@ const unsigned = netPay(28_000, { signed: false });
 const dpp = (g) => kc(agreementPay("dpp", g, true, false).net);
 const pct = (v) => `${Math.round(v * 100).toLocaleString("cs-CZ")} %`;
 const blank = (w = "38mm") =>
-  `<span style="display:inline-block;width:${w};border-bottom:0.4mm solid">&nbsp;</span>`;
+  `<span style="display:inline-block;width:${w};border-bottom:0.25mm solid">&nbsp;</span>`;
 const lines = (n) => Array(n).fill('<div class="line"></div>').join("");
 const head = (n, title, time) => `
-  <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;border-bottom:1.2mm solid;padding-bottom:4mm;margin-bottom:6mm">
-    <div><h1 style="font-size:32pt">${title}</h1></div>
+  <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;border-bottom:0.5mm solid var(--green);padding-bottom:4mm;margin-bottom:6mm">
+    <div><h1 style="font-size:27pt">${title}</h1></div>
     <p class="right" style="white-space:nowrap"><b class="tight" style="font-size:15pt">List ${n}</b><br>${time}</p>
   </header>`;
 const foot = `<p class="foot"><span>Invest4Future, volně ke kopírování</span><span>Čísla pro rok ${CISLA.rok}</span></p>`;
@@ -39,7 +39,7 @@ const MSG = [
 
 export const size = ["210mm", "297mm"];
 export default () => `
-<style>.page { font-size: 12.5pt; } .page .lead { font-size: 15pt; } .line { height: 11.5mm; } .sol { font-size: 11.5pt; } .page p + p { margin-top: 2mm; } .page h3 { font-size: 17pt; margin-bottom: 2.5mm; } .bars p + p { margin-top: 0; } .sol h3 { margin: 6mm 0 2mm; } .sol h3:first-of-type { margin-top: 0; }</style>
+<style>.page { font-size: 12.5pt; } .page .lead { font-size: 15pt; } .line { height: 11.5mm; } .sol { font-size: 11.5pt; } .page p + p { margin-top: 2mm; } .page h3 { font-size: 14.5pt; margin-bottom: 2.5mm; } .bars p + p { margin-top: 0; } .sol h3 { margin: 6mm 0 2mm; } .sol h3:first-of-type { margin-top: 0; }</style>
 
 <section class="page">
   ${head(1, "Přečti výplatní pásku", "10 minut, dvojice")}
@@ -61,7 +61,7 @@ export default () => `
 <section class="page">
   ${head(2, "Podepsal bys to?", "15 minut, skupiny")}
   <div class="box" style="padding:7mm 8mm;font-size:13pt;line-height:1.5">
-    <p class="tight" style="font-size:19pt;text-transform:uppercase">Dohoda o provedení práce</p>
+    <p class="tight" style="font-size:19pt">Dohoda o provedení práce</p>
     <ol style="margin-top:3mm;display:grid;gap:1.5mm">
       <li>Zaměstnanec bude doplňovat zboží v prodejně v Hradci Králové, Gočárova 40.</li>
       <li>Odměna činí 135 Kč za hodinu.</li>
@@ -90,7 +90,7 @@ export default () => `
     ${["Nájem a energie", "Jídlo, doprava, mobil", "Zábava a oblečení", "Rezerva", "Něco většího"]
       .map(
         (l, i) =>
-          `<div class="box" style="height:52mm;position:relative;padding:21mm 2.5mm 0"><svg viewBox="0 0 100 45" preserveAspectRatio="none" style="position:absolute;inset:0 0 auto;width:100%;height:18mm"><path d="M0 0L50 43L100 0" fill="#EAF3E4" stroke="#10231C" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><b>${l}</b><p style="position:absolute;left:2.5mm;right:2.5mm;bottom:3mm;border-top:0.4mm solid;text-align:right">${i ? "" : "9 000 "}Kč</p></div>`,
+          `<div class="box" style="height:52mm;position:relative;padding:21mm 2.5mm 0"><svg viewBox="0 0 100 45" preserveAspectRatio="none" style="position:absolute;inset:0 0 auto;width:100%;height:18mm"><path d="M0 0L50 43L100 0" fill="#F2F5F1" stroke="#55645C" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><b>${l}</b><p style="position:absolute;left:2.5mm;right:2.5mm;bottom:3mm;border-top:0.25mm solid;text-align:right">${i ? "" : "9 000 "}Kč</p></div>`,
       )
       .join("")}
   </div>
@@ -109,7 +109,7 @@ export default () => `
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4mm">
     <div class="box" style="padding:4mm"><h3>Od rodičů</h3><p>Vrátíš 20 000 Kč za rok, až si našetříš.</p></div>
     <div class="box" style="padding:4mm"><h3>Z banky</h3><p>Za rok vrátíš najednou 22 400 Kč. Banka chce doklad o příjmu.</p></div>
-    <div class="box" style="padding:4mm;border-width:1.4mm"><h3>Z inzerátu</h3><p>„Bez dokladů, peníze dnes.“ Za rok vrátíš 32 000 Kč.</p></div>
+    <div class="box" style="padding:4mm;border-width:0.6mm"><h3>Z inzerátu</h3><p>„Bez dokladů, peníze dnes.“ Za rok vrátíš 32 000 Kč.</p></div>
   </div>
   ${task(
     "1. Kolik zaplatíš navíc a jaké je RPSN?",

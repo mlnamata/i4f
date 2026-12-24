@@ -17,7 +17,7 @@ const MORE = [
 ];
 
 const item = ({ isActive }: { isActive: boolean }) =>
-  `inline-flex min-h-11 items-center font-bold decoration-yellow decoration-4 underline-offset-8 hover:underline ${isActive ? "underline" : ""}`;
+  `inline-flex min-h-11 items-center font-semibold decoration-2 underline-offset-8 hover:text-green ${isActive ? "text-green underline" : ""}`;
 
 export function Header() {
   const { pathname } = useLocation();
@@ -49,10 +49,10 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="on-green relative z-20 bg-green text-paper">
+    <header className="relative z-20 border-b border-border bg-paper">
       <div className="wrap flex items-center justify-between gap-6 py-3">
         <Link to="/" aria-label="Invest4Future, úvodní stránka" className="flex min-h-11 items-center">
-          <img src="/brand/i4f-svetla.svg" alt="" width={65} height={44} className="h-11 w-auto" />
+          <img src="/brand/i4f-tmava.svg" alt="" width={65} height={44} className="h-10 w-auto" />
         </Link>
         <nav aria-label="Hlavní" className="hidden items-center gap-8 lg:flex">
           {NAV.map((n) => (
@@ -64,21 +64,21 @@ export function Header() {
         </nav>
         {/* Nabídka na mobilu funguje i bez JavaScriptu. */}
         <details ref={menu} className="group lg:hidden" onToggle={(e) => setOpen(e.currentTarget.open)}>
-          <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-full bg-yellow px-5 font-bold text-ink [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-lg border border-muted px-4 font-semibold [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">Menu</span>
             <span className="hidden group-open:inline">Zavřít</span>
           </summary>
           <nav
             aria-label="Hlavní"
-            className="on-dark absolute inset-x-0 top-full h-[calc(100dvh-4.25rem)] overflow-y-auto bg-ink px-4 pb-10 pt-6"
+            className="absolute inset-x-0 top-full h-[calc(100dvh-4.25rem)] overflow-y-auto bg-paper px-4 pb-10 pt-4"
           >
-            <ul>
+            <ul className="bars">
               {NAV.map((n) => (
                 <li key={n.to}>
                   <NavLink
                     to={n.to}
                     className={({ isActive }) =>
-                      `tight block py-1.5 text-[2.75rem] uppercase leading-none ${isActive ? "text-yellow" : ""}`
+                      `tight block py-3.5 text-2xl leading-tight ${isActive ? "text-green" : ""}`
                     }
                   >
                     {n.label}
@@ -86,7 +86,7 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <ul className="mt-6 grid grid-cols-2 gap-x-4 border-t-2 border-muted pt-4 text-lg">
+            <ul className="mt-2 grid grid-cols-2 gap-x-4 border-t border-border pt-4">
               {MORE.map((n) => (
                 <li key={n.to}>
                   <NavLink to={n.to} className="link inline-flex min-h-11 items-center">

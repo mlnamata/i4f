@@ -254,7 +254,7 @@ function YearEnd({ game, onNext }: { game: GameState; onNext: () => void }) {
           : `O ${kc(Math.abs(worth - before))} ${worth > before ? "víc" : "míň"} než ${game.year === 0 ? "na začátku" : "loni"}.`}
       </p>
       {rows.length > 0 && (
-        <dl className="bars mt-8 border-2 border-ink">
+        <dl className="bars mt-8 border border-border">
           {rows.map((r) => (
             <div key={r.label} className="flex justify-between gap-4 px-4 py-3">
               <dt>{r.label}</dt>

@@ -10,11 +10,7 @@ export default function BudgetLesson() {
   return (
     <LessonPage
       slug="rozpocet"
-      title={
-        <>
-          Rozděl 26 tisíc do <mark>obálek</mark>
-        </>
-      }
+      title="Rozděl 26 tisíc do obálek"
       lead="Je první den v měsíci, bydlíš se spolubydlícími a přišla výplata. Než ji začneš utrácet, řekni každé tisícovce, kam patří."
       quiz={[
         {
@@ -115,7 +111,7 @@ function Envelopes() {
               className="my-3 flex min-h-4 flex-wrap content-start gap-1 lg:my-4 lg:min-h-[4.25rem]"
             >
               {Array.from({ length: money[e.key] }, (_, i) => (
-                <span key={i} className="h-5 w-5 rounded-full border-2 border-ink bg-yellow" />
+                <span key={i} className="h-4 w-4 rounded-full bg-yellow ring-1 ring-inset ring-ink/40" />
               ))}
             </span>
             {"fixed" in e ? (
@@ -156,7 +152,7 @@ function Round(props: { label: string; disabled: boolean; onClick: () => void; c
       aria-label={props.label}
       disabled={props.disabled}
       onClick={props.onClick}
-      className="h-11 w-11 rounded-full border-2 border-current text-2xl font-bold leading-none hover:bg-yellow hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+      className="h-11 w-11 rounded-full border border-current text-2xl font-bold leading-none hover:bg-yellow hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
     >
       {props.children}
     </button>
@@ -187,7 +183,7 @@ function Month({ money }: { money: Record<Key, number> }) {
       : "Do rezervy nejde nic, takže příští rozbitá věc dopadne stejně.",
   ];
   return (
-    <div className="tear mt-8 max-w-3xl bg-paper p-6 md:p-8">
+    <div className="panel mt-8 max-w-3xl bg-paper p-6 md:p-8">
       <h3 className="h3">{covered ? "Pračka tě nepoložila" : "Tenhle měsíc bolel"}</h3>
       <ul className="mt-4 space-y-3 text-lg">
         {notes.map((n) => (

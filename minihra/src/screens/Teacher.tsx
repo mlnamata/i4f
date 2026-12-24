@@ -24,7 +24,7 @@ interface Overview {
   mistakes: { event: string; choice: string; count: number }[];
 }
 
-const field = "mt-1 h-12 w-full rounded-lg border-2 border-ink bg-paper px-3 text-base";
+const field = "mt-1 h-12 w-full rounded-lg border border-muted bg-paper px-3 text-base";
 
 export default function Teacher() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -203,13 +203,13 @@ function ClassCard({ klass }: { klass: Klass }) {
   }, [load]);
 
   return (
-    <article className="border-t-2 border-ink pt-5">
+    <article className="border-t border-border pt-5">
       <h2 className="text-2xl">
         {klass.school_name}
         {klass.grade && `, ${klass.grade}`}
       </h2>
       <p className="mt-4 small text-muted">Kód pro žáky</p>
-      <p className="tight mt-1 inline-block bg-yellow px-3 text-6xl font-extrabold tracking-widest">
+      <p className="tight mt-1 inline-block rounded-lg bg-mist px-4 py-1 text-5xl font-extrabold tracking-widest">
         {klass.code}
       </p>
       {failed && <p className="mt-4 text-error">Výsledky se nepodařilo načíst.</p>}

@@ -24,12 +24,8 @@ export default function About() {
   return (
     <>
       <PageHero
-        tone="green"
-        title={
-          <>
-            O penězích se doma <mark>nemluví</mark>
-          </>
-        }
+        photo="tym"
+        title="O penězích se doma nemluví"
         lead="A ve škole málo. Tak o nich mluvíme my: studenti se studenty, bez poučování a bez prodeje."
       />
       <section className="wrap sec grid gap-12 lg:grid-cols-[7fr_5fr] lg:gap-20">
@@ -45,12 +41,12 @@ export default function About() {
           </p>
           <p>Začínáme v roce 2027. Tenhle web, lekce a hra už fungují, zbytek právě chystáme.</p>
         </div>
-        <div className="self-start bg-yellow p-6 md:p-8">
+        <div className="self-start rounded-xl border border-border bg-mist p-6 md:p-8">
           <h2 className="h3">Co chceme stihnout v roce 2027</h2>
-          <dl className="mt-5 space-y-3">
+          <dl className="bars mt-4">
             {GOALS.map((g) => (
-              <div key={g.what} className="flex items-baseline gap-4">
-                <dt className="tight tnum w-28 shrink-0 text-right text-5xl leading-none">{g.n}</dt>
+              <div key={g.what} className="flex items-baseline gap-5 py-3.5">
+                <dt className="tight tnum w-20 shrink-0 text-3xl leading-none text-green">{g.n}</dt>
                 <dd className="text-lg">{g.what}</dd>
               </div>
             ))}
@@ -63,9 +59,9 @@ export default function About() {
           <h2 className="h2">Jak to půjde za sebou</h2>
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {YEAR.map((y) => (
-              <li key={y.when} className="border-t-4 border-ink pt-4">
+              <li key={y.when} className="border-t border-border pt-4">
                 <h3 className="h3">{y.when}</h3>
-                <p className="mt-2">{y.what}</p>
+                <p className="mt-2 text-muted">{y.what}</p>
               </li>
             ))}
           </ol>
@@ -88,7 +84,7 @@ export default function About() {
         </Link>
       </section>
 
-      <section className="bg-orange">
+      <section className="border-t border-border bg-mist">
         <div className="wrap sec grid gap-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <h2 className="h2">Kam jdou peníze</h2>
           {site.association ? (
@@ -118,7 +114,7 @@ function People({ title, people, empty }: { title: string; people: Person[]; emp
     <div className="grid gap-6 lg:grid-cols-[4fr_8fr] lg:gap-16">
       <h2 className="h2">{title}</h2>
       {people.length === 0 ? (
-        <p className="lead max-w-prose">{empty}</p>
+        <p className="lead max-w-prose text-muted">{empty}</p>
       ) : (
         <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {people.map((p) => (

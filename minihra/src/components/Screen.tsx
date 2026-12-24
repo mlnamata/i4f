@@ -12,7 +12,7 @@ export function Step({ title, children }: { title: string; children: ReactNode }
   }, []);
   return (
     <section className="rise">
-      <h1 ref={heading} tabIndex={-1} className="text-[2.75rem] outline-none sm:text-6xl">
+      <h1 ref={heading} tabIndex={-1} className="text-[2.1rem] outline-none sm:text-5xl">
         {title}
       </h1>
       {children}
@@ -21,7 +21,7 @@ export function Step({ title, children }: { title: string; children: ReactNode }
 }
 
 /** Barva pozadí říká, v jaké části kola hráč je. */
-const TONES = { plain: "bg-paper", event: "bg-pink" };
+const TONES = { plain: "bg-paper", event: "bg-mist" };
 
 export function Page(props: { header: ReactNode; tone?: keyof typeof TONES; children: ReactNode }) {
   return (
@@ -48,7 +48,7 @@ export function Progress({ now, total, label }: { now: number; total: number; la
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
-          className={`h-2.5 flex-1 ${i < now - 1 ? "bg-paper" : i === now - 1 ? "bg-yellow" : "bg-muted"}`}
+          className={`h-1.5 flex-1 rounded-full ${i < now - 1 ? "bg-paper" : i === now - 1 ? "bg-yellow" : "bg-muted"}`}
         />
       ))}
     </div>
@@ -62,7 +62,7 @@ export function Stats({ items }: { items: { label: string; value: string; alert?
         <div key={i.label}>
           <dt className="small text-border">{i.label}</dt>
           <dd
-            className={`tight tnum text-2xl leading-tight ${i.alert ? "underline decoration-2 underline-offset-4" : ""}`}
+            className={`tight tnum text-xl leading-tight sm:text-2xl ${i.alert ? "underline decoration-2 underline-offset-4" : ""}`}
           >
             {i.value}
           </dd>
