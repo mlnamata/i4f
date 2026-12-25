@@ -55,7 +55,7 @@ export default function About() {
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
             {GOALS.map((g) => (
               <div key={g.what}>
-                <dt className="huge tnum whitespace-nowrap text-[clamp(4.5rem,10.5vw,9.5rem)]">{g.n}</dt>
+                <dt className="huge tnum whitespace-nowrap text-[clamp(3.75rem,9vw,8.5rem)]">{g.n}</dt>
                 <dd className="mt-3 text-xl">{g.what}</dd>
               </div>
             ))}

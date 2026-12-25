@@ -135,7 +135,7 @@ Sloupec „Většina her“ je rozmezí od 10. do 90. percentilu.
 - U každého z těchto rozhodnutí je odkaz na lekci na webu, která ho vysvětluje.
 - Tlačítka: Hrát znovu · Sdílet výsledek (obrázek bez osobních údajů) · Chci na I4F Summit.
 
-**Stavy mimo hru:** rozehraná hra se ukládá v prohlížeči a jde z ní odejít a vrátit se. Poškozená uložená hra se zahodí a začne nová. Když hra spadne, ukáže bankomat s tlačítkem na nové načtení. Liga a stránka pro učitele bez připojeného serveru řeknou, že se spustí s projektem.
+**Stavy mimo hru:** rozehraná hra se ukládá v prohlížeči a jde z ní odejít a vrátit se. Poškozená uložená hra se zahodí a začne nová. Když hra spadne, ukáže prasátko s náplastí a tlačítko na nové načtení. Liga a stránka pro učitele bez připojeného serveru řeknou, že se spustí s projektem.
 
 ## 5. Režim Junior (9. třída ZŠ)
 

@@ -41,17 +41,17 @@ export function WealthChart({ mine, balanced }: { mine: number[]; balanced: numb
         onPointerDown={track}
         onPointerLeave={() => setActive(null)}
       >
-        <line x1={PAD.left} x2={W - PAD.right} y1={y(0)} y2={y(0)} className="stroke-border" />
+        <line x1={PAD.left} x2={W - PAD.right} y1={y(0)} y2={y(0)} className="stroke-ink" strokeWidth={2} />
         {active !== null && (
           <line x1={x(active)} x2={x(active)} y1={PAD.top} y2={H - PAD.bottom} className="stroke-muted" />
         )}
-        <path d={path(balanced)} className="fill-none stroke-muted" strokeWidth={2} strokeDasharray="6 5" />
-        <path d={path(mine)} className="fill-none stroke-brandtext" strokeWidth={4} strokeLinejoin="round" />
+        <path d={path(balanced)} className="fill-none stroke-ink" strokeWidth={3} strokeDasharray="7 6" />
+        <path d={path(mine)} className="fill-none stroke-brandtext" strokeWidth={6} strokeLinejoin="round" />
         <circle
           cx={x(shown)}
           cy={y(balanced[shown])}
           r={5}
-          className="fill-muted stroke-paper"
+          className="fill-ink stroke-paper"
           strokeWidth={2}
         />
         <circle
@@ -61,10 +61,10 @@ export function WealthChart({ mine, balanced }: { mine: number[]; balanced: numb
           className="fill-brandtext stroke-paper"
           strokeWidth={2}
         />
-        <text x={PAD.left} y={H - 6} className="fill-muted text-[13px]">
+        <text x={PAD.left} y={H - 6} className="fill-ink text-[14px] font-bold">
           1. rok
         </text>
-        <text x={W - PAD.right} y={H - 6} textAnchor="end" className="fill-muted text-[13px]">
+        <text x={W - PAD.right} y={H - 6} textAnchor="end" className="fill-ink text-[14px] font-bold">
           10. rok
         </text>
       </svg>
@@ -100,7 +100,7 @@ function Key({ label, value, dashed }: { label: string; value: number; dashed: b
     <span className="flex items-baseline gap-3">
       <span
         aria-hidden
-        className={`w-6 shrink-0 self-center border-t-4 ${dashed ? "border-dashed border-muted" : "border-brandtext"}`}
+        className={`w-6 shrink-0 self-center border-t-4 ${dashed ? "border-dashed border-ink" : "border-brandtext"}`}
       />
       <span className="flex-1 small">{label}</span>
       <strong className="tnum whitespace-nowrap">{kc(value)}</strong>

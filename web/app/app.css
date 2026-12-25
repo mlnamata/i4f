@@ -22,7 +22,7 @@
   }
   /* Vedle obrázku má nadpis jen půlku šířky. */
   .hlava .h1 {
-    font-size: clamp(3.4rem, 6.6vw, 7rem);
+    font-size: clamp(min(3.4rem, 16vw), 6.6vw, 7rem);
   }
   .hlava > div {
     @apply lg:min-h-[32rem];

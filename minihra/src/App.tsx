@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import type { GameLog } from "../engine/index.ts";
-import { Atm } from "./components/Trouble";
+import { Stop } from "./components/Trouble";
 import { hasBackend } from "./lib/config";
 import { loadGame, saveGame, type SavedGame } from "./lib/storage";
 import { Home } from "./screens/Home";
@@ -62,7 +62,8 @@ export function App() {
 
 function NotYet() {
   return (
-    <Atm
+    <Stop
+      vec="hodiny"
       title="Ligu teprve otevřeme"
       text="Kódy tříd a žebříček spustíme se startem projektu na podzim 2027. Hrát se dá už teď, jen se výsledky nikam neposílají."
     >
@@ -72,7 +73,7 @@ function NotYet() {
       <a href="/ke-stazeni#skoly" className="btn btn-line">
         Materiály pro hodinu
       </a>
-    </Atm>
+    </Stop>
   );
 }
 

@@ -2,7 +2,7 @@ import { createClient, type Session } from "@supabase/supabase-js";
 import { useCallback, useEffect, useState } from "react";
 import { EVENTS, JUNIOR_EVENTS, plural } from "../../engine/index.ts";
 import { Bar } from "../components/Bar";
-import { Page, Step } from "../components/Screen";
+import { Page, Shell, Split, Step } from "../components/Screen";
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from "../lib/config";
 
 // PKCE vrací kód v adrese (?code=…), takže se neplete s hash adresou #/ucitel.
@@ -24,7 +24,7 @@ interface Overview {
   mistakes: { event: string; choice: string; count: number }[];
 }
 
-const field = "mt-1 h-12 w-full rounded-lg border-2 border-ink bg-paper px-3 text-base";
+const field = "mt-1 h-12 w-full rounded-lg border-2 border-ink bg-paper px-3 text-base text-ink";
 
 export default function Teacher() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -34,19 +34,22 @@ export default function Teacher() {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  return (
-    <Page
-      header={
-        <Bar>
-          <a href="#/" className="inline-flex min-h-11 items-center link">
-            Zpět do hry
-          </a>
-        </Bar>
-      }
-    >
-      {session === undefined ? <p>Načítám…</p> : session ? <Classes session={session} /> : <Login />}
-    </Page>
+  const header = (
+    <Bar>
+      <a href="#/" className="inline-flex min-h-11 items-center link">
+        Zpět do hry
+      </a>
+    </Bar>
   );
+  if (session === null)
+    return (
+      <Shell header={header}>
+        <Split vec="lavice">
+          <Login />
+        </Split>
+      </Shell>
+    );
+  return <Page header={header}>{session ? <Classes session={session} /> : <p>Načítám…</p>}</Page>;
 }
 
 function Login() {
@@ -96,7 +99,7 @@ function Login() {
           />
         </label>
         {status === "failed" && (
-          <p role="alert" className="text-error">
+          <p role="alert" className="rounded-lg bg-error px-4 py-3 text-paper">
             Odkaz se nepodařilo odeslat. Zkontrolujte e-mail a zkuste to znovu.
           </p>
         )}

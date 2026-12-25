@@ -187,7 +187,7 @@ function Growth() {
                   <span aria-hidden className={`h-4 w-4 ${tone}`} />
                   {label}
                 </dt>
-                <dd className="huge mt-1 text-5xl md:text-6xl">
+                <dd className="huge mt-1 whitespace-nowrap text-5xl sm:text-3xl xl:text-[2.6rem]">
                   {kc(Math.round(Number(value) / 1000) * 1000)}
                 </dd>
               </div>

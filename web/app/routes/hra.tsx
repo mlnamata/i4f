@@ -112,10 +112,10 @@ export default function Game() {
             <div
               key={s.key}
               style={{ flexGrow: s.max }}
-              className={`flex basis-0 justify-between gap-4 px-4 py-4 max-md:items-center md:min-h-72 md:flex-col md:px-6 md:py-6 ${TONE_OF[s.key]}`}
+              className={`flex basis-0 justify-between gap-4 px-4 py-4 max-md:items-center md:min-h-72 md:flex-col md:px-4 lg:px-6 md:py-6 ${TONE_OF[s.key]}`}
             >
-              <p className="tight text-2xl md:text-3xl">{s.label}</p>
-              <p className="huge tnum text-7xl md:text-[8.5rem]">{s.max}</p>
+              <p className="tight text-2xl lg:text-3xl">{s.label}</p>
+              <p className="huge tnum text-7xl md:text-[clamp(5rem,9.5vw,8.5rem)]">{s.max}</p>
             </div>
           ))}
         </div>

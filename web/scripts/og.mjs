@@ -61,7 +61,7 @@ await Promise.all(
     @font-face { font-family: Archivo; src: url(${czech}); font-weight: 400 900; font-stretch: 62% 100%; unicode-range: U+0100-017F; }
     body { margin: 0; height: 630px; box-sizing: border-box; padding: 58px 68px; overflow: hidden; position: relative;
       background: ${colors[tone]}; color: ${dark ? colors.paper : colors.ink}; font-family: Archivo; }
-    h1 { position: relative; margin: 0; width: 600px; font-weight: 900; font-stretch: 62%; text-transform: uppercase; letter-spacing: -0.005em;
+    h1 { position: relative; margin: 0; width: 600px; font-weight: 900; font-stretch: 62%; text-transform: uppercase; letter-spacing: -0.005em; word-spacing: 0.07em;
       line-height: 0.97; text-wrap: balance; font-size: ${Math.min(title.length > 32 ? 96 : title.length > 22 ? 112 : 134, Math.round(1250 / longest))}px; }
     .logo { position: absolute; left: 68px; bottom: 50px; height: 84px; }
     .pic { position: absolute; right: 0; top: 0; width: 640px; height: 630px; object-fit: cover;

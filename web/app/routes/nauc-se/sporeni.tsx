@@ -159,8 +159,10 @@ function Inflation() {
     <figure>
       <ul className="flex h-80 items-end gap-2 border-b-4 border-ink md:h-[28rem] md:gap-4">
         {CISLA.inflace.map((i) => (
-          <li key={i.rok} className="flex h-full flex-1 flex-col justify-end text-center">
-            <span className="huge tnum mb-2 text-2xl md:text-6xl">{percent(i.mira / 100)}</span>
+          <li key={i.rok} className="flex h-full min-w-0 flex-1 flex-col justify-end text-center">
+            <span className="huge tnum mb-2 whitespace-nowrap text-xl sm:text-4xl md:text-6xl lg:text-4xl xl:text-6xl">
+              {percent(i.mira / 100)}
+            </span>
             <span
               aria-hidden
               className={i.mira > 10 ? "bg-error" : "bg-reserve"}

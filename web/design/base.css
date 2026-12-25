@@ -68,6 +68,10 @@
   .on-light :focus-visible {
     outline-color: theme("colors.ink");
   }
+  /* Nadpis dostává fokus jen kvůli čtečkám, rámeček kolem něj by mátl. */
+  :focus-visible[tabindex="-1"] {
+    outline: none;
+  }
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -80,6 +84,15 @@
 }
 
 @layer components {
+  /* V úzkém řezu jsou mezery mezi slovy malé a slova by splývala. */
+  h1,
+  h2,
+  h3,
+  .tight,
+  .huge,
+  .btn {
+    word-spacing: 0.07em;
+  }
   /* Částky a popisky mimo nadpisy */
   .tight {
     @apply font-extrabold;

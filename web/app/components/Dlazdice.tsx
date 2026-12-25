@@ -47,7 +47,7 @@ export function Dlazdice(props: {
         className={`flex grow flex-col ${cols === 4 ? "px-4 pb-6 md:px-7 md:pb-9" : "px-4 pb-8 md:px-8 md:pb-10"} pt-1`}
       >
         <Heading
-          className={`huge block uppercase !leading-[0.95] ${cols === 4 ? "text-[clamp(1.35rem,7vw,1.75rem)] sm:text-[2.6rem] " : "text-[clamp(2.75rem,4.2vw,4.25rem)]"}`}
+          className={`huge block uppercase !leading-[0.95] ${cols === 4 ? "text-[clamp(1.35rem,7vw,1.75rem)] sm:text-[2.6rem] " : "text-[2.75rem] md:text-[clamp(2.1rem,4.2vw,4.25rem)]"}`}
         >
           {title}
         </Heading>
