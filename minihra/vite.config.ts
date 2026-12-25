@@ -1,6 +1,7 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { czechSpaces } from "../web/design/nbsp";
+import { colors } from "../web/design/tokens";
 import { VitePWA } from "vite-plugin-pwa";
 
 /** Hra běží na stejné doméně jako web, viz web/scripts/postbuild.mjs. */
@@ -13,6 +14,7 @@ export default defineConfig({
   plugins: [
     react(),
     czechSpaces(),
+    { name: "barva-listy", transformIndexHtml: (html) => html.replace("__THEME__", colors.brand) },
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["favicon.svg", "apple-touch-icon.png"],
@@ -24,8 +26,8 @@ export default defineConfig({
         start_url: BASE,
         scope: BASE,
         display: "standalone",
-        background_color: "#0B4F3C",
-        theme_color: "#0B4F3C",
+        background_color: colors.brand,
+        theme_color: colors.brand,
         icons: [
           { src: "icon-192.png", sizes: "192x192", type: "image/png" },
           { src: "icon-512.png", sizes: "512x512", type: "image/png" },

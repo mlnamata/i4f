@@ -178,7 +178,7 @@ function Allocate(props: {
           <MoneySlider
             id="fun"
             label="Zábava"
-            swatch="bg-pink"
+            swatch="bg-fun"
             value={shares.fun}
             amount={split.fun}
             note={
@@ -191,7 +191,7 @@ function Allocate(props: {
           <MoneySlider
             id="reserve"
             label="Rezerva"
-            swatch="bg-green"
+            swatch="bg-reserve"
             value={shares.reserve}
             amount={split.reserve}
             note={`Spořicí účet, 3 % ročně. Pokryje ${reserveMonths.toFixed(1).replace(".", ",")} měsíce výdajů, cíl je 6.`}
@@ -200,7 +200,7 @@ function Allocate(props: {
           <MoneySlider
             id="invest"
             label="Investice"
-            swatch="bg-orange"
+            swatch="bg-invest"
             value={shares.invest}
             amount={split.invest}
             note="Fiktivní ETF Svět 100. Někdy roste, někdy padá."

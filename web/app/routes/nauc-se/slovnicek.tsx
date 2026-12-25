@@ -50,7 +50,7 @@ export default function Glossary() {
               <dd className="mt-1.5 text-muted">
                 {t.text}{" "}
                 {t.lesson && (
-                  <Link to={`/nauc-se/${t.lesson}`} className="link small whitespace-nowrap text-green">
+                  <Link to={`/nauc-se/${t.lesson}`} className="link small whitespace-nowrap text-brandtext">
                     Lekce {lekce(t.lesson).title}
                   </Link>
                 )}

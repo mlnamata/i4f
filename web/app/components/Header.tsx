@@ -17,7 +17,7 @@ const MORE = [
 ];
 
 const item = ({ isActive }: { isActive: boolean }) =>
-  `inline-flex min-h-11 items-center font-semibold decoration-2 underline-offset-8 hover:text-green ${isActive ? "text-green underline" : ""}`;
+  `inline-flex min-h-11 items-center font-semibold decoration-2 underline-offset-8 hover:text-brandtext ${isActive ? "text-brandtext underline" : ""}`;
 
 export function Header() {
   const { pathname } = useLocation();
@@ -78,7 +78,7 @@ export function Header() {
                   <NavLink
                     to={n.to}
                     className={({ isActive }) =>
-                      `tight block py-3.5 text-2xl leading-tight ${isActive ? "text-green" : ""}`
+                      `tight block py-3.5 text-2xl leading-tight ${isActive ? "text-brandtext" : ""}`
                     }
                   >
                     {n.label}

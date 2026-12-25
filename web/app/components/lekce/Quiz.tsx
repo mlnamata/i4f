@@ -31,12 +31,12 @@ export function Quiz({ questions, onDone }: { questions: Question[]; onDone: () 
                   {q.options.map((o, n) => {
                     const state =
                       picked === null
-                        ? "border-paper hover:bg-paper hover:text-ink"
+                        ? "border-onbrand hover:bg-paper hover:text-ink"
                         : n === q.right
-                          ? "border-yellow bg-yellow text-ink cursor-default"
+                          ? "border-accent bg-accent text-ink cursor-default"
                           : n === picked
-                            ? "border-paper bg-paper text-ink line-through decoration-2 cursor-default"
-                            : "border-border/60 cursor-default";
+                            ? "border-onbrand line-through decoration-2 cursor-default"
+                            : "border-onbrand/40 cursor-default";
                     return (
                       <button
                         key={o}
@@ -67,7 +67,7 @@ export function Quiz({ questions, onDone }: { questions: Question[]; onDone: () 
       </ol>
       {all && (
         <p role="status" className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <span className="stamp text-yellow">Hotovo</span>
+          <span className="stamp text-onbrand">Hotovo</span>
           <span className="lead">
             {right === questions.length
               ? "Všechno správně."

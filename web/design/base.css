@@ -42,18 +42,23 @@
   }
   /* Zvýrazněný údaj v dokladu nebo výsledek výpočtu. Do nadpisů nepatří. */
   mark {
-    @apply rounded bg-yellow text-ink;
+    @apply rounded bg-mark text-ink;
     padding: 0.02em 0.18em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+  }
+  .on-brand mark {
+    @apply bg-accent;
   }
   :focus-visible {
     outline: 3px solid theme("colors.ink");
     outline-offset: 3px;
   }
-  .on-dark :focus-visible,
-  .on-green :focus-visible {
-    outline-color: theme("colors.yellow");
+  .on-dark :focus-visible {
+    outline-color: theme("colors.spark");
+  }
+  .on-brand :focus-visible {
+    outline-color: theme("colors.onbrand");
   }
   .on-light :focus-visible {
     outline-color: theme("colors.ink");
@@ -86,14 +91,16 @@
     @apply inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 text-center text-[1.0625rem] font-semibold leading-tight no-underline transition-colors duration-150;
   }
   .btn-main {
-    @apply bg-green text-paper hover:bg-ink;
+    @apply bg-button text-onbutton hover:bg-ink hover:text-paper;
   }
-  .on-dark .btn-main,
-  .on-green .btn-main {
-    @apply bg-yellow text-ink hover:bg-paper;
+  .on-dark .btn-main {
+    @apply bg-spark text-ink hover:bg-paper hover:text-ink;
+  }
+  .on-brand .btn-main {
+    @apply bg-accent text-ink hover:bg-mist hover:text-ink;
   }
   .on-light .btn-main {
-    @apply bg-green text-paper hover:bg-ink;
+    @apply bg-button text-onbutton hover:bg-ink hover:text-paper;
   }
   .btn-line {
     @apply border border-current bg-transparent hover:bg-ink hover:text-paper;
@@ -137,13 +144,13 @@
     @apply h-1 rounded-full bg-muted;
   }
   .money-range::-webkit-slider-thumb {
-    @apply h-7 w-7 appearance-none rounded-full border-[3px] border-paper bg-green;
+    @apply h-7 w-7 appearance-none rounded-full border-[3px] border-paper bg-brandtext;
     margin-top: -0.75rem;
-    box-shadow: 0 0 0 1px theme("colors.green");
+    box-shadow: 0 0 0 1px theme("colors.brandtext");
   }
   .money-range::-moz-range-thumb {
-    @apply h-7 w-7 rounded-full border-[3px] border-paper bg-green;
+    @apply h-7 w-7 rounded-full border-[3px] border-paper bg-brandtext;
     box-sizing: border-box;
-    box-shadow: 0 0 0 1px theme("colors.green");
+    box-shadow: 0 0 0 1px theme("colors.brandtext");
   }
 }

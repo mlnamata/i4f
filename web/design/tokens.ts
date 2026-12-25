@@ -1,19 +1,16 @@
-// Design tokeny z web/03-design-brief.md. Používá web i minihra.
-// Po změně barvy uprav i web/tools/contrast.py a spusť ho.
+// Design tokeny. Barvy jsou v barvy.json, význam rolí popisuje web/03-design-brief.md.
+// Jinou variantu zapne `npm run barvy -- <název>`, jen na zkoušku proměnná I4F_BARVY.
 import type { Config } from "tailwindcss";
+import palettes from "./barvy.json" with { type: "json" };
 
-export const colors = {
-  green: "#0B4F3C", // tlačítka, hlavní plocha, rezerva
-  yellow: "#FFD84D", // tlačítko na zelené, výsledná částka
-  orange: "#EE8A3C", // investice, jen v grafech
-  pink: "#EFB4C6", // zábava, jen v grafech
-  ink: "#14221C", // text, povinné výdaje
-  paper: "#FFFFFF",
-  mist: "#F2F5F1", // klidná plocha pod sekcí
-  muted: "#55645C",
-  border: "#CBD5CD",
-  error: "#B3261E", // dluhy a chyby
-};
+type Variant = keyof typeof palettes.varianty;
+const asked = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env
+  .I4F_BARVY;
+export const variant = (asked && asked in palettes.varianty ? asked : palettes.aktivni) as Variant;
+
+const { nazev, popis, ...values } = palettes.varianty[variant];
+export const about = { nazev, popis };
+export const colors = values;
 
 export const theme = {
   extend: {

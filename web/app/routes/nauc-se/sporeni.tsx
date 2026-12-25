@@ -102,29 +102,29 @@ function BankAd() {
   const real = (50_000 * 0.05 * 0.25 + 30_000 * 0.002 * 0.25 + amount * 0.002 * 0.75) * (1 - CISLA.danUrok);
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
-      <div className="on-green self-start bg-green p-6 text-paper md:p-10">
+      <div className="on-brand self-start bg-brand p-6 text-onbrand md:p-10">
         <p className="text-2xl font-bold leading-tight md:text-3xl">Vaše úspory si zaslouží víc. Úrok až</p>
-        <p className="tight flex items-start text-[6.5rem] leading-[0.95] text-yellow md:text-[9rem]">
+        <p className="tight flex items-start text-[6.5rem] leading-[0.95] text-figure md:text-[9rem]">
           5&nbsp;%
           <button
             type="button"
             aria-expanded={open}
             aria-label="Hvězdička: ukázat podmínky"
             onClick={() => setOpen(!open)}
-            className="-ml-1 min-h-14 min-w-14 text-6xl leading-none hover:text-paper md:text-8xl"
+            className="-ml-1 min-h-14 min-w-14 text-6xl leading-none hover:text-onbrand md:text-8xl"
           >
             *
           </button>
         </p>
         {open && (
-          <ul className="mt-4 flex flex-wrap gap-2 border-t border-paper/40 pt-5">
+          <ul className="mt-4 flex flex-wrap gap-2 border-t border-onbrand/40 pt-5">
             {TERMS.map((t) => (
               <li key={t.id}>
                 <button
                   type="button"
                   aria-pressed={read.includes(t.id)}
                   onClick={() => setRead(read.includes(t.id) ? read : [...read, t.id])}
-                  className="min-h-11 rounded-lg border border-paper px-4 font-bold hover:bg-paper hover:text-ink aria-pressed:bg-yellow aria-pressed:text-ink"
+                  className="min-h-11 rounded-lg border border-onbrand px-4 font-bold hover:bg-paper hover:text-ink aria-pressed:bg-accent aria-pressed:text-ink"
                 >
                   {t.text}
                 </button>
@@ -137,7 +137,7 @@ function BankAd() {
         {!open && <p className="lead">Reklama slibuje 5 %. Podmínky otevřeš hvězdičkou.</p>}
         {open && read.length === 0 && <p className="lead">Teď klikni na jednotlivé podmínky.</p>}
         {TERMS.filter((t) => read.includes(t.id)).map((t) => (
-          <p key={t.id} className="border-l-2 border-green pl-4">
+          <p key={t.id} className="border-l-2 border-brandtext pl-4">
             <strong>{t.text[0].toUpperCase() + t.text.slice(1)}.</strong> {t.why}
           </p>
         ))}
@@ -163,7 +163,7 @@ function Inflation() {
             <span className="tight tnum text-xl leading-tight md:text-3xl">{percent(i.mira / 100)}</span>
             <span
               aria-hidden
-              className={i.mira > 10 ? "bg-error" : "bg-green"}
+              className={i.mira > 10 ? "bg-error" : "bg-reserve"}
               style={{ height: `${(i.mira / max) * 82}%` }}
             />
           </li>

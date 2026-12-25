@@ -1,3 +1,5 @@
+import { C } from "./barvy.ts";
+
 export interface Mail {
   to: string;
   subject: string;
@@ -18,7 +20,7 @@ export function receipt(subject: string, text: string): string {
       .split("\n")
       .map((line) =>
         /^https?:\/\/\S+$/.test(line)
-          ? `<a href="${escape(line)}" style="display:inline-block;margin-top:12px;padding:14px 24px;background:#0B4F3C;color:#FFFFFF;font-weight:bold;text-decoration:none;border-radius:8px">${
+          ? `<a href="${escape(line)}" style="display:inline-block;margin-top:12px;padding:14px 24px;background:${C.button};color:${C.onbutton};font-weight:bold;text-decoration:none;border-radius:8px">${
               line.includes("akce=odhlasit")
                 ? "Odhlásit novinky"
                 : line.includes("akce=potvrdit")
@@ -30,11 +32,11 @@ export function receipt(subject: string, text: string): string {
     return `<p style="margin:0 0 18px">${lines.join("<br>")}</p>`;
   });
   return `<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escape(subject)}</title></head>
-<body style="margin:0;background:#F2F5F1"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border:1px solid #CBD5CD;border-radius:12px;color:#14221C;font:17px/1.5 Arial,Helvetica,sans-serif">
-<tr><td style="padding:28px 32px 20px;border-bottom:1px solid #CBD5CD;font:bold 26px/1 Arial,Helvetica,sans-serif">I<span style="background:#FFD84D;padding:2px 6px;border-radius:4px">4</span>F</td></tr>
+<body style="margin:0;background:${C.mist}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${C.paper};border:1px solid ${C.border};border-radius:12px;color:${C.ink};font:17px/1.5 Arial,Helvetica,sans-serif">
+<tr><td style="padding:28px 32px 20px;border-bottom:1px solid ${C.border};font:bold 26px/1 Arial,Helvetica,sans-serif">I<span style="background:${C.spark};padding:2px 6px;border-radius:4px">4</span>F</td></tr>
 <tr><td style="padding:28px 32px 8px"><h1 style="margin:0 0 18px;font:bold 26px/1.2 Arial,Helvetica,sans-serif">${escape(subject)}</h1>${blocks.join("")}</td></tr>
-<tr><td style="padding:18px 32px 26px;border-top:1px solid #CBD5CD;color:#55645C;font-size:15px">Nic neprodáváme a e-mailem nikdy nechceme heslo ani číslo karty.</td></tr>
+<tr><td style="padding:18px 32px 26px;border-top:1px solid ${C.border};color:${C.muted};font-size:15px">Nic neprodáváme a e-mailem nikdy nechceme heslo ani číslo karty.</td></tr>
 </table></td></tr></table></body></html>`;
 }
 

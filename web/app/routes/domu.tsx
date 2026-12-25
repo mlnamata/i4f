@@ -81,7 +81,7 @@ export default function Home() {
           {DOORS.map((d) => (
             <li key={d.to} className="md:px-8 md:first:pl-0 md:last:pr-0">
               <Link to={d.to} className="group block py-7 md:py-9">
-                <span className="tight block text-2xl leading-tight underline-offset-4 group-hover:text-green group-hover:underline">
+                <span className="tight block text-2xl leading-tight underline-offset-4 group-hover:text-brandtext group-hover:underline">
                   {d.title}
                 </span>
                 <span className="mt-1.5 block max-w-sm text-muted">{d.text}</span>
@@ -114,7 +114,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="on-green bg-green text-paper">
+      <section className="on-brand bg-brand text-onbrand">
         <div className="wrap sec grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <div>
             <h2 className="h2">Je ti osmnáct. Každý rok se něco stane.</h2>

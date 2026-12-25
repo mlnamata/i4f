@@ -126,7 +126,7 @@ export function JuniorGame({ setup, saved, onQuit, onProgress, onDone }: Props) 
             <MoneySlider
               id="fun"
               label="Utratím"
-              swatch="bg-pink"
+              swatch="bg-fun"
               value={fun}
               amount={spent}
               note={

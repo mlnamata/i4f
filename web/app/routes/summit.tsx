@@ -63,7 +63,7 @@ export default function Summit() {
             <li
               key={b.from}
               style={{ minHeight: `${(b.to - b.from) * 1.7}px` }}
-              className={`flex gap-4 px-4 py-3 md:gap-8 md:px-6 ${b.highlight ? "bg-green text-paper" : ""}`}
+              className={`flex gap-4 px-4 py-3 md:gap-8 md:px-6 ${b.highlight ? "bg-brand text-onbrand" : ""}`}
             >
               <time className="tight tnum w-16 shrink-0 text-xl leading-snug">{clock(b.from)}</time>
               <div>
@@ -75,7 +75,7 @@ export default function Summit() {
         </ol>
       </section>
 
-      <section className="on-green bg-green text-paper">
+      <section className="on-brand bg-brand text-onbrand">
         <div className="wrap sec grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
             <h2 className="h2">Na co se zeptáš ty?</h2>

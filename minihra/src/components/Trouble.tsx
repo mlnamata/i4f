@@ -8,7 +8,7 @@ import { Bar } from "./Bar";
  */
 export function Atm(props: { title: string; text: string; children: ReactNode }) {
   return (
-    <div className="on-green flex min-h-dvh flex-col bg-green px-4 py-4 text-paper sm:px-6">
+    <div className="on-brand flex min-h-dvh flex-col bg-brand px-4 py-4 text-onbrand sm:px-6">
       <header className="mx-auto w-full max-w-2xl">
         <Bar />
       </header>

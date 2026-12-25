@@ -23,7 +23,7 @@ export default function Learn() {
           <Desk />
         </div>
       </section>
-      <section className="on-green bg-green text-paper">
+      <section className="on-brand bg-brand text-onbrand">
         <div className="wrap sec grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <h2 className="h2">Vyzkoušej to ve hře</h2>
@@ -33,7 +33,7 @@ export default function Learn() {
             </p>
             <PlayLink className="btn btn-main mt-8">Zahrát si hru</PlayLink>
           </div>
-          <div className="lg:border-l lg:border-paper/30 lg:pl-16">
+          <div className="lg:border-l lg:border-onbrand/30 lg:pl-16">
             <h2 className="h2">Nerozumíš slovu?</h2>
             <p className="lead mt-4 max-w-prose">
               RPSN, jistina, fixace, prohlášení poplatníka. Ve slovníčku jsou vysvětlené jednou větou.

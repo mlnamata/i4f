@@ -1,16 +1,4 @@
-/* Tisk ve vzhledu I4F. Barvy odpovídají web/design/tokens.ts, hlídá je test. */
-:root {
-  --green: #0b4f3c;
-  --yellow: #ffd84d;
-  --orange: #ee8a3c;
-  --pink: #efb4c6;
-  --ink: #14221c;
-  --paper: #ffffff;
-  --mist: #f2f5f1;
-  --muted: #55645c;
-  --border: #cbd5cd;
-  --error: #b3261e;
-}
+/* Tisk ve vzhledu I4F. Proměnné s barvami vkládá scripts/pdf.mjs z design/barvy.json. */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -46,7 +34,7 @@ a {
 }
 mark {
   color: var(--ink);
-  background: var(--yellow);
+  background: var(--mark);
   border-radius: 0.12em;
   padding: 0.02em 0.18em;
   -webkit-box-decoration-break: clone;
@@ -57,18 +45,28 @@ mark {
   font-stretch: 86%;
   letter-spacing: -0.015em;
 }
-.green {
-  background: var(--green);
+.brand {
+  background: var(--brand);
+  color: var(--onbrand);
+}
+.brand mark {
+  background: var(--accent);
+}
+.mark {
+  background: var(--mark);
+  color: var(--ink);
+}
+.reserve {
+  background: var(--reserve);
   color: var(--paper);
 }
-.yellow {
-  background: var(--yellow);
+.invest {
+  background: var(--invest);
+  color: var(--ink);
 }
-.orange {
-  background: var(--orange);
-}
-.pink {
-  background: var(--pink);
+.fun {
+  background: var(--fun);
+  color: var(--ink);
 }
 .ink {
   background: var(--ink);
@@ -268,7 +266,7 @@ ul {
 }
 .md th {
   text-align: left;
-  border-bottom: 0.5mm solid var(--green);
+  border-bottom: 0.5mm solid var(--brand);
   padding: 1.8mm 3mm;
 }
 .md td {
@@ -303,7 +301,7 @@ ul {
 }
 .md code {
   font: inherit;
-  background: var(--yellow);
+  background: var(--mark);
   padding: 0 1mm;
 }
 .md hr {

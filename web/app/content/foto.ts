@@ -9,9 +9,9 @@ export const FOTO = {
   stul: { alt: "Kulatý stůl shora, studenti si s hostem v saku povídají a píšou poznámky.", ratio: [3, 2] },
   sal: { alt: "Industriální sál s vysokými okny, kulatými stoly a pódiem.", ratio: [3, 2] },
   schuzka: { alt: "Dva lidé u stolu ukazují do smlouvy, je vidět jen jejich ruce.", ratio: [3, 2] },
-  priprava: { alt: "Tři studenti v zelených tričkách rovnají stoly a židle v sále.", ratio: [3, 2] },
+  priprava: { alt: "Tři studenti v oranžových tričkách rovnají stoly a židle v sále.", ratio: [3, 2] },
   chodba: { alt: "Tři studenti na schodech se zezadu dívají do jednoho mobilu.", ratio: [3, 2] },
-  papiry: { alt: "Čisté papíry, obálka, klíč, pero a mince na zeleném stole.", ratio: [3, 2] },
+  papiry: { alt: "Čisté papíry, obálka, klíč, pero a mince na oranžové desce.", ratio: [3, 2] },
   tym: { alt: "Čtyři lidé třídí lístky u stolu v knihovně, mezi nimi stojí notebook.", ratio: [3, 2] },
 } as const;
 

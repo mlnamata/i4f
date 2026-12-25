@@ -8,7 +8,7 @@ export function Terminal() {
       <div className="wrap grid items-center gap-12 lg:grid-cols-[6fr_5fr] lg:gap-16">
         <div>
           <h1 className="h1">
-            Transakce <span className="text-pink">zamítnuta</span>
+            Transakce <span className="text-fun">zamítnuta</span>
           </h1>
           <p className="lead mt-6 max-w-lg">
             Stránka se zasekla a může za to náš kód, ne ty. Zelená klávesa ji načte znovu, červená tě vrátí na
@@ -20,7 +20,7 @@ export function Terminal() {
           </p>
         </div>
         <div className="mx-auto w-full max-w-xs rounded-2xl bg-border p-5 text-ink">
-          <div className="rounded-xl bg-green p-5 text-paper">
+          <div className="rounded-xl bg-brand p-5 text-onbrand">
             <p>Invest4Future</p>
             <p className="tight mt-3 text-4xl leading-none">Zkuste kartu znovu</p>
             <p className="mt-3">kód: rozbitá stránka</p>
@@ -45,7 +45,7 @@ export function Terminal() {
             <button
               type="button"
               onClick={() => location.reload()}
-              className="min-h-14 rounded-lg bg-green text-lg font-bold text-paper"
+              className="min-h-14 rounded-lg bg-reserve text-lg font-bold text-paper"
             >
               Načíst znovu
             </button>

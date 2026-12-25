@@ -12,9 +12,9 @@ export const SEGMENT = {
   costs: "bg-ink text-paper",
   payments: "bg-error text-paper",
   pension: "bg-border text-ink",
-  fun: "bg-pink text-ink",
-  reserve: "bg-green text-paper",
-  invest: "bg-orange text-ink",
+  fun: "bg-fun text-ink",
+  reserve: "bg-reserve text-paper",
+  invest: "bg-invest text-ink",
 } as const;
 
 /** Peníze jako pásek rozdělený v přesném poměru. */

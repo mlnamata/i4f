@@ -6,6 +6,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import { marked } from "marked";
+import { colors } from "../design/tokens.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const only = process.argv[2];
@@ -13,22 +14,22 @@ const PUBLIC = "web/public/materialy/";
 
 // lead = titulní strana s barvou, onePage = natěsno na jednu A4
 const DOCS = [
-  { from: "minihra/02-metodika-pro-ucitele.md", to: `${PUBLIC}metodika-prvnich-10-let.pdf`, tone: "green" },
+  { from: "minihra/02-metodika-pro-ucitele.md", to: `${PUBLIC}metodika-prvnich-10-let.pdf`, tone: "brand" },
   {
     from: "docs/08-prirucka-lektora.md",
     to: `${PUBLIC}prirucka-lektora.pdf`,
-    tone: "green",
+    tone: "brand",
     art: ["Do tašky", "testy", "propisky", "flashka", "redukce", "voda"],
     lead: "Jak vést devadesát minut o penězích, co dělat, když třída mlčí, a co nikdy neříkat.",
   },
   {
     from: "docs/09-prirucka-ambasadora.md",
     to: `${PUBLIC}prirucka-ambasadora.pdf`,
-    tone: "green",
+    tone: "brand",
     art: ["První měsíc", "zahrát si hru", "najít učitele", "domluvit workshop", "rozběhnout ligu"],
     lead: "První čtyři týdny, zprávy k odeslání a osm věcí, které na škole fungují.",
   },
-  { from: "docs/10-pruvodce-pro-hosty.md", to: `${PUBLIC}prirucka-mentora.pdf`, tone: "green" },
+  { from: "docs/10-pruvodce-pro-hosty.md", to: `${PUBLIC}prirucka-mentora.pdf`, tone: "brand" },
   {
     from: "docs/06-eticky-kodex-partnera.md",
     to: `${PUBLIC}eticky-kodex.pdf`,
@@ -39,16 +40,16 @@ const DOCS = [
   {
     from: "docs/02-partnersky-one-pager.md",
     to: "docs/pdf/partnersky-one-pager.pdf",
-    tone: "green",
+    tone: "brand",
     onePage: true,
   },
-  { from: "docs/04-scenar-workshopu.md", to: "docs/pdf/scenar-workshopu.pdf", tone: "green" },
-  { from: "docs/05-test-znalosti.md", to: "docs/pdf/test-znalosti.pdf", tone: "green" },
-  { from: "docs/07-souhlasy.md", to: "docs/pdf/souhlasy.pdf", tone: "green" },
+  { from: "docs/04-scenar-workshopu.md", to: "docs/pdf/scenar-workshopu.pdf", tone: "brand" },
+  { from: "docs/05-test-znalosti.md", to: "docs/pdf/test-znalosti.pdf", tone: "brand" },
+  { from: "docs/07-souhlasy.md", to: "docs/pdf/souhlasy.pdf", tone: "brand" },
   {
     from: "docs/11-provozni-prirucka-summitu.md",
     to: "docs/pdf/provozni-prirucka-summitu.pdf",
-    tone: "green",
+    tone: "brand",
     art: ["Ten den", "8:30 registrace", "9:30 zahájení", "13:15 mentoring", "17:00 odchod"],
     lead: "Kdo, kdy a kde. Pro tým a dobrovolníky, vytisknout a mít v kapse.",
   },
@@ -64,17 +65,20 @@ const LAYOUTS = [
 
 const asset = async (path, type) => `data:${type};base64,${(await readFile(root + path)).toString("base64")}`;
 const svg = (name) => asset(`web/public/brand/i4f-${name}.svg`, "image/svg+xml");
-const [base, czech, tmava, svetla, jednobarevna, styl] = await Promise.all([
+const [base, czech, tmava, svetla, naBarve, jednobarevna, styl] = await Promise.all([
   asset("web/design/fonts/archivo-zaklad.woff2", "font/woff2"),
   asset("web/design/fonts/archivo-cestina.woff2", "font/woff2"),
   svg("tmava"),
   svg("svetla"),
+  svg("na-barve"),
   svg("jednobarevna"),
   readFile(`${root}web/tisk/styl.css`, "utf8"),
 ]);
-const logo = { tmava, svetla, jednobarevna };
+const logo = { tmava, svetla, naBarve, jednobarevna };
 const foto = await asset("web/public/img/trida-1600.webp", "image/webp");
-const DARK = ["green", "ink"];
+const vars = `:root { ${Object.entries(colors)
+  .map(([name, value]) => `--${name}: ${value};`)
+  .join(" ")} }`;
 const fonts = [
   [base, ""],
   [czech, "unicode-range: U+0100-017F;"],
@@ -96,7 +100,7 @@ const glue = (html) =>
           .replace(/(\d) (?=(Kč|%|mm|px|let|dní|dnů)(?!\p{L}))/gu, "$1\u00a0"),
   );
 const html = (title, css, body) =>
-  `<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>${title}</title><style>${fonts}\n${styl}\n${css}</style></head>${glue(body)}</html>`;
+  `<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>${title}</title><style>${fonts}\n${vars}\n${styl}\n${css}</style></head>${glue(body)}</html>`;
 
 async function markdown(doc) {
   const source = await readFile(root + doc.from, "utf8");
@@ -108,7 +112,7 @@ async function markdown(doc) {
     .parse(rest)
     .replace(/<ul>(?=\s*<li>(<input|☐))/g, '<ul class="check">')
     .replace(/<input[^>]*>\s*|☐\s*/g, "");
-  const mark = DARK.includes(doc.tone) ? svetla : jednobarevna;
+  const mark = doc.tone === "ink" ? svetla : naBarve;
   const head = doc.lead
     ? `<section class="cover ${doc.tone}"><img class="logo" style="height:18mm;align-self:flex-start" src="${mark}" alt="I4F"><h1>${title}</h1><p class="lead">${doc.lead}</p><div class="art box" style="width:92mm;padding:7mm 8mm;font-size:16pt"><p class="tight" style="font-size:18pt;margin-bottom:3mm">${doc.art[0]}</p><ul class="check">${doc.art
         .slice(1)
@@ -150,7 +154,11 @@ await Promise.all(
           const box = p.getBoundingClientRect();
           const foot = p.querySelector(".foot, .note")?.getBoundingClientRect().top ?? box.bottom - 8;
           const low = [...p.querySelectorAll("p,li,h1,h2,h3,div,span,img")].filter(
-            (e) => !e.closest(".foot, .note") && e.getBoundingClientRect().bottom > foot + 1,
+            (e) =>
+              !e.closest(".foot, .note") &&
+              // Fotka přes celou výšku má končit na okraji
+              !(e.tagName === "IMG" && getComputedStyle(e).position === "absolute") &&
+              e.getBoundingClientRect().bottom > foot + 1,
           );
           return low.length ? [`strana ${i + 1}: ${low.at(-1).textContent.trim().slice(0, 40)}`] : [];
         }),

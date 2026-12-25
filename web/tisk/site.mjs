@@ -11,18 +11,18 @@ export default ({ logo }) => [
     file: "prispevek-otazka.png",
     ...px(1080, 1350),
     html: post(
-      "green",
+      "brand",
       `<div>${big("Trh spadl o třetinu. Co uděláš?", 132)}<p style="margin-top:44px">Prodáš, počkáš, nebo přikoupíš? Napiš to do komentáře, než se podíváš, jak to dopadlo.</p></div>`,
-      logo.svetla,
+      logo.naBarve,
     ),
   },
   {
     file: "prispevek-cislo.png",
     ...px(1080, 1350),
     html: post(
-      "green",
-      `<div><p class="tight" style="font-size:190px;line-height:.95;color:var(--yellow)">148,30 Kč</p><p style="margin-top:56px;font-size:54px">Míň ti za hodinu brigády v roce 2027 dát nesmí. Platí to i pro studenty.</p></div>`,
-      logo.svetla,
+      "brand",
+      `<div><p class="tight" style="font-size:190px;line-height:.95;color:var(--figure)">148,30 Kč</p><p style="margin-top:56px;font-size:54px">Míň ti za hodinu brigády v roce 2027 dát nesmí. Platí to i pro studenty.</p></div>`,
+      logo.naBarve,
     ),
   },
   {
@@ -37,7 +37,7 @@ export default ({ logo }) => [
   {
     file: "pribeh-hra.png",
     ...px(1080, 1920),
-    html: `<section class="green" style="width:1080px;height:1920px;padding:270px 84px 330px;display:flex;flex-direction:column;justify-content:space-between;font-size:52px;line-height:1.28"><div>${big("Výplata přišla. Máš <mark>deset let</mark>.", 178)}<p style="margin-top:56px">Hra na čtvrt hodiny. Rezerva, nájem, půjčky, propad na trhu. Kolik bodů dáš?</p></div><div style="border:3px dashed;border-radius:24px;height:190px;flex:none;display:grid;place-items:center;font-size:40px">sem dej samolepku s odkazem</div></section>`,
+    html: `<section class="brand" style="width:1080px;height:1920px;padding:270px 84px 330px;display:flex;flex-direction:column;justify-content:space-between;font-size:52px;line-height:1.28"><div>${big("Výplata přišla. Máš <mark>deset let</mark>.", 178)}<p style="margin-top:56px">Hra na čtvrt hodiny. Rezerva, nájem, půjčky, propad na trhu. Kolik bodů dáš?</p></div><div style="border:3px dashed;border-radius:24px;height:190px;flex:none;display:grid;place-items:center;font-size:40px">sem dej samolepku s odkazem</div></section>`,
   },
   {
     file: "pribeh-workshop.png",

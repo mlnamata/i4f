@@ -26,8 +26,8 @@ export default ({ logo }) => `
   .slip { font-size: 10pt; margin: 4mm 0; }
   .slip .sum { font-size: 17pt; align-items: baseline; }
 </style>
-<section class="page green">
-  <img class="logo" src="${logo.svetla}" alt="I4F">
+<section class="page brand">
+  <img class="logo" src="${logo.naBarve}" alt="I4F">
   <h1 style="margin-top:20mm">Průvodce první výplatou</h1>
   <p class="lead" style="margin-top:7mm;font-size:14pt;max-width:100mm">Sedm papírů, které brzy dostaneš do ruky, a na co se v nich podívat dřív, než je podepíšeš.</p>
   <div class="box bars" style="position:absolute;left:12mm;right:12mm;bottom:26mm;font-size:12pt">
@@ -89,9 +89,9 @@ export default ({ logo }) => `
     ${[
       ["ink", "Nájem a energie", "9 000"],
       ["ink", "Jídlo, doprava, mobil", "8 000"],
-      ["pink", "Zábava a oblečení", "3 500"],
-      ["green", "Rezerva", "4 000"],
-      ["orange", "Něco většího", "1 500"],
+      ["fun", "Zábava a oblečení", "3 500"],
+      ["reserve", "Rezerva", "4 000"],
+      ["invest", "Něco většího", "1 500"],
     ]
       .map(
         ([tone, label, value]) =>
@@ -113,7 +113,7 @@ export default ({ logo }) => `
   <div class="red" style="border-radius:2mm;padding:5mm;">
     <p class="tight" style="font-size:18pt;line-height:1.1">Peníze do 10 minut</p>
     <p style="margin-top:2mm">Půjčíš si 5 000 Kč, za 30 dní vrátíš 6 250 Kč.</p>
-    <p style="margin-top:2mm"><span class="yellow" style="color:var(--ink);padding:1mm 2mm">RPSN <b class="tight" style="font-size:16pt">${pct(rpsn(5_000, 1_250, 30))}</b></span></p>
+    <p style="margin-top:2mm"><span class="mark" style="color:var(--ink);padding:1mm 2mm">RPSN <b class="tight" style="font-size:16pt">${pct(rpsn(5_000, 1_250, 30))}</b></span></p>
   </div>
   <h3>Dívej se na dvě čísla</h3>
   <p><b>RPSN</b> říká, kolik procent ročně půjčka stojí i s poplatky. <b>Celkem k zaplacení</b> říká, kolik to je v korunách. Obě musí být v nabídce i ve smlouvě.</p>
@@ -131,7 +131,7 @@ export default ({ logo }) => `
 <section class="page">
   <h2>Spoření a investice</h2>
   <div class="grid two" style="gap:4mm">
-    <div class="green" style="border-radius:2mm;padding:4mm"><p class="tight" style="font-size:36pt;line-height:1;color:var(--yellow)">5 %*</p><p>* první tři měsíce, do 50 000 Kč, při pěti platbách kartou</p></div>
+    <div class="brand" style="border-radius:2mm;padding:4mm"><p class="tight" style="font-size:36pt;line-height:1;color:var(--figure)">5 %*</p><p>* první tři měsíce, do 50 000 Kč, při pěti platbách kartou</p></div>
     <div><h3 style="margin-top:0">Tři otázky k účtu</h3><p>Jaký úrok dostanu, když podmínky nesplním? Do jaké částky platí? Kdy skončí?</p></div>
   </div>
   <h3>Inflace</h3>

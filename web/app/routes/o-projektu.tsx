@@ -46,7 +46,7 @@ export default function About() {
           <dl className="bars mt-4">
             {GOALS.map((g) => (
               <div key={g.what} className="flex items-baseline gap-5 py-3.5">
-                <dt className="tight tnum w-20 shrink-0 text-3xl leading-none text-green">{g.n}</dt>
+                <dt className="tight tnum w-20 shrink-0 text-3xl leading-none text-brandtext">{g.n}</dt>
                 <dd className="text-lg">{g.what}</dd>
               </div>
             ))}

@@ -226,7 +226,7 @@ function ClassCard({ klass }: { klass: Klass }) {
                 <dt>{label}</dt>
                 <dd aria-hidden className="h-3">
                   <div
-                    className="h-full bg-green"
+                    className="h-full bg-brand"
                     style={{ width: `${(data.bands[i] / Math.max(...data.bands)) * 100}%` }}
                   />
                 </dd>

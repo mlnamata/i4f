@@ -15,44 +15,69 @@ Inspirace na začátku projektu: [sppk-five.vercel.app](https://sppk-five.vercel
 
 ## 2. Barvy
 
-| Token | Hex | Význam v penězích | Kde na webu |
-| --- | --- | --- | --- |
-| `green` | `#0B4F3C` | rezerva | tlačítka, jedna hlavní plocha na stránce, kvíz |
-| `yellow` | `#FFD84D` | výsledná částka | tlačítko na zelené a tmavé, `<mark>` v dokladu, logo |
-| `orange` | `#EE8A3C` | investice | jen grafy a pruhy s penězi |
-| `pink` | `#EFB4C6` | zábava | jen grafy a pruhy s penězi |
-| `ink` | `#14221C` | nutné výdaje | text, patička |
-| `paper` | `#FFFFFF` | | pozadí, panely |
-| `mist` | `#F2F5F1` | | úvod stránky a každá druhá sekce |
-| `border` | `#CBD5CD` | co zbývá | tenké linky, prázdné místo v grafech |
-| `muted` | `#55645C` | | perex, poznámky, okraje polí |
-| `error` | `#B3261E` | dluhy | chyby, reklama na půjčku |
+Hlavní barva je **oranžová s tmavým textem**. Barvy mají jméno podle role, ne podle odstínu, takže jde celá paleta vyměnit jedním příkazem.
 
-**Pravidla:** stránku drží bílá a `mist`, plná zelená je na ní nejvýš jednou a k tomu kvíz nebo patička. Růžová a oranžová nikdy netvoří pozadí sekce. Stejná položka peněz má všude stejnou barvu, na webu, ve hře i v tisku. Barva nikdy nestojí bez popisku. Výjimka v tisku: jmenovky na Summit jsou barevné, protože barva říká souhlas s focením.
+| Token | Hex | Kde |
+| --- | --- | --- |
+| `brand` | `#FF7F1F` | jedna hlavní plocha na stránce, kvíz, titulní strany v tisku |
+| `onbrand` | `#1B2230` | text a linky na `brand` |
+| `brandtext` | `#AD4200` | oranžový text a linky na světlé ploše |
+| `button` | `#FF7F1F` | hlavní tlačítko, text `onbutton` |
+| `accent` | `#FFFFFF` | tlačítko a zvýraznění na `brand` |
+| `spark` | `#FF7F1F` | čtyřka v logu, tlačítko a obrys fokusu na tmavé ploše |
+| `mark` | `#FFDDBF` | `<mark>`, tedy údaj v dokladu |
+| `ink` | `#1B2230` | text, patička; v grafech **nutné výdaje** |
+| `reserve` | `#0F5E4A` | v grafech **rezerva**, dobrý výsledek, stav hotovo |
+| `invest` | `#FF9A4D` | v grafech **investice** |
+| `fun` | `#F3BFD0` | v grafech **zábava** |
+| `error` | `#B01235` | v grafech **dluhy**, chyby, reklama na půjčku |
+| `paper` | `#FFFFFF` | pozadí, panely |
+| `mist` | `#F4F5F8` | úvod stránky a každá druhá sekce |
+| `border` | `#CFD4DD` | tenké linky, prázdné místo v grafech |
+| `muted` | `#565E6C` | perex, poznámky, okraje polí |
+
+**Pravidla:** stránku drží bílá a `mist`, plná oranžová je na ní nejvýš jednou a k tomu kvíz nebo patička. Na oranžové je text vždy tmavý, bílý by se nedal přečíst. Oranžový text na bílé má tmavší odstín `brandtext`. Stejná položka peněz má všude stejnou barvu, na webu, ve hře i v tisku. Barva nikdy nestojí bez popisku.
+
+Výjimka v tisku: jmenovky na Summit mají pevné barvy, protože říkají souhlas s focením. Žlutá smí na fotku, růžová ne, oranžová je tým.
 
 | Text / pozadí | Kontrast | Splňuje |
 | --- | --- | --- |
-| `ink` na `paper` | 16,47 : 1 | AAA |
-| `ink` na `mist` | 14,98 : 1 | AAA |
-| `ink` na `yellow` | 11,90 : 1 | AAA |
-| `ink` na `orange` | 6,54 : 1 | AA |
-| `ink` na `pink` | 9,42 : 1 | AAA |
-| `ink` na `border` | 10,93 : 1 | AAA |
-| `muted` na `paper` | 6,24 : 1 | AA |
-| `muted` na `mist` | 5,68 : 1 | AA |
-| `paper` na `ink` | 16,47 : 1 | AAA |
-| `yellow` na `ink` | 11,90 : 1 | AAA |
-| `pink` na `ink` | 9,42 : 1 | AAA |
-| `paper` na `green`, `green` na `paper` | 9,55 : 1 | AAA |
-| `yellow` na `green` | 6,91 : 1 | AA |
-| `green` na `mist` | 8,69 : 1 | AAA |
-| `error` na `paper`, `paper` na `error` | 6,54 : 1 | AA |
-| `error` na `mist` | 5,95 : 1 | AA |
-| `error` na `yellow` | 4,73 : 1 | AA |
+| `ink` na `paper` | 15,93 : 1 | AAA |
+| `ink` na `mist` | 14,61 : 1 | AAA |
+| `ink` na `mark` | 12,40 : 1 | AAA |
+| `ink` na `invest` | 7,57 : 1 | AAA |
+| `ink` na `fun` | 9,99 : 1 | AAA |
+| `muted` na `paper` | 6,54 : 1 | AA |
+| `muted` na `mist` | 5,99 : 1 | AA |
+| `onbrand` na `brand` | 6,30 : 1 | AA |
+| `onbutton` na `button` | 6,30 : 1 | AA |
+| `brandtext` na `paper` | 5,91 : 1 | AA |
+| `brandtext` na `mist` | 5,42 : 1 | AA |
+| `paper` na `ink` | 15,93 : 1 | AAA |
+| `spark` na `ink` | 6,30 : 1 | AA |
+| `paper` na `reserve` | 7,72 : 1 | AAA |
+| `paper` na `error` | 7,04 : 1 | AAA |
+| `error` na `mist` | 6,46 : 1 | AA |
 
-**Zakázané dvojice:** `ink`, `orange` a `pink` na `green`, `muted` na `border`.
+### Varianty
 
-Hodnoty počítá `python3 web/tools/contrast.py` a skončí chybou, když některá klesne pod 4,5 : 1. Barvy jsou na jednom místě v [`design/tokens.ts`](design/tokens.ts), bere je web i hra. Tisk je má v [`tisk/styl.css`](tisk/styl.css) a shodu hlídá test.
+![Úvod, lekce, hra a logo ve čtyřech variantách](design/varianty.webp)
+
+| Název | Vzhled |
+| --- | --- |
+| `pomeranc` | **Pomeranč.** Plná oranžová s tmavým textem. Nejvýraznější. |
+| `noc` | **Oranžová a noční modrá.** Velké plochy tmavě modré, tlačítka a částky oranžové. Nejvíc připomíná banku. |
+| `les` | **Oranžová a tmavě zelená.** Dosavadní zelené plochy, oranžová místo žluté a na tlačítkách. Nejmenší změna. |
+| `cihla` | **Pálená oranžová.** Tmavší cihlová oranžová s bílým textem. Vážnější, méně křiklavá. |
+| `zelena` | **Dosavadní zelená.** Tmavě zelená a žlutá, vzhled z prosince 2026. |
+
+```bash
+npm run barvy -- noc
+```
+
+Příkaz přepne web, hru, logo, ikony, náhledy na sítě, PDF i e-maily a ověří kontrast. Bez názvu varianty vypíše. Potom ještě `npm run check` a znovu nahrát funkci `submit-form` do Supabase. Fotky s oranžovým oblečením zůstávají.
+
+Všechny palety jsou v [`design/barvy.json`](design/barvy.json). Kontrast počítá `python3 web/tools/contrast.py` a skončí chybou, když některá dvojice kterékoli varianty klesne pod 4,5 : 1.
 
 ## 3. Písmo
 
@@ -125,7 +150,7 @@ Každý stav říká, co se stalo, co dělat dál, a přidá jednu užitečnou v
 
 | Chyba | Co děláme místo toho |
 | --- | --- |
-| skoro černá s neonem, fialové přechody | bílá a jedna tmavě zelená, další barvy jen v grafech |
+| skoro černá s neonem, fialové přechody | bílá a jedna plná oranžová, další barvy jen v grafech |
 | Inter a Manrope | jedna rodina, mírně zúžené nadpisy |
 | tři sloupce ikona, nadpis, věta | doklad, fotka nebo graf v měřítku |
 | štítek nad každým nadpisem | nadpis stačí |

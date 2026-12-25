@@ -16,20 +16,20 @@ const MODES = [
     title: "Je mi 15 a víc",
     text: "Vybereš si práci nebo vysokou a deset let řešíš výplatu, nájem, dluhy a investice.",
     time: "Standard, asi čtvrt hodiny",
-    className: "bg-paper hover:bg-yellow",
+    className: "bg-paper hover:bg-mist",
   },
   {
     mode: "junior" as const,
     title: "Jsem ještě na základce",
     text: "Máš kapesné, v létě brigádu a rok na to našetřit si na velkou věc.",
     time: "Junior, jeden školní rok",
-    className: "bg-paper hover:bg-yellow",
+    className: "bg-paper hover:bg-mist",
   },
 ];
 
 export function Home({ saved, onContinue, onMode }: Props) {
   return (
-    <div className="on-green flex min-h-dvh flex-col bg-green text-paper">
+    <div className="on-brand flex min-h-dvh flex-col bg-brand text-onbrand">
       <header className="mx-auto w-full max-w-2xl px-4 pt-4 sm:px-6">
         <Bar>
           <a href="/" className="link inline-flex min-h-11 items-center">
@@ -61,7 +61,7 @@ export function Home({ saved, onContinue, onMode }: Props) {
               >
                 <span className="tight text-2xl leading-tight">{m.title}</span>
                 <span className="mt-2 block leading-snug">{m.text}</span>
-                <span className="small mt-auto block pt-5 font-semibold text-green">{m.time}</span>
+                <span className="small mt-auto block pt-5 font-semibold text-brandtext">{m.time}</span>
               </button>
             </li>
           ))}

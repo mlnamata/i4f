@@ -11,7 +11,7 @@ const link = "link inline-flex min-h-11 items-center text-lg font-bold";
 /** Účtenka za stránku, která neexistuje. Funguje i bez JavaScriptu, protože 404.html ho nemá. */
 export default function NotFound() {
   return (
-    <section className="on-green overflow-hidden bg-green text-paper">
+    <section className="on-brand overflow-hidden bg-brand text-onbrand">
       <div className="wrap grid gap-12 py-12 md:py-20 lg:grid-cols-[6fr_5fr] lg:items-center lg:gap-16">
         <div>
           <h1 className="h1">Tohle jsme ti nenamarkovali</h1>

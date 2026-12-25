@@ -110,9 +110,9 @@ export function PayStrip() {
         <path d={`M${share(PAY.housing + PAY.living)},0 L100,0 L100,10 L0,10 Z`} />
       </svg>
       <div ref={track} className="relative flex h-40 select-none overflow-hidden rounded-b-xl md:h-52">
-        <Part label="Zábava" share={fun} className="bg-pink text-ink" />
-        <Part label="Rezerva" share={reserve} className="bg-green text-paper" />
-        <Part label="Investice" share={invest} className="bg-orange text-ink" />
+        <Part label="Zábava" share={fun} className="bg-fun text-ink" />
+        <Part label="Rezerva" share={reserve} className="bg-reserve text-paper" />
+        <Part label="Investice" share={invest} className="bg-invest text-ink" />
         {handle("fun", fun, fun, "Zábava")}
         {handle("invest", 100 - invest, invest, "Investice")}
       </div>

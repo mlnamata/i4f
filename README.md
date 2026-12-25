@@ -31,7 +31,7 @@ Hlavní cílovka: 3.–4. ročník SŠ a VŠ. Vstupní brána: 9. třídy ZŠ.
 | [`web/05-sablony.md`](web/05-sablony.md) | rešerše šablon pro web a Summit: licence, technologie, doporučení |
 | [`web/app/`](web/app) | hotový web: stránky, lekce, komponenty, texty |
 | [`web/tisk/`](web/tisk) | vysázené tiskoviny a šablony na sítě, z nich vzniká PDF |
-| [`web/design/`](web/design) | barvy, písma a společné styly pro web i hru |
+| [`web/design/`](web/design) | barvy (pět variant v `barvy.json`), písma a společné styly pro web i hru |
 | [`web/supabase/`](web/supabase) | databáze a serverové funkce: formuláře, newsletter, výsledky hry, liga |
 | [`web/tools/`](web/tools) | kontrast barev, logo, zmenšení písma |
 | [`minihra/01-game-design.md`](minihra/01-game-design.md) | herní návrh: pravidla, události, skóre, Junior režim, liga |
@@ -90,4 +90,4 @@ Spuštění projektu: **září nebo říjen 2027** (přesný termín zatím ote
 - Každé číslo o světě má zdroj (odkaz). Odhady jsou jako odhady označené.
 - Čísla v rozpočtu a partnerských balíčcích jsou návrh – měnit na jednom místě a pak upravit odkazující soubory.
 - Texty webu se mění v `web/app/`, ne ve `web/02-texty-webu.md`.
-- Při změně barev spusť `python3 web/tools/contrast.py`, při změně pravidel hry `python3 minihra/tools/simulace.py`.
+- Barevnou variantu přepne `npm run barvy -- <název>`, seznam vypíše `npm run barvy`. Při změně palety spusť `python3 web/tools/contrast.py`, při změně pravidel hry `python3 minihra/tools/simulace.py`.

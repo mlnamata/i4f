@@ -25,10 +25,10 @@ const LOOK = {
   "zapoj-se": ["Měsíčně", "2 hodiny"],
 };
 const data = async (path, type) => `data:${type};base64,${(await readFile(root + path)).toString("base64")}`;
-const [base, czech, svetla] = await Promise.all([
+const [base, czech, naBarve] = await Promise.all([
   data("design/fonts/archivo-zaklad.woff2", "font/woff2"),
   data("design/fonts/archivo-cestina.woff2", "font/woff2"),
-  data("public/brand/i4f-svetla.svg", "image/svg+xml"),
+  data("public/brand/i4f-na-barve.svg", "image/svg+xml"),
 ]);
 await mkdir(`${root}public/og`, { recursive: true });
 
@@ -50,14 +50,14 @@ await Promise.all(
     @font-face { font-family: Archivo; src: url(${base}); font-weight: 400 900; font-stretch: 62% 100%; }
     @font-face { font-family: Archivo; src: url(${czech}); font-weight: 400 900; font-stretch: 62% 100%; unicode-range: U+0100-017F; }
     body { margin: 0; height: 630px; box-sizing: border-box; padding: 58px 68px; overflow: hidden; position: relative;
-      background: ${colors.green}; color: ${colors.paper}; font-family: Archivo; }
+      background: ${colors.brand}; color: ${colors.onbrand}; font-family: Archivo; }
     h1 { margin: 0; font-weight: 700; font-stretch: 88%; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; max-width: 1060px;
       font-size: ${title.length > 34 ? 88 : title.length > 22 ? 100 : 116}px; }
     img { position: absolute; left: 68px; bottom: 58px; height: 92px; }
     .slip { position: absolute; right: 68px; bottom: 54px; background: ${colors.paper}; color: ${colors.ink};
       border-radius: 14px; padding: 18px 28px 16px; font-size: 25px; }
     .slip b { display: block; font-weight: 700; font-stretch: 86%; letter-spacing: -0.015em; font-size: 54px; line-height: 1.05; }
-  </style><h1>${title}</h1><img src="${svetla}">${label ? `<div class="slip">${label}<b>${value}</b></div>` : ""}`);
+  </style><h1>${title}</h1><img src="${naBarve}">${label ? `<div class="slip">${label}<b>${value}</b></div>` : ""}`);
     await page.evaluate(() => document.fonts.ready);
     const hit = await page.evaluate(() => {
       const range = document.createRange();

@@ -7,7 +7,11 @@ export function Logo() {
       aria-label="I4F"
     >
       <span aria-hidden>
-        I<span className="mx-0.5 inline-block rounded bg-yellow px-1.5 py-1 text-ink">4</span>F
+        I
+        <span className="mx-0.5 inline-block rounded bg-spark px-1.5 py-1 text-ink [.on-brand_&]:bg-accent">
+          4
+        </span>
+        F
       </span>
     </span>
   );

@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { MATERIALS } from "../app/content/materialy";
 import { colors } from "../design/tokens";
+import { C } from "../supabase/functions/_shared/barvy";
 
 const dir = new URL("../public/materialy/", import.meta.url);
 
@@ -12,9 +13,9 @@ describe("soubory ke stažení", () => {
     expect(existsSync(new URL(file.replace(".pdf", ".webp"), dir))).toBe(true);
   });
 
-  it("tisk používá stejné barvy jako web", () => {
-    const css = readFileSync(new URL("../tisk/styl.css", import.meta.url), "utf8");
-    for (const [name, value] of Object.entries(colors))
-      expect(css.toUpperCase()).toContain(`--${name}: ${value};`.toUpperCase());
+  it("logo a e-maily mají barvy aktivní varianty", () => {
+    const logo = readFileSync(new URL("../public/brand/i4f-tmava.svg", import.meta.url), "utf8");
+    expect(logo).toContain(colors.spark);
+    expect(colors).toMatchObject(C);
   });
 });

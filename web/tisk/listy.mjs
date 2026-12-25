@@ -12,7 +12,7 @@ const blank = (w = "38mm") =>
   `<span style="display:inline-block;width:${w};border-bottom:0.25mm solid">&nbsp;</span>`;
 const lines = (n) => Array(n).fill('<div class="line"></div>').join("");
 const head = (n, title, time) => `
-  <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;border-bottom:0.5mm solid var(--green);padding-bottom:4mm;margin-bottom:6mm">
+  <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;border-bottom:0.5mm solid var(--brand);padding-bottom:4mm;margin-bottom:6mm">
     <div><h1 style="font-size:27pt">${title}</h1></div>
     <p class="right" style="white-space:nowrap"><b class="tight" style="font-size:15pt">List ${n}</b><br>${time}</p>
   </header>`;
@@ -90,7 +90,7 @@ export default () => `
     ${["Nájem a energie", "Jídlo, doprava, mobil", "Zábava a oblečení", "Rezerva", "Něco většího"]
       .map(
         (l, i) =>
-          `<div class="box" style="height:52mm;position:relative;padding:21mm 2.5mm 0"><svg viewBox="0 0 100 45" preserveAspectRatio="none" style="position:absolute;inset:0 0 auto;width:100%;height:18mm"><path d="M0 0L50 43L100 0" fill="#F2F5F1" stroke="#55645C" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><b>${l}</b><p style="position:absolute;left:2.5mm;right:2.5mm;bottom:3mm;border-top:0.25mm solid;text-align:right">${i ? "" : "9 000 "}Kč</p></div>`,
+          `<div class="box" style="height:52mm;position:relative;padding:21mm 2.5mm 0"><svg viewBox="0 0 100 45" preserveAspectRatio="none" style="position:absolute;inset:0 0 auto;width:100%;height:18mm"><path d="M0 0L50 43L100 0" fill="var(--mist)" stroke="var(--muted)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><b>${l}</b><p style="position:absolute;left:2.5mm;right:2.5mm;bottom:3mm;border-top:0.25mm solid;text-align:right">${i ? "" : "9 000 "}Kč</p></div>`,
       )
       .join("")}
   </div>

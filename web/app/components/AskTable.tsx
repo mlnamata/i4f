@@ -41,7 +41,7 @@ export function AskTable() {
           aria-pressed={i === active}
           onClick={() => setActive(i)}
           style={{ left: `${x}%`, top: `${y}%` }}
-          className="absolute h-[16%] w-[16%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-muted bg-paper text-xl font-semibold text-ink transition-colors duration-150 hover:bg-mist aria-pressed:border-yellow aria-pressed:bg-yellow"
+          className="absolute h-[16%] w-[16%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-muted bg-paper text-xl font-semibold text-ink transition-colors duration-150 hover:bg-mist aria-pressed:border-accent aria-pressed:bg-accent"
         >
           ?
         </button>

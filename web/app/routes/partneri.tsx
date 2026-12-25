@@ -134,7 +134,7 @@ export default function Partners() {
         <ul className="bars">
           {RULES.map((r) => (
             <li key={r.text} className="flex items-baseline gap-5 py-4 text-lg leading-snug">
-              <span className={`w-10 shrink-0 font-semibold ${r.ok ? "text-green" : "text-error"}`}>
+              <span className={`w-10 shrink-0 font-semibold ${r.ok ? "text-reserve" : "text-error"}`}>
                 {r.ok ? "Ano" : "Ne"}
               </span>
               {r.text}

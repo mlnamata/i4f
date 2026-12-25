@@ -26,7 +26,7 @@ export default function Maintenance() {
           aria-hidden
           className="mx-auto w-full max-w-sm rounded-t-[2rem] bg-ink p-6 pb-0 text-paper sm:p-8 sm:pb-0"
         >
-          <div className="rounded-lg bg-green p-6">
+          <div className="rounded-lg bg-brand p-6 text-onbrand">
             <p className="tight text-4xl leading-none">Omlouváme se</p>
             <p className="mt-3 text-lg">Kartu máš pořád v ruce. Všechno je v pořádku.</p>
           </div>

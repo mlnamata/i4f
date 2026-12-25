@@ -19,7 +19,7 @@ for (const [size, path] of [
 ]) {
   await page.setViewportSize({ width: size, height: size });
   await page.setContent(
-    `<style>*{margin:0}body{background:${colors.yellow}}svg{display:block;width:100vw}</style>${icon}`,
+    `<style>*{margin:0}body{background:${colors.spark}}svg{display:block;width:100vw}</style>${icon}`,
   );
   await page.screenshot({ path: root + path });
 }

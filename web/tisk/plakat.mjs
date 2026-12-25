@@ -7,9 +7,9 @@ const pay = netPay(32_000, { signed: true });
 const PARTS = [
   ["ink", "Nájem a energie", 9_000],
   ["mist", "Jídlo, doprava, mobil", 8_000],
-  ["pink", "Zábava a oblečení", 3_500],
-  ["green", "Rezerva", 4_000],
-  ["orange", "Něco většího", pay.net - 24_500],
+  ["fun", "Zábava a oblečení", 3_500],
+  ["reserve", "Rezerva", 4_000],
+  ["invest", "Něco většího", pay.net - 24_500],
   ["muted-band", "Pojištění a daň", pay.gross - pay.net],
 ];
 export const size = ["297mm", "420mm"];
@@ -23,7 +23,7 @@ export default ({ logo }) => `
       ${PARTS.map(([tone, label, value]) => `<div class="${tone}" style="flex:${value} 0 0;min-height:0;display:flex;justify-content:space-between;align-items:center;padding:0 7mm"><span class="tight" style="font-size:${value > 3_000 ? 27 : 19}pt">${label}</span><span class="tight" style="font-size:${value > 3_000 ? 40 : 25}pt">${kc(value)}</span></div>`).join("")}
     </div>
     <div style="display:flex;flex-direction:column;font-size:18pt;line-height:1.35">
-      <div style="flex:${pay.net} 0 0;border-left:1mm solid var(--green);padding-left:6mm;display:flex;flex-direction:column;justify-content:center"><p>Na účet přijde</p><p class="tight" style="font-size:47pt;line-height:1.05">${kc(pay.net)}</p><p style="margin-top:6mm">Rezerva má pokrýt tři měsíce nájmu a jídla. Se 4 000 Kč měsíčně ji máš za 13 měsíců.</p></div>
+      <div style="flex:${pay.net} 0 0;border-left:1mm solid var(--brand);padding-left:6mm;display:flex;flex-direction:column;justify-content:center"><p>Na účet přijde</p><p class="tight" style="font-size:47pt;line-height:1.05">${kc(pay.net)}</p><p style="margin-top:6mm">Rezerva má pokrýt tři měsíce nájmu a jídla. Se 4 000 Kč měsíčně ji máš za 13 měsíců.</p></div>
       <div style="flex:${pay.gross - pay.net} 0 0;border-left:1mm dashed var(--muted);padding-left:6mm;display:flex;flex-direction:column;justify-content:center"><p>Tohle na účtu nikdy neuvidíš. Jde na zdravotní, důchod, nemocenskou a daň.</p></div>
     </div>
   </div>

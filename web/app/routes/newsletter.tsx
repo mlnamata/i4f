@@ -102,7 +102,7 @@ export default function NewsletterAction() {
             </p>
           </Receipt>
           {state === "done" && (
-            <p className="stamp absolute left-1/2 top-1/3 -translate-x-1/2 bg-paper text-green">
+            <p className="stamp absolute left-1/2 top-1/3 -translate-x-1/2 bg-paper text-reserve">
               {text.stamp}
             </p>
           )}

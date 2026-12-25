@@ -28,7 +28,7 @@ export function Desk({ row = false }: { row?: boolean }) {
           <li key={l.slug} className={item}>
             <Link
               to={`/nauc-se/${l.slug}`}
-              className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-paper transition-colors duration-150 hover:border-green"
+              className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-paper transition-colors duration-150 hover:border-brandtext"
             >
               <span aria-hidden className="relative block h-[17rem] overflow-hidden bg-border/40 px-6 pt-6">
                 <Cover slug={l.slug} />
@@ -38,14 +38,14 @@ export function Desk({ row = false }: { row?: boolean }) {
                 <span className="mt-1.5 block leading-snug text-muted">{l.question}</span>
                 <span className="small mt-auto flex min-h-8 items-end justify-between gap-3 pt-3">
                   {plural(l.minutes, "minuta", "minuty", "minut")}
-                  {done.includes(l.slug) && <span className="stamp text-green">Hotovo</span>}
+                  {done.includes(l.slug) && <span className="stamp text-reserve">Hotovo</span>}
                 </span>
               </span>
             </Link>
           </li>
         ))}
         <li className={item}>
-          <PlayLink className="on-green group flex h-full min-h-56 flex-col justify-between rounded-xl bg-green p-6 text-paper">
+          <PlayLink className="on-brand group flex h-full min-h-56 flex-col justify-between rounded-xl bg-brand p-6 text-onbrand">
             <span>
               <span className="h3 tight block underline-offset-4 group-hover:underline">
                 Hra Prvních 10 let

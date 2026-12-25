@@ -16,11 +16,11 @@ const TURN = [
 ];
 
 const TONE_OF: Record<string, string> = {
-  rezerva: "on-green bg-green text-paper",
-  investice: "bg-orange",
+  rezerva: "on-dark bg-reserve text-paper",
+  investice: "bg-invest",
   jmeni: "bg-border",
   dluhy: "on-dark bg-ink text-paper",
-  spokojenost: "bg-pink",
+  spokojenost: "bg-fun",
 };
 // Váhy se berou z pravidel hry, aby se s nimi web nikdy nerozešel.
 const SCORE = scoreStandard(newGame({ seed: 1, career: "prace", housing: "rodice" })).parts;
@@ -69,7 +69,7 @@ export default function Game() {
         </ol>
       </section>
 
-      <section className="on-green bg-green text-paper">
+      <section className="on-brand bg-brand text-onbrand">
         <div className="wrap sec grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <div>
             <h2 className="h2">Zkus si jeden rok hned tady</h2>

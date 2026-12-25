@@ -19,7 +19,7 @@ interface Props {
 }
 
 const TONE = {
-  good: { className: "on-green bg-green text-paper", label: "Vyšlo to" },
+  good: { className: "on-dark bg-reserve text-paper", label: "Vyšlo to" },
   bad: { className: "on-dark bg-error text-paper", label: "Tohle něco stálo" },
   neutral: { className: "on-dark bg-ink text-paper", label: "Co se stalo" },
 };

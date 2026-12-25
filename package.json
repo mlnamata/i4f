@@ -17,6 +17,7 @@
     "typecheck": "npm run typecheck --workspaces",
     "test": "npm run test --workspaces",
     "build": "npm run build -w web",
+    "barvy": "npm run barvy -w web --",
     "sync:engine": "node web/scripts/sync-engine.mjs",
     "check": "npm run sync:engine -- --check && npm run lint && npm run typecheck && npm test && npm run build"
   },

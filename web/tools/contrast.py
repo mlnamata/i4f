@@ -1,47 +1,43 @@
-"""Výpočet kontrastu barev I4F podle WCAG 2.x.
+"""Výpočet kontrastu barev I4F podle WCAG 2.x pro všechny varianty z design/barvy.json.
 
-Použití:  python3 web/tools/contrast.py
-Při změně palety uprav slovník COLORS a páry v PAIRS.
+Použití:  python3 web/tools/contrast.py [varianta]
+Bez názvu vypíše aktivní variantu celou, u ostatních jen nejhorší dvojici a chyby.
 """
 
-COLORS = {
-    "green": "#0B4F3C",
-    "yellow": "#FFD84D",
-    "orange": "#EE8A3C",
-    "pink": "#EFB4C6",
-    "ink": "#14221C",
-    "paper": "#FFFFFF",
-    "mist": "#F2F5F1",
-    "muted": "#55645C",
-    "border": "#CBD5CD",
-    "error": "#B3261E",
-}
+import json
+import sys
+from pathlib import Path
+
+PALETTES = json.loads((Path(__file__).resolve().parents[1] / "design/barvy.json").read_text("utf8"))
 
 # (text, pozadí)
 PAIRS = [
     ("ink", "paper"),
     ("ink", "mist"),
-    ("ink", "yellow"),
-    ("ink", "orange"),
-    ("ink", "pink"),
     ("ink", "border"),
+    ("ink", "mark"),
+    ("ink", "accent"),
+    ("ink", "spark"),
+    ("ink", "invest"),
+    ("ink", "fun"),
     ("muted", "paper"),
     ("muted", "mist"),
+    ("onbrand", "brand"),
+    ("figure", "brand"),
+    ("onbutton", "button"),
+    ("brandtext", "paper"),
+    ("brandtext", "mist"),
     ("paper", "ink"),
-    ("yellow", "ink"),
-    ("pink", "ink"),
-    ("paper", "green"),
-    ("yellow", "green"),
-    ("green", "paper"),
-    ("green", "mist"),
+    ("border", "ink"),
+    ("spark", "ink"),
+    ("fun", "ink"),
+    ("paper", "reserve"),
+    ("reserve", "paper"),
+    ("reserve", "mist"),
+    ("paper", "error"),
     ("error", "paper"),
     ("error", "mist"),
-    ("error", "yellow"),
-    ("paper", "error"),
 ]
-
-# Dvojice, které se na text použít nesmějí. Kdyby prošly, je seznam zastaralý.
-FORBIDDEN = [("ink", "green"), ("orange", "green"), ("pink", "green"), ("muted", "border")]
 
 
 def _channel(c: float) -> float:
@@ -65,20 +61,23 @@ def grade(ratio: float) -> str:
         return "AAA"
     if ratio >= 4.5:
         return "AA"
-    if ratio >= 3:
-        return "AA velký text"
     return "NESPLŇUJE"
 
 
 if __name__ == "__main__":
+    shown = sys.argv[1] if len(sys.argv) > 1 else PALETTES["aktivni"]
+    if shown not in PALETTES["varianty"]:
+        raise SystemExit(f"Neznámá varianta {shown}. Na výběr: {', '.join(PALETTES['varianty'])}")
     failed = []
-    for fg, bg in PAIRS:
-        r = contrast(COLORS[fg], COLORS[bg])
-        if r < 4.5:
-            failed.append(f"{fg} na {bg}")
-        print(f"{fg:>14} na {bg:<14} {r:5.2f} : 1  {grade(r)}")
-    print("\nZakázané na text:")
-    for fg, bg in FORBIDDEN:
-        print(f"{fg:>14} na {bg:<14} {contrast(COLORS[fg], COLORS[bg]):5.2f} : 1")
+    for name, colors in PALETTES["varianty"].items():
+        rows = [(contrast(colors[fg], colors[bg]), fg, bg) for fg, bg in PAIRS]
+        failed += [f"{name}: {fg} na {bg} {r:.2f}" for r, fg, bg in rows if r < 4.5]
+        if name == shown:
+            print(f"{name} ({colors['nazev']})")
+            for r, fg, bg in rows:
+                print(f"{fg:>12} na {bg:<10} {r:5.2f} : 1  {grade(r)}")
+        else:
+            r, fg, bg = min(rows)
+            print(f"{name}: nejnižší kontrast {r:.2f} : 1 ({fg} na {bg})")
     if failed:
         raise SystemExit("Pod 4,5 : 1 – " + ", ".join(failed))

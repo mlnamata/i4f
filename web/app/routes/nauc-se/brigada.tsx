@@ -135,7 +135,9 @@ function Contract() {
               <mark>{c.text}</mark>
             </button>
             {open === c.id && (
-              <p className={`mt-2 border-l-2 py-2 pl-4 text-base ${c.ok ? "border-green" : "border-error"}`}>
+              <p
+                className={`mt-2 border-l-2 py-2 pl-4 text-base ${c.ok ? "border-reserve" : "border-error"}`}
+              >
                 {c.why}
               </p>
             )}

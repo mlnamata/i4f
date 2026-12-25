@@ -73,7 +73,7 @@ export default function ScamLesson() {
           <ol className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {FIRST_AID.map((s, i) => (
               <li key={s.title}>
-                <p className="tight text-4xl leading-none text-yellow">{i + 1}</p>
+                <p className="tight text-4xl leading-none text-spark">{i + 1}</p>
                 <h3 className="mt-2 text-2xl">{s.title}</h3>
                 <p className="mt-2">{s.text}</p>
               </li>
@@ -220,7 +220,7 @@ function Inbox() {
             </button>
             <button
               type="button"
-              className="btn flex-1 bg-green text-paper hover:bg-ink"
+              className="btn flex-1 bg-reserve text-paper hover:bg-ink"
               onClick={() => setAnswers([...answers, false])}
             >
               V pořádku
@@ -228,7 +228,7 @@ function Inbox() {
           </div>
         ) : (
           <div>
-            <p className={`stamp ${m.scam ? "text-error" : "text-green"}`}>
+            <p className={`stamp ${m.scam ? "text-error" : "text-reserve"}`}>
               {m.scam ? "Podvod" : "V pořádku"}
             </p>
             <button type="button" className="btn btn-main mt-8 w-full sm:w-auto" onClick={() => setI(i + 1)}>

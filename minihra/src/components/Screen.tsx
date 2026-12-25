@@ -48,7 +48,7 @@ export function Progress({ now, total, label }: { now: number; total: number; la
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
-          className={`h-1.5 flex-1 rounded-full ${i < now - 1 ? "bg-paper" : i === now - 1 ? "bg-yellow" : "bg-muted"}`}
+          className={`h-1.5 flex-1 rounded-full ${i < now - 1 ? "bg-paper" : i === now - 1 ? "bg-spark" : "bg-muted"}`}
         />
       ))}
     </div>

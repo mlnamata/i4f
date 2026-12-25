@@ -134,7 +134,7 @@ function ShortLoan() {
       </div>
       <div className="flex h-72 items-end gap-3 border-b border-border md:h-80 md:gap-6">
         {[
-          { label: "Úvěr v bance", value: 0.1, h: 0.7, tone: "bg-green", text: "kolem 10 %" },
+          { label: "Úvěr v bance", value: 0.1, h: 0.7, tone: "bg-reserve", text: "kolem 10 %" },
           { label: "Kreditka", value: 0.25, h: 1.7, tone: "bg-ink", text: "kolem 25 %" },
           { label: "Tahle půjčka", value: rate, h: height, tone: "bg-error", text: rpsnText(rate) },
         ].map((b) => (

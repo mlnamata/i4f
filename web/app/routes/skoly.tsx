@@ -115,7 +115,7 @@ export default function Schools() {
         </dl>
       </section>
 
-      <section className="on-green bg-green text-paper">
+      <section className="on-brand bg-brand text-onbrand">
         <div className="wrap sec grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
           <h2 className="h2">Nechcete čekat? Odučte ji sami.</h2>
           <div>

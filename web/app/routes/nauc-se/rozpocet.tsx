@@ -74,9 +74,9 @@ const TOTAL = 26;
 const ENVELOPES = [
   { key: "najem", label: "Nájem a energie", min: 9, fixed: true, tone: "bg-ink text-paper on-dark" },
   { key: "jidlo", label: "Jídlo, doprava, mobil", min: 6, tone: "bg-ink text-paper on-dark" },
-  { key: "zabava", label: "Zábava a oblečení", min: 0, tone: "bg-pink text-ink" },
-  { key: "rezerva", label: "Rezerva", min: 0, tone: "on-green bg-green text-paper" },
-  { key: "cil", label: "Něco většího", min: 0, tone: "bg-orange text-ink" },
+  { key: "zabava", label: "Zábava a oblečení", min: 0, tone: "bg-fun text-ink" },
+  { key: "rezerva", label: "Rezerva", min: 0, tone: "on-dark bg-reserve text-paper" },
+  { key: "cil", label: "Něco většího", min: 0, tone: "bg-invest text-ink" },
 ] as const;
 type Key = (typeof ENVELOPES)[number]["key"];
 const START: Record<Key, number> = { najem: 9, jidlo: 6, zabava: 0, rezerva: 0, cil: 0 };
@@ -111,7 +111,7 @@ function Envelopes() {
               className="my-3 flex min-h-4 flex-wrap content-start gap-1 lg:my-4 lg:min-h-[4.25rem]"
             >
               {Array.from({ length: money[e.key] }, (_, i) => (
-                <span key={i} className="h-4 w-4 rounded-full bg-yellow ring-1 ring-inset ring-ink/40" />
+                <span key={i} className="h-4 w-4 rounded-full bg-spark ring-1 ring-inset ring-ink/40" />
               ))}
             </span>
             {"fixed" in e ? (
@@ -152,7 +152,7 @@ function Round(props: { label: string; disabled: boolean; onClick: () => void; c
       aria-label={props.label}
       disabled={props.disabled}
       onClick={props.onClick}
-      className="h-11 w-11 rounded-full border border-current text-2xl font-bold leading-none hover:bg-yellow hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+      className="h-11 w-11 rounded-full border border-current text-2xl font-bold leading-none hover:bg-mark hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
     >
       {props.children}
     </button>

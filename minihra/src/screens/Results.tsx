@@ -48,8 +48,8 @@ export function Results({ log, onAgain }: Props) {
     >
       <Step title={result.rating}>
         {/* Žlutý pruh přes celou šířku obrazovky, i když je obsah užší. */}
-        <p className="on-green mt-6 flex items-end gap-5 rounded-xl bg-green p-6 text-paper sm:p-8">
-          <span className="tight tnum text-[6.5rem] leading-[0.8] text-yellow sm:text-[8.5rem]">
+        <p className="on-brand mt-6 flex items-end gap-5 rounded-xl bg-brand p-6 text-onbrand sm:p-8">
+          <span className="tight tnum text-[6.5rem] leading-[0.8] text-figure sm:text-[8.5rem]">
             {result.score}
           </span>
           <span className="max-w-40 pb-0.5 text-lg leading-tight">ze 100 bodů finančního zdraví</span>
@@ -148,7 +148,7 @@ function Parts({ result }: { result: GameResult }) {
               className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-border"
               style={{ width: `${p.max * 2}%` }}
             >
-              <div className="h-full bg-green" style={{ width: `${(p.points / p.max) * 100}%` }} />
+              <div className="h-full bg-brand" style={{ width: `${(p.points / p.max) * 100}%` }} />
             </div>
           </li>
         ))}
@@ -164,7 +164,7 @@ function InsightRow({ insight }: { insight: Insight }) {
     <li className="border-b border-border py-4">
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="text-lg">{insight.title}</h3>
-        <span className={`tnum whitespace-nowrap tight text-xl ${gain ? "text-green" : "text-error"}`}>
+        <span className={`tnum whitespace-nowrap tight text-xl ${gain ? "text-reserve" : "text-error"}`}>
           {gain ? "+" : ""}
           {kc(insight.impact)}
         </span>

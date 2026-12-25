@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import "./app.css";
+import { colors } from "../design/tokens";
 import csFont from "../design/fonts/archivo-cestina.woff2?url";
 import baseFont from "../design/fonts/archivo-zaklad.woff2?url";
 import { Footer } from "./components/Footer";
@@ -32,7 +33,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <meta httpEquiv="Content-Security-Policy" content="__CSP__" suppressHydrationWarning />
         )}
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#0B4F3C" />
+        <meta name="theme-color" content={colors.brand} />
         <Meta />
         <Links />
       </head>
@@ -50,7 +51,7 @@ export default function App() {
     <>
       <a
         href="#obsah"
-        className="btn absolute left-4 top-2 z-30 -translate-y-24 bg-yellow text-ink focus:translate-y-0"
+        className="btn absolute left-4 top-2 z-30 -translate-y-24 bg-spark text-ink focus:translate-y-0"
       >
         Přeskočit na obsah
       </a>

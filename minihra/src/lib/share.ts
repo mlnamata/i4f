@@ -8,54 +8,46 @@ async function drawCard(result: GameResult, mode: "standard" | "junior"): Promis
   canvas.width = 1080;
   canvas.height = 1350;
   const c = canvas.getContext("2d")!;
-  const { ink, green, yellow, paper } = colors;
-  const font = (px: number, weight: 400 | 900) => {
-    c.font = `${weight === 900 ? "900 extra-condensed" : "400"} ${px}px Archivo, Arial, sans-serif`;
+  const { ink, paper, brand, onbrand, accent, figure } = colors;
+  const text = (value: string, x: number, y: number, px: number, bold = false, maxWidth?: number) => {
+    c.font = `${bold ? "700 semi-condensed" : "400"} ${px}px Archivo, Arial, sans-serif`;
+    c.fillText(value, x, y, maxWidth);
+  };
+  const box = (x: number, y: number, w: number, h: number, r: number, fill: string) => {
+    c.fillStyle = fill;
+    c.beginPath();
+    c.roundRect(x, y, w, h, r);
+    c.fill();
   };
 
-  c.fillStyle = green;
+  c.fillStyle = brand;
   c.fillRect(0, 0, 1080, 1350);
 
   // Logo: čtyřka v bankovce
-  c.fillStyle = paper;
-  font(104, 900);
-  c.fillText("I", 72, 156);
-  c.fillText("F", 166, 156);
-  c.fillStyle = yellow;
-  c.fillRect(104, 70, 56, 100);
+  c.fillStyle = onbrand;
+  c.font = "900 extra-condensed 104px Archivo, Arial, sans-serif";
+  c.fillText("I", 80, 160);
+  c.fillText("F", 178, 160);
+  box(112, 74, 58, 100, 8, accent);
   c.fillStyle = ink;
   c.textAlign = "center";
-  c.fillText("4", 132, 156);
+  c.fillText("4", 141, 160);
   c.textAlign = "left";
 
-  // Účtenka se skóre
-  c.fillStyle = paper;
-  c.beginPath();
-  c.moveTo(72, 230);
-  c.lineTo(1008, 230);
-  c.lineTo(1008, 1130);
-  for (let x = 1008, up = true; x > 72; x -= 26, up = !up) c.lineTo(x - 26, up ? 1156 : 1130);
-  c.closePath();
-  c.fill();
+  c.fillStyle = onbrand;
+  text(mode === "junior" ? "Prvních 10 let, režim Junior" : "Prvních 10 let", 80, 330, 52);
+  c.fillStyle = figure;
+  text(String(result.score), 66, 740, 500, true);
+  c.fillStyle = onbrand;
+  text("bodů finančního zdraví ze 100", 80, 830, 48);
 
+  box(80, 910, 920, 150, 20, paper);
   c.fillStyle = ink;
-  font(44, 400);
-  c.fillText(mode === "junior" ? "Prvních 10 let, režim Junior" : "Prvních 10 let", 128, 320);
-  c.fillStyle = yellow;
-  c.fillRect(112, 380, 856, 440);
-  c.fillStyle = ink;
-  font(560, 900);
-  c.fillText(String(result.score), 128, 788);
-  font(104, 900);
-  c.fillText(result.rating.toLocaleUpperCase("cs"), 128, 950, 824);
-  font(40, 400);
-  c.fillText("bodů finančního zdraví ze 100", 128, 1030);
+  text(result.rating, 124, 1006, 66, true, 832);
 
-  c.fillStyle = paper;
-  font(64, 900);
-  c.fillText("DÁŠ VÍC?", 72, 1250);
-  font(30, 400);
-  c.fillText("Fiktivní hra, nejde o investiční doporučení.", 72, 1306);
+  c.fillStyle = onbrand;
+  text("Dáš víc?", 80, 1200, 76, true);
+  text("Fiktivní hra, nejde o investiční doporučení.", 80, 1262, 32);
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Obrázek se nevytvořil"))), "image/png"),

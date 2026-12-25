@@ -47,7 +47,7 @@ const COVERS: Record<LessonSlug, ReactNode> = {
         <span className="relative flex-1 border-t border-border pt-1">
           <svg
             viewBox="0 0 100 40"
-            className="absolute -top-9 left-0 h-10 w-full max-w-24 fill-none stroke-green"
+            className="absolute -top-9 left-0 h-10 w-full max-w-24 fill-none stroke-brandtext"
           >
             <path
               strokeWidth="3"
@@ -65,9 +65,9 @@ const COVERS: Record<LessonSlug, ReactNode> = {
       {[
         ["Nájem", "9 000", "bg-ink text-paper"],
         ["Jídlo a doprava", "8 000", "bg-ink text-paper"],
-        ["Zábava", "3 500", "bg-pink"],
-        ["Rezerva", "4 000", "bg-green text-paper"],
-        ["Kolo", "1 500", "bg-orange"],
+        ["Zábava", "3 500", "bg-fun"],
+        ["Rezerva", "4 000", "bg-reserve text-paper"],
+        ["Kolo", "1 500", "bg-invest"],
       ].map(([label, value, tone]) => (
         <div key={label} className={`tnum flex justify-between px-4 py-2.5 ${tone}`}>
           <span className="font-bold">{label}</span>
@@ -80,18 +80,18 @@ const COVERS: Record<LessonSlug, ReactNode> = {
     <div className="rounded-xl bg-error p-4 text-paper">
       <p className="tight text-4xl leading-[0.95]">Peníze do 10 minut</p>
       <p className="mt-2 text-lg font-bold">5 000 Kč ihned na účet</p>
-      <p className="mt-6 inline-block rounded bg-yellow px-2 py-1 text-ink">
+      <p className="mt-6 inline-block rounded bg-paper px-2 py-1 text-ink">
         RPSN <strong className="tight text-2xl">1 410 %</strong>
       </p>
     </div>
   ),
   sporeni: (
-    <div className="rounded-xl bg-green p-4 text-paper">
+    <div className="rounded-xl bg-brand p-4 text-onbrand">
       <p className="text-lg font-bold leading-tight">Spořicí účet s úrokem až</p>
-      <p className="tight text-[5.5rem] leading-[0.9] text-yellow">
+      <p className="tight text-[5.5rem] leading-[0.9] text-figure">
         5 %<sup className="text-5xl">*</sup>
       </p>
-      <p className="mt-3 border-t border-paper/40 pt-2 leading-tight">
+      <p className="mt-3 border-t border-onbrand/40 pt-2 leading-tight">
         * první tři měsíce, do 50 000 Kč, při pěti platbách kartou
       </p>
     </div>
@@ -102,7 +102,7 @@ const COVERS: Record<LessonSlug, ReactNode> = {
         <path d="M0 128H220" className="stroke-border" strokeWidth="2" />
         <path
           d="M2 116 24 108 40 112 62 88 80 92 98 62 116 104 134 92 152 70 172 58 190 30 218 10"
-          className="fill-none stroke-orange"
+          className="fill-none stroke-invest"
           strokeWidth="6"
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -121,7 +121,7 @@ const COVERS: Record<LessonSlug, ReactNode> = {
       <p className="rounded-xl rounded-bl-none bg-paper px-3 py-2 leading-snug">
         Mami, mám nové číslo, pošli mi prosím 8 000
       </p>
-      <p className="ml-10 rounded-xl rounded-br-none bg-yellow px-3 py-2 leading-snug">
+      <p className="ml-10 rounded-xl rounded-br-none bg-spark px-3 py-2 leading-snug">
         Jak se jmenoval náš pes?
       </p>
     </div>

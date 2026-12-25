@@ -169,8 +169,8 @@ function Growth() {
       </div>
       <figure>
         <svg viewBox="0 0 400 204" className="block w-full" aria-hidden>
-          <path d={`${line(cheap)}L400,200L0,200Z`} className="fill-orange" />
-          <path d={`${line(dear)}L400,200L0,200Z`} className="fill-pink" />
+          <path d={`${line(cheap)}L400,200L0,200Z`} className="fill-invest" />
+          <path d={`${line(dear)}L400,200L0,200Z`} className="fill-fun" />
           <path d={`M0,200L400,${200 - (paid / end) * 185}L400,200Z`} className="fill-ink" />
           <path d="M0 202H400" className="stroke-ink" strokeWidth="4" />
         </svg>
@@ -178,8 +178,8 @@ function Growth() {
           <dl className="tnum mt-4 grid gap-x-6 gap-y-2 text-lg sm:grid-cols-3">
             {[
               ["bg-ink", "Vložíš", paid],
-              ["bg-pink", `S poplatkem ${percent(fee / 100)}`, dear.at(-1)!],
-              ["bg-orange", "S poplatkem 0,2 %", end],
+              ["bg-fun", `S poplatkem ${percent(fee / 100)}`, dear.at(-1)!],
+              ["bg-invest", "S poplatkem 0,2 %", end],
             ].map(([tone, label, value]) => (
               <div key={label}>
                 <dt className="small flex items-center gap-2">
@@ -225,11 +225,11 @@ function Crash() {
       <div className="on-dark self-start rounded-2xl bg-ink p-6 text-paper">
         <p>Akciový fond</p>
         <p className="tight tnum text-5xl leading-none">{kc(47_000)}</p>
-        <p className="tnum mt-1 text-xl font-bold text-pink">−23 000 Kč, −33 %</p>
+        <p className="tnum mt-1 text-xl font-bold text-fun">−23 000 Kč, −33 %</p>
         <svg viewBox="0 0 300 120" aria-hidden className="mt-6 block w-full">
           <path
             d="M0 86 30 78 60 80 90 62 120 56 150 40 180 34 205 18 216 40 228 36 240 72 252 66 264 98 276 92 300 108"
-            className="fill-none stroke-pink"
+            className="fill-none stroke-fun"
             strokeWidth="5"
             strokeLinejoin="round"
           />

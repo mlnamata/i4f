@@ -10,10 +10,10 @@ export function ClassSeats() {
             {Array.from({ length: CLASS_SIZE }, (_, i) => (
               <span key={i} className="flex flex-col items-center">
                 <span
-                  className={`block aspect-square w-[46%] rounded-full ${i < s.seats ? "bg-green" : "bg-border"}`}
+                  className={`block aspect-square w-[46%] rounded-full ${i < s.seats ? "bg-brand" : "bg-border"}`}
                 />
                 <span
-                  className={`mt-0.5 block h-2.5 w-full rounded-sm md:h-3.5 ${i < s.seats ? "bg-green" : "bg-border"}`}
+                  className={`mt-0.5 block h-2.5 w-full rounded-sm md:h-3.5 ${i < s.seats ? "bg-brand" : "bg-border"}`}
                 />
               </span>
             ))}

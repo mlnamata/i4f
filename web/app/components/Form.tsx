@@ -127,7 +127,7 @@ export function Form({ form, fields, consent, submit, success, polite = false }:
         role="status"
         className="panel bg-paper p-6 text-ink outline-none md:p-10"
       >
-        <p className="stamp text-green md:text-4xl">Přijato</p>
+        <p className="stamp text-reserve md:text-4xl">Přijato</p>
         <p className="h3 tight mt-6 ">{success.title}</p>
         <ol className="mt-4 list-decimal space-y-2 pl-6 text-lg">
           {success.next.map((n) => (
@@ -196,7 +196,7 @@ export function Form({ form, fields, consent, submit, success, polite = false }:
               <div className="mt-1 flex flex-wrap gap-x-6">
                 {f.options!.map((o) => (
                   <label key={o.value} className="flex min-h-11 items-center gap-2">
-                    <input type="radio" name={f.name} value={o.value} className="h-5 w-5 accent-green" />
+                    <input type="radio" name={f.name} value={o.value} className="h-5 w-5 accent-brandtext" />
                     {o.label}
                   </label>
                 ))}
@@ -253,7 +253,7 @@ export function Form({ form, fields, consent, submit, success, polite = false }:
               name="consent"
               aria-invalid={Boolean(errors.consent)}
               aria-describedby={errors.consent ? `${id}-consent-error` : undefined}
-              className="mt-0.5 h-6 w-6 shrink-0 accent-green"
+              className="mt-0.5 h-6 w-6 shrink-0 accent-brandtext"
             />
             <span>{consent}</span>
           </label>

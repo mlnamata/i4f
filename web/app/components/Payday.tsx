@@ -22,7 +22,7 @@ export function Payday() {
       ))}
       <div className="flex items-baseline justify-between gap-6 py-3.5">
         <dt className="font-semibold">Zbývá ti</dt>
-        <dd className="tight whitespace-nowrap text-3xl leading-none text-green">{kc(FREE)}</dd>
+        <dd className="tight whitespace-nowrap text-3xl leading-none text-brandtext">{kc(FREE)}</dd>
       </div>
     </dl>
   );

@@ -20,7 +20,7 @@ export function OptionGroup<T extends string>({ legend, name, options, value, on
         {options.map((o) => (
           <label
             key={o.value}
-            className="flex min-h-14 cursor-pointer items-center gap-4 rounded-lg border bg-paper border-muted px-4 py-3 has-[:checked]:border-green has-[:checked]:bg-mist has-[:checked]:ring-1 has-[:checked]:ring-inset has-[:checked]:ring-green has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
+            className="flex min-h-14 cursor-pointer items-center gap-4 rounded-lg border bg-paper border-muted px-4 py-3 has-[:checked]:border-brandtext has-[:checked]:bg-mist has-[:checked]:ring-1 has-[:checked]:ring-inset has-[:checked]:ring-green has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
           >
             <input
               type="radio"
@@ -28,7 +28,7 @@ export function OptionGroup<T extends string>({ legend, name, options, value, on
               value={o.value}
               checked={o.value === value}
               onChange={() => onChange(o.value)}
-              className="h-5 w-5 shrink-0 accent-green"
+              className="h-5 w-5 shrink-0 accent-brandtext"
             />
             <span>
               <span className="block font-semibold">{o.label}</span>

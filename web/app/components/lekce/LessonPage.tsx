@@ -47,7 +47,7 @@ export function LessonPage({ slug, title, lead, children, quiz, today }: Props) 
 
       {children}
 
-      <section className="on-green bg-green text-paper">
+      <section className="on-brand bg-brand text-onbrand">
         <div className="wrap sec">
           <h2 className="h2 mb-10">Zkus si to bez nápovědy</h2>
           <Quiz questions={quiz} onDone={onDone} />
@@ -189,7 +189,7 @@ export function Check(props: {
         type="checkbox"
         checked={props.checked}
         onChange={(e) => props.onChange(e.target.checked)}
-        className="mt-0.5 h-6 w-6 shrink-0 accent-green"
+        className="mt-0.5 h-6 w-6 shrink-0 accent-brandtext"
       />
       <span>
         <span className="font-bold">{props.label}</span>
