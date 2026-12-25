@@ -35,7 +35,7 @@ const DOCS = [
     to: `${PUBLIC}eticky-kodex.pdf`,
     tone: "ink",
     onePage: true,
-    text: "11.6pt",
+    text: "14pt",
   },
   {
     from: "docs/02-partnersky-one-pager.md",
@@ -78,10 +78,12 @@ const logo = { tmava, svetla, naBarve, jednobarevna };
 // Obrázky předmětů z web/design/veci. Barva plochy k nim patří podle design/veci.ts.
 const veci = Object.fromEntries(
   await Promise.all(
-    (await readdir(`${root}web/design/veci`)).map(async (file) => [
-      file.replace(/(-1248)?\.webp$/, ""),
-      await asset(`web/design/veci/${file}`, "image/webp"),
-    ]),
+    (await readdir(`${root}web/design/veci`))
+      .filter((file) => file.endsWith("-1248.webp"))
+      .map(async (file) => [
+        file.replace("-1248.webp", ""),
+        await asset(`web/design/veci/${file}`, "image/webp"),
+      ]),
   ),
 );
 const foto = {
@@ -167,8 +169,10 @@ await Promise.all(
           const low = [...p.querySelectorAll("p,li,h1,h2,h3,div,span,img")].filter(
             (e) =>
               !e.closest(".foot, .note") &&
-              // Fotka přes celou výšku má končit na okraji
-              !(e.tagName === "IMG" && getComputedStyle(e).position === "absolute") &&
+              // Obrázky a barevné plochy mají končit na okraji, hlídá se text
+              (e.tagName === "IMG"
+                ? getComputedStyle(e).position !== "absolute" && getComputedStyle(e).objectFit !== "cover"
+                : [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) &&
               e.getBoundingClientRect().bottom > foot + 1,
           );
           return low.length ? [`strana ${i + 1}: ${low.at(-1).textContent.trim().slice(0, 40)}`] : [];
@@ -226,7 +230,7 @@ if (!only || "sablony".includes(only)) {
   const { default: posts } = await import("../tisk/site.mjs");
   await mkdir(`${root}docs/sablony`, { recursive: true });
   await Promise.all(
-    posts({ logo, foto, veci }).map(async (p) => {
+    posts({ logo, veci }).map(async (p) => {
       const page = await browser.newPage({ viewport: { width: p.width, height: p.height } });
       await page.setContent(html(p.file, "", `<body>${p.html}</body>`));
       await page.evaluate(() => document.fonts.ready);

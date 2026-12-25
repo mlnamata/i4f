@@ -223,11 +223,7 @@ function Allocate(props: {
               onChange={set("invest")}
             />
           </div>
-          <button
-            type="button"
-            className="btn btn-main mt-6 w-full sm:w-auto"
-            onClick={props.onConfirm}
-          >
+          <button type="button" className="btn btn-main mt-6 w-full sm:w-auto" onClick={props.onConfirm}>
             Rozdělit peníze
           </button>
         </Step>

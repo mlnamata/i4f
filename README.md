@@ -26,12 +26,12 @@ Hlavní cílovka: 3.–4. ročník SŠ a VŠ. Vstupní brána: 9. třídy ZŠ.
 | [`web/public/materialy/`](web/public/materialy) | veřejné materiály v PDF: průvodce první výplatou, pracovní listy, prezentace, plakát A3, příručky, etický kodex, design manuál |
 | [`web/01-brief-a-struktura-webu.md`](web/01-brief-a-struktura-webu.md) | cíle webu, mapa stránek, obsah sekcí, formuláře, fáze, co dodat |
 | [`web/02-texty-webu.md`](web/02-texty-webu.md) | texty všech stránek, vypsané z hotového webu |
-| [`web/03-design-brief.md`](web/03-design-brief.md) | vizuální identita: barvy, písmo, komponenty, logo a seznam, co nedělat |
+| [`web/03-design-brief.md`](web/03-design-brief.md) | vizuální identita: barvy, písmo, obrázky, komponenty a seznam, co nedělat |
 | [`web/04-technicka-specifikace.md`](web/04-technicka-specifikace.md) | stack, struktura projektu, formuláře, GDPR, SEO, výkon, bezpečnost, akceptační kritéria |
 | [`web/05-sablony.md`](web/05-sablony.md) | rešerše šablon pro web a Summit: licence, technologie, doporučení |
 | [`web/app/`](web/app) | hotový web: stránky, lekce, komponenty, texty |
 | [`web/tisk/`](web/tisk) | vysázené tiskoviny a šablony na sítě, z nich vzniká PDF |
-| [`web/design/`](web/design) | barvy (pět variant v `barvy.json`), písma a společné styly pro web i hru |
+| [`web/design/`](web/design) | barvy, písma, společné styly a obrázky předmětů (`veci/`) pro web, hru i tisk |
 | [`web/supabase/`](web/supabase) | databáze a serverové funkce: formuláře, newsletter, výsledky hry, liga |
 | [`web/tools/`](web/tools) | kontrast barev, logo, zmenšení písma |
 | [`minihra/01-game-design.md`](minihra/01-game-design.md) | herní návrh: pravidla, události, skóre, Junior režim, liga |

@@ -18,6 +18,14 @@ h3 {
   text-wrap: balance;
   break-after: avoid;
 }
+/* V úzkém řezu jsou mezery mezi slovy malé, na papíře by splývaly. */
+h1,
+h2,
+h3,
+.tight,
+.huge {
+  word-spacing: 0.07em;
+}
 /* Nadpisy mají stejný řez jako logo a jako na webu. */
 h1,
 h2,
@@ -220,7 +228,7 @@ ul {
   overflow: hidden;
 }
 .pas img {
-  align-self: stretch;
+  height: 100%;
   object-fit: cover;
   -webkit-mask: linear-gradient(to right, #0000, #000 14%);
   mask: linear-gradient(to right, #0000, #000 14%);
@@ -366,4 +374,9 @@ ul {
 .dense .md td,
 .dense .md th {
   padding: 0.8mm 2.5mm;
+}
+/* Text titulní strany leží nad snímkem */
+.cover > :not(.pic) {
+  position: relative;
+  z-index: 1;
 }

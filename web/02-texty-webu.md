@@ -16,22 +16,6 @@ Jsme studenti a učíme studenty zacházet s penězi dřív, než přijde první
 
 [Zahrát si hru]
 
-**Čistá výplata**
-
-+26 000 Kč
-
-**Nájem**
-
-−9 000 Kč
-
-**Jídlo, doprava a mobil**
-
-−8 000 Kč
-
-**Zbývá ti**
-
-9 000 Kč
-
 - Studuju Sedm lekcí a hra. Zdarma, bez registrace, na mobilu.
 - Učím Přijedeme s hotovou hodinou. Nebo si ji stáhněte a odučte sami.
 - Jsem z firmy Půjčte nám sál, čas lidí z vedení nebo peníze na první ročník.
@@ -48,16 +32,22 @@ Táhni za předěly mezi barvami. Počítáme podle pravidel naší hry, s vymy�
 
 Každý z nich tě může stát peníze, když ho neumíš přečíst. Projdi si je dřív nanečisto, jeden zabere asi šest minut.
 
+- Výplatní páska Proč máš ve smlouvě 32 tisíc a na účtu 26? 5 minut
+- Smlouva na brigádu Kdy tě jedna koruna navíc stojí 1 451 Kč? 6 minut
 - První měsíc ve vlastním Vyjdeš s 26 tisíci, i když se rozbije pračka? 6 minut
-- Hra Prvních 10 let Všech sedm lekcí najednou. Každý rok rozdělíš výplatu a pak se něco stane. Zahrát si hru
+- Půjčka do výplaty Kolik zaplatíš za půjčených pět tisíc? 6 minut
+- Spoření s hvězdičkou Co je napsané malým písmem pod úrokem 5 %? 5 minut
+- Investice na třicet let Co uděláš, když ti třetina peněz zmizí? 7 minut
+- Osm zpráv a tvoje peníze Poznáš podvod dřív, než klikneš? 6 minut
+- Prvních 10 let Hra, ve které použiješ všech sedm lekcí najednou. asi čtvrt hodiny
 
 ### Je ti osmnáct. Každý rok se něco stane.
 
-Tohle je jedna z dvanácti událostí ze hry Prvních 10 let. Rozhodni se a uvidíš, co by následovalo. Celá hra zabere asi čtvrt hodiny a na konci ti řekne, co tě stálo nejvíc.
+Hra Prvních 10 let má dvanáct událostí a jednu z nich si můžeš zkusit hned tady dole. Celá zabere asi čtvrt hodiny a na konci ti řekne, co tě stálo nejvíc.
 
 [Zahrát si celou hru]
 
-### Kamarád potřebuje ručitele
+#### Kamarád potřebuje ručitele
 
 Bere si úvěr 50 000 Kč a banka chce ručitele. „Je to jen podpis,“ říká.
 
@@ -129,20 +119,20 @@ Do té doby můžeš projít lekce a zahrát si hru, obojí funguje bez registra
 
 Výplatní páska, smlouva na brigádu, reklama na půjčku. Každá lekce je jeden doklad, který v příštích letech dostaneš do ruky. Vezmi si ho dřív nanečisto.
 
-### Lekce
+### Začni kteroukoli
 
+- Výplatní páska Proč máš ve smlouvě 32 tisíc a na účtu 26? 5 minut
+- Smlouva na brigádu Kdy tě jedna koruna navíc stojí 1 451 Kč? 6 minut
 - První měsíc ve vlastním Vyjdeš s 26 tisíci, i když se rozbije pračka? 6 minut
-- Hra Prvních 10 let Všech sedm lekcí najednou. Každý rok rozdělíš výplatu a pak se něco stane. Zahrát si hru
-
-### Vyzkoušej to ve hře
-
-Prvních 10 let života s výplatou za čtvrt hodiny. Nájem, dluhy, propad na burze i SMS od „banky“.
-
-[Zahrát si hru]
+- Půjčka do výplaty Kolik zaplatíš za půjčených pět tisíc? 6 minut
+- Spoření s hvězdičkou Co je napsané malým písmem pod úrokem 5 %? 5 minut
+- Investice na třicet let Co uděláš, když ti třetina peněz zmizí? 7 minut
+- Osm zpráv a tvoje peníze Poznáš podvod dřív, než klikneš? 6 minut
+- Prvních 10 let Hra, ve které použiješ všech sedm lekcí najednou. asi čtvrt hodiny
 
 ### Nerozumíš slovu?
 
-RPSN, jistina, fixace, prohlášení poplatníka. Ve slovníčku jsou vysvětlené jednou větou.
+### Chybí ti tu něco?
 
 ---
 
@@ -222,6 +212,12 @@ Najdi svou poslední výplatní pásku, nebo si půjč pásku od rodičů. Najdi
 
 Zákonná čísla platí pro rok 2027, zkontrolovali jsme je 23. 12. 2026. Lekce vysvětluje, jak věci fungují. Není to daňové ani investiční poradenství.
 
+### Smlouva na brigádu
+
+Kdy tě jedna koruna navíc stojí 1 451 Kč?
+
+[Další lekce]
+
 ---
 
 ## Než podepíšeš brigádu
@@ -231,6 +227,10 @@ Zákonná čísla platí pro rok 2027, zkontrolovali jsme je 23. 12. 2026. Lekce
 *Popis: Kdy se z dohody platí pojistné, co je prohlášení poplatníka a které věty ve smlouvě nepodepsat. S kalkulačkou pro rok 2027.*
 
 Většina brigád běží na dohodu o provedení práce, zkráceně DPP. Je to jeden list papíru a rozhoduje o tom, kolik ti přijde a co ti kdo může udělat.
+
+### Pět míst, kam se podívat
+
+Klikni ve smlouvě na zvýrazněný text. Dvě z těch vět jsou v pořádku a tři ne.
 
 Dohoda o provedení práce
 
@@ -245,10 +245,6 @@ Vymyšlená smlouva, podobné věty se v těch skutečných ale objevují.
 [Za rozbité zboží strhne firma 500 Kč.]
 
 [Výpovědní doba je 15 dní.]
-
-### Pět míst, kam se podívat
-
-Klikni ve smlouvě na zvýrazněný text. Dvě z těch vět jsou v pořádku a tři ne.
 
 ### Kolik ti z dohody přijde
 
@@ -323,6 +319,12 @@ Máš brigádu? Vyfoť si svoji dohodu a najdi v ní pět míst z téhle lekce. 
 - Zákoník práce, dohody konané mimo pracovní poměr
 
 Zákonná čísla platí pro rok 2027, zkontrolovali jsme je 23. 12. 2026. Lekce vysvětluje, jak věci fungují. Není to daňové ani investiční poradenství.
+
+### První měsíc ve vlastním
+
+Vyjdeš s 26 tisíci, i když se rozbije pračka?
+
+[Další lekce]
 
 ---
 
@@ -402,6 +404,12 @@ Otevři bankovní aplikaci a sečti, kolik jsi za poslední měsíc utratil nebo
 - Ministerstvo financí: standard finanční gramotnosti
 
 Zákonná čísla platí pro rok 2027, zkontrolovali jsme je 23. 12. 2026. Lekce vysvětluje, jak věci fungují. Není to daňové ani investiční poradenství.
+
+### Půjčka do výplaty
+
+Kolik zaplatíš za půjčených pět tisíc?
+
+[Další lekce]
 
 ---
 
@@ -494,6 +502,12 @@ Najdi reklamu na rychlou půjčku a zkus v ní najít RPSN. Musí tam být, čas
 
 Zákonná čísla platí pro rok 2027, zkontrolovali jsme je 23. 12. 2026. Lekce vysvětluje, jak věci fungují. Není to daňové ani investiční poradenství.
 
+### Spoření s hvězdičkou
+
+Co je napsané malým písmem pod úrokem 5 %?
+
+[Další lekce]
+
 ---
 
 ## Úrok 5 % s hvězdičkou
@@ -582,6 +596,12 @@ Najdi v aplikaci svojí banky, jaký úrok máš teď, po splnění podmínek i 
 - e15: srovnání spořicích účtů
 
 Zákonná čísla platí pro rok 2027, zkontrolovali jsme je 23. 12. 2026. Lekce vysvětluje, jak věci fungují. Není to daňové ani investiční poradenství.
+
+### Investice na třicet let
+
+Co uděláš, když ti třetina peněz zmizí?
+
+[Další lekce]
 
 ---
 
@@ -684,6 +704,12 @@ Ještě nic nekupuj. Napiš si tři věci: jak velkou rezervu máš, jestli něc
 
 Zákonná čísla platí pro rok 2027, zkontrolovali jsme je 23. 12. 2026. Lekce vysvětluje, jak věci fungují. Není to daňové ani investiční poradenství.
 
+### Osm zpráv a tvoje peníze
+
+Poznáš podvod dřív, než klikneš?
+
+[Další lekce]
+
 ---
 
 ## Osm zpráv a tvoje peníze
@@ -772,12 +798,6 @@ Když už se to stalo, přestaň peníze posílat, nic nemaž a jdi na policii.
 
 Ulož si do telefonu číslo na zablokování karty, najdeš ho na její zadní straně. V aplikaci si nastav nízký denní limit pro platby na internetu. A s rodinou si domluvte otázku, na kterou zná odpověď jen skutečný člověk.
 
-### Teď si to zahraj
-
-Ve hře Prvních 10 let použiješ všech sedm lekcí najednou. Každý rok rozdělíš výplatu a pak se něco stane.
-
-[Zahrát si hru]
-
 ### Odkud to víme
 
 - Policie ČR: pomoc v nouzi
@@ -786,6 +806,12 @@ Ve hře Prvních 10 let použiješ všech sedm lekcí najednou. Každý rok rozd
 - ČNB: podvodné investiční nabídky
 
 Zákonná čísla platí pro rok 2027, zkontrolovali jsme je 23. 12. 2026. Lekce vysvětluje, jak věci fungují. Není to daňové ani investiční poradenství.
+
+### Teď si to zahraj
+
+Ve hře Prvních 10 let použiješ všech sedm lekcí najednou. Každý rok rozdělíš výplatu a pak se něco stane.
+
+[Zahrát si hru]
 
 ---
 
@@ -935,21 +961,15 @@ Je ti osmnáct a přišla první výplata. Rozděl ji, přežij deset let událo
 
 #### 1. Rozdělíš výplatu
 
-Nájem a jídlo jsou dané. O zbytku rozhoduješ ty.
-
 #### 2. Něco se stane
 
-Rozbitý mobil, kamarád s půjčkou, SMS od banky, nabídka lepší práce.
-
 #### 3. Pohne se trh
-
-Úroky se připíšou, investice povyrostou, nebo spadnou.
 
 ### Zkus si jeden rok hned tady
 
 Čtyři z dvanácti událostí, které na tebe ve hře čekají. Na každou je víc odpovědí a ne vždycky je jedna správná.
 
-### Kamarád potřebuje ručitele
+#### Kamarád potřebuje ručitele
 
 Bere si úvěr 50 000 Kč a banka chce ručitele. „Je to jen podpis,“ říká.
 
@@ -958,6 +978,8 @@ Bere si úvěr 50 000 Kč a banka chce ručitele. „Je to jen podpis,“ řík�
 [Odmítnout spokojenost −5]
 
 ### Škudlit nestačí. Skóre má pět částí.
+
+Dohromady sto bodů. Kdo deset let žije o rohlíku, přijde o body za spokojenost. Kdo všechno utratí, o ty ostatní.
 
 Rezerva
 
@@ -979,21 +1001,13 @@ Spokojenost
 
 20
 
-Dohromady sto bodů. Kdo deset let žije o rohlíku, přijde o body za spokojenost. Kdo všechno utratí, o ty ostatní.
-
 ### Tři způsoby hraní
 
-**Standard střední a vysoká škola**
+#### Standard
 
-Vybereš si práci nebo vysokou, bydlení a deset let rozhoduješ o výplatě, dluzích a investicích.
+#### Junior
 
-**Junior devátá třída**
-
-Máš kapesné, v létě brigádu a rok na to našetřit 12 000 Kč. Hraje se po měsících.
-
-**Liga celé třídy**
-
-Učitel vytvoří kód a třída sbírá průměrné skóre. Nejlepší třídy mají přednost na I4F Summitu.
+#### Liga
 
 ### Učíte? Máte hotovou hodinu.
 
@@ -1079,19 +1093,11 @@ Jaká byla vaše nejdražší chyba s penězi?
 
 #### Se třídou
 
-Učitel přihlásí skupinu a přijede s vámi.
-
 #### Přes ligu ve hře
-
-Třídy z čela žebříčku dostanou místa přednostně.
 
 #### Přes I4F Challenge
 
-Tým řeší zadání od firmy. Čtyři nejlepší prezentují na pódiu.
-
 #### V registraci
-
-Zbylá místa rozdáme podle pořadí. Dáme vědět v novinkách.
 
 ### Než přijedeš
 
@@ -1128,55 +1134,29 @@ Na střední a vysoké bereme dvouhodinovku. V deváté třídě se vejdeme do 4
 
 Potřebujeme jen projektor a žáky s mobilem. Test na začátku a na konci je stejný, takže uvidíte, co si třída odnesla.
 
-- 10 min Kolik stojí měsíc po maturitě?
-- 30 min Téma, které si vyberete Příklady z brigád, smluv a reklam.
-- 25 min Hra Prvních 10 let Každý na svém mobilu.
-- 15 min Rozbor Kdo měl rezervu a kdo prodal při propadu?
-- 10 min Test a otázky
+- 10 Kolik stojí měsíc po maturitě? Každý si tipne, pak počítáme.
+- 30 Téma, které si vyberete Příklady z brigád, smluv a reklam.
+- 25 Hra Prvních 10 let Každý na svém mobilu.
+- 15 Rozbor Kdo měl rezervu a kdo prodal při propadu?
+- 10 Test a otázky Pět otázek, stejné jako na začátku.
 
 ### Vyberte téma
 
 #### První výplata a rozpočet
 
-Rozpočet 50/30/20 a kolik stojí život po maturitě.
-
-i pro 9. třídu
-
 #### Rezerva a spoření
-
-Proč mít rezervu na 3 až 6 měsíců, jak funguje úrok a inflace.
-
-i pro 9. třídu
 
 #### Investování od nuly
 
-Akcie, dluhopisy, ETF, rozložení rizika, poplatky a síla času.
-
-jen SŠ a VŠ
-
 #### Dluhy a úvěry
-
-RPSN, splátky a jak nespadnout do exekuce.
-
-v 9. třídě zkráceně
 
 #### Podvody a finfluenceři
 
-Investiční podvody, kryptoměny a jak ověřit radu z TikToku.
-
-i pro 9. třídu
-
 #### První práce a daně
-
-DPP, DPČ, prohlášení poplatníka a daňové přiznání.
-
-jen SŠ a VŠ
 
 #### Kariéra ve financích a podnikání
 
-Jak vypadá práce v bance, fondu nebo startupu.
-
-jen SŠ a VŠ
+#### Nevíte?
 
 ### Co se učitelé a ředitelé ptají jako první
 
@@ -1238,15 +1218,9 @@ Než si vyberou banku a zaměstnavatele. I4F učí studenty zacházet s penězi 
 
 #### Mluvíte s nimi ve správnou chvíli
 
-Třeťáci, čtvrťáci a vysokoškoláci zrovna řeší první účet, první smlouvu a první práci. Na Summitu jich čekáme 300.
-
 #### Poznáte lidi, které byste chtěli do týmu
 
-Finalisté I4F Challenge řeší vaše zadání a obhajují ho před vámi. Stáže a brigády nabídnete v kariérní zóně.
-
 #### Máte co ukázat ve zprávě o udržitelnosti
-
-Po akci dostanete počty studentů, škol a výsledky testu před workshopem a po něm. Žádné odhady dojmů.
 
 ### Čtyři způsoby, jak pomoct
 
@@ -1254,33 +1228,33 @@ Po akci dostanete počty studentů, škol a výsledky testu před workshopem a p
 
 jedno místo
 
-Dáte peníze, řečníka a tři mentory
+Dáte peníze, řečníka a tři mentory.
 
-Dostanete Zahajuje Summit, zadává soutěž I4F Challenge a sedí v porotě. Logo je na všech materiálech, v kariérní zóně má stánek.
+Dostanete: Zahajuje Summit, zadává soutěž I4F Challenge a sedí v porotě. Logo je na všech materiálech, v kariérní zóně má stánek.
 
 #### Partner
 
 tři až pět míst
 
-Dáte peníze a dva mentory
+Dáte peníze a dva mentory.
 
-Dostanete Místo v panelu nebo vlastní workshop, stánek v kariérní zóně, logo na webu a na Summitu.
+Dostanete: Místo v panelu nebo vlastní workshop, stánek v kariérní zóně, logo na webu a na Summitu.
 
 #### Partner mentor
 
 bez omezení
 
-Dáte tři hodiny času lidí z vedení
+Dáte tři hodiny času lidí z vedení.
 
-Dostanete Sedne si se studenty k jednomu stolu. Uvedeme ho jménem na webu a v programu.
+Dostanete: Sedne si se studenty k jednomu stolu. Uvedeme ho jménem na webu a v programu.
 
 #### Věcný a mediální partner
 
 bez omezení
 
-Dáte sál, jídlo, tisk nebo prostor v médiích
+Dáte sál, jídlo, tisk nebo prostor v médiích.
 
-Dostanete Poděkování na pódiu a logo podle hodnoty plnění.
+Dostanete: Poděkování na pódiu a logo podle hodnoty plnění.
 
 Ceny vám pošleme spolu s nabídkou na jednu stranu. Každou platbu uvidíte na transparentním účtu spolku.
 
@@ -1288,11 +1262,16 @@ Ceny vám pošleme spolu s nabídkou na jednu stranu. Každou platbu uvidíte na
 
 Díky nim nás školy pustí do tříd a studenti nám věří. Podepisuje je každý partner.
 
-- Ano Stáž, brigádu nebo zadání do soutěže nabídnout můžete.
-- Ano Obsah workshopů a hry můžete připomínkovat. Rozhoduje odborný garant.
-- Ne Na našich akcích neprodáváte finanční produkty.
-- Ne Nesbíráte kontakty na studenty a my vám je nepředáme.
-- Ne Exkluzivitu na celý obor nedáváme. Banky budou vždycky aspoň dvě.
+#### Ano
+
+- Stáž, brigádu nebo zadání do soutěže nabídnout můžete.
+- Obsah workshopů a hry můžete připomínkovat. Rozhoduje odborný garant.
+
+#### Ne
+
+- Na našich akcích neprodáváte finanční produkty.
+- Nesbíráte kontakty na studenty a my vám je nepředáme.
+- Exkluzivitu na celý obor nedáváme. Banky budou vždycky aspoň dvě.
 
 ### Dvacet minut vám řekne víc než prezentace
 
@@ -1322,17 +1301,33 @@ Nemusíš umět finance. Stačí, že ti vadí, jak málo se o nich mluví, a ž
 
 Zveš spolužáky a domlouváš workshopy.
 
+asi 2 hodiny měsíčně
+
+Dostaneš se do zákulisí Summitu a do portfolia ti dáme potvrzení.
+
 #### Student-lektor
 
 Po zaškolení vedeš workshopy ve třídách.
+
+asi 2 workshopy měsíčně
+
+Naučíš se mluvit před lidmi a napíšeme ti doporučení.
 
 #### Dobrovolník na Summitu
 
 Pomůžeš s registrací, moderováním nebo technikou.
 
+jeden den plus příprava
+
+Potkáš u toho řečníky i lidi z firem.
+
 #### Mentor z praxe
 
 Pro lidi z praxe. U stolu odpovídáte šesti studentům na otázky, tři kola po 15 minutách.
+
+asi 3 hodiny na Summitu
+
+Kdo chce, pokračuje třemi až čtyřmi schůzkami za semestr.
 
 ### Přihláška
 
@@ -1416,19 +1411,11 @@ lidí na Summitu
 
 #### Zima a jaro
 
-Skládáme tým, zakládáme spolek a oslovujeme partnery.
-
 #### Červen
-
-Hru a workshop zkoušíme s jednou nebo dvěma třídami.
 
 #### Září a říjen
 
-Spouštíme workshopy ve školách, ligu tříd a soutěž I4F Challenge.
-
 #### Listopad
-
-Summit pro 300 studentů. Datum a místo teprve potvrzujeme.
 
 ### Tým
 
@@ -1460,10 +1447,6 @@ Formulář spustíme se startem projektu
 
 Do té doby můžete použít materiály ke stažení a hru, obojí funguje bez objednávky i registrace.
 
-- Chcete workshop? Objednávka má vlastní formulář, vyřídíme ji rychleji.
-- Jste z firmy? Navrhneme schůzku a pošleme nabídku.
-- Chceš do týmu? Vyplň přihlášku, stačí dvě minuty.
-
 ### Pro média
 
 Logo ve vektorech a pravidla, jak ho použít.
@@ -1472,6 +1455,9 @@ Logo ve vektorech a pravidla, jak ho použít.
 - Logo na tmavé pozadí (SVG)
 - Logo jednobarevné (SVG)
 - Design manuál (PDF)
+- Chcete workshop? Objednávka má vlastní formulář, vyřídíme ji rychleji.
+- Jste z firmy? Navrhneme schůzku a pošleme nabídku.
+- Chceš do týmu? Vyplň přihlášku, stačí dvě minuty.
 
 ---
 
@@ -1529,26 +1515,6 @@ Můžete chtít přístup ke svým údajům, jejich opravu, výmaz, omezení zpr
 
 Potvrď trvalý příkaz: jednou měsíčně jeden e-mail, za nula korun.
 
-Trvalý příkaz
-
-Invest4Future, novinky
-
-**Od koho**
-
-I4F
-
-**Komu**
-
-tvoje schránka
-
-**Jak často**
-
-1× měsíčně
-
-**Částka**
-
-0 Kč
-
 Tip: skutečný trvalý příkaz na spořicí účet nastav na den po výplatě. Peníze, které nevidíš, neutratíš.
 
 ---
@@ -1575,24 +1541,4 @@ Stránka na téhle adrese není. Buď je v ní překlep, nebo jsme ji přesunuli
 
 [Zpátky na úvod]
 
-Invest4Future
-
-účtenka č. 404
-
-**Hledaná stránka**
-
-0 ks
-
-**Překlep v adrese**
-
-možná 1 ks
-
-**Omluva**
-
-zdarma
-
-**Celkem**
-
-0 Kč
-
-Když už ji držíš: vadnou novou věc můžeš reklamovat dva roky od nákupu. I bez účtenky, stačí nákup doložit jinak, třeba výpisem z účtu.
+Když už držíš účtenku: vadnou novou věc můžeš reklamovat dva roky od nákupu. I bez ní, stačí nákup doložit jinak, třeba výpisem z účtu.

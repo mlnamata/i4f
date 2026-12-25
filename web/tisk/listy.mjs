@@ -12,9 +12,10 @@ const blank = (w = "38mm") =>
   `<span style="display:inline-block;width:${w};border-bottom:0.25mm solid">&nbsp;</span>`;
 const lines = (n) => Array(n).fill('<div class="line"></div>').join("");
 const head = (n, title, time) => `
-  <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;border-bottom:0.5mm solid var(--brand);padding-bottom:4mm;margin-bottom:6mm">
-    <div><h1 style="font-size:27pt">${title}</h1></div>
-    <p class="right" style="white-space:nowrap"><b class="tight" style="font-size:15pt">List ${n}</b><br>${time}</p>
+  <header style="display:flex;align-items:center;gap:7mm;margin:-16mm -17mm 7mm;padding:9mm 17mm 8mm" class="ink">
+    <b class="huge brand" style="font-size:54pt;padding:3mm 4mm 2mm;white-space:nowrap">${n}</b>
+    <h1 style="font-size:40pt;flex:1">${title}</h1>
+    <p class="right" style="white-space:nowrap">${time.replace(", ", "<br>")}</p>
   </header>`;
 const foot = `<p class="foot"><span>Invest4Future, volně ke kopírování</span><span>Čísla pro rok ${CISLA.rok}</span></p>`;
 const task = (n, html) => `<div style="margin-top:7mm"><h3>${n}</h3>${html}</div>`;

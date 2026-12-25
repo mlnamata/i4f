@@ -153,11 +153,7 @@ export function JuniorGame({ setup, saved, onQuit, onProgress, onDone }: Props) 
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                className="btn btn-main mt-6 w-full sm:w-auto"
-                onClick={confirm}
-              >
+              <button type="button" className="btn btn-main mt-6 w-full sm:w-auto" onClick={confirm}>
                 {event ? "Rozdělit peníze" : "Další měsíc"}
               </button>
             </Step>

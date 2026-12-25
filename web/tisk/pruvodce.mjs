@@ -13,11 +13,18 @@ const row = (a, b) => `<p><span>${a}</span><span>${b}</span></p>`;
 const foot = (n) => `<p class="foot"><span>Průvodce první výplatou ${CISLA.rok}</span><span>${n}</span></p>`;
 
 export const size = ["148mm", "210mm"];
-export default ({ logo }) => `
+export default ({ logo, veci }) => {
+  // Záhlaví strany: nadpis na barvě obrázku, od kraje ke kraji
+  const top = (tone, title, vec) =>
+    `<header class="pas ${tone}"><h2>${title}</h2><img src="${veci[vec]}" alt=""></header>`;
+  return `
 <style>
   .page { padding: 11mm 12mm 14mm; font-size: 10.3pt; line-height: 1.43; }
-  .page h1 { font-size: 36pt; line-height: 1.08; }
-  .page h2 { font-size: 21pt; margin-bottom: 4mm; }
+  .page h1 { font-size: 62pt; line-height: .95; }
+  .pas { margin: -11mm -12mm 5mm; height: 34mm; padding-left: 12mm; justify-content: space-between; }
+  .page .pas h2 { font-size: 34pt; margin: 0; max-width: 84mm; }
+  .pas img { width: 58mm; }
+  .page h2 { font-size: 26pt; margin-bottom: 4mm; }
   .page h3 { font-size: 12pt; margin: 4.5mm 0 1.2mm; }
   .page .lead { font-size: 12.5pt; }
   .page p + p { margin-top: 2mm; }
@@ -28,17 +35,14 @@ export default ({ logo }) => `
 </style>
 <section class="page brand">
   <img class="logo" src="${logo.naBarve}" alt="I4F">
-  <h1 style="margin-top:20mm">Průvodce první výplatou</h1>
-  <p class="lead" style="margin-top:7mm;font-size:14pt;max-width:100mm">Sedm papírů, které brzy dostaneš do ruky, a na co se v nich podívat dřív, než je podepíšeš.</p>
-  <div class="box bars" style="position:absolute;left:12mm;right:12mm;bottom:26mm;font-size:12pt">
-    <p class="tight" style="font-size:17pt"><span>Výplatní páska</span></p>
-    ${row("Hrubá mzda", kc(32_000))}${row("Na účet", `<b>${kc(pay.net)}</b>`)}
-  </div>
-  <p class="foot"><span>Čísla pro rok ${CISLA.rok}, ověřeno ${CISLA.overeno}</span><span>zdarma, kopíruj</span></p>
+  <h1 style="margin-top:12mm">Průvodce první výplatou</h1>
+  <p class="lead" style="margin-top:7mm;font-size:14pt;max-width:120mm">Sedm papírů, které brzy dostaneš do ruky, a na co se v nich podívat dřív, než je podepíšeš.</p>
+  <img src="${veci.uctenka}" alt="" style="position:absolute;left:0;bottom:0;width:100%;height:92mm;object-fit:cover;-webkit-mask:linear-gradient(to bottom,#0000,#000 16%)">
+  <p class="foot" style="position:absolute"><span>Čísla pro rok ${CISLA.rok}, ověřeno ${CISLA.overeno}<br>Zdarma, kopíruj</span></p>
 </section>
 
 <section class="page">
-  <h2>Výplatní páska</h2>
+  ${top("reserve", "Výplatní páska", "nuzky")}
   <p class="lead">Ve smlouvě máš hrubou mzdu. Na účet přijde čistá. Rozdíl nikdo neukradl.</p>
   <div class="box bars slip">
     ${row("Hrubá mzda", kc(pay.gross))}
@@ -59,7 +63,7 @@ export default ({ logo }) => `
 </section>
 
 <section class="page">
-  <h2>Smlouva na brigádu</h2>
+  ${top("fun", "Smlouva na brigádu", "tac")}
   <div class="grid two" style="gap:4mm">
     <div class="ink" style="border-radius:2mm;padding:4mm"><h3 style="margin-top:0">DPP</h3><p>Dohoda o provedení práce. Nejvýš ${CISLA.hodinyDpp} hodin za rok u jedné firmy. Pojistné se platí od ${kc(CISLA.limitDpp)} měsíčně.</p></div>
     <div class="mist" style="border-radius:2mm;padding:4mm"><h3 style="margin-top:0">DPČ</h3><p>Dohoda o pracovní činnosti. V průměru nejvýš 20 hodin týdně. Pojistné se platí od ${kc(CISLA.limitDpc)} měsíčně.</p></div>
@@ -83,7 +87,7 @@ export default ({ logo }) => `
 </section>
 
 <section class="page">
-  <h2>První měsíc ve vlastním</h2>
+  ${top("ink", "První měsíc ve vlastním", "obalky")}
   <p class="lead">Rozděl výplatu dřív, než ji začneš utrácet. Vyplň vlastní čísla.</p>
   <div style="margin-top:4mm;display:grid;gap:1.5mm;font-size:10.5pt">
     ${[
@@ -98,7 +102,7 @@ export default ({ logo }) => `
           `<div class="${tone}" style="display:grid;grid-template-columns:1fr 24mm 34mm;align-items:center;padding:2.4mm 4mm"><b>${label}</b><span>${value} Kč</span><span class="box" style="height:8mm;padding:1.5mm 2mm;text-align:right">Kč</span></div>`,
       )
       .join("")}
-    <div style="display:grid;grid-template-columns:1fr 24mm 34mm;align-items:center;padding:2mm 4mm;border-top:0.25mm solid"><b>Dohromady</b><b>26 000 Kč</b><span class="box" style="height:8mm;padding:1.5mm 2mm;text-align:right">Kč</span></div>
+    <div style="display:grid;grid-template-columns:1fr 24mm 34mm;align-items:center;padding:2mm 4mm;border-top:0.5mm solid"><b>Dohromady</b><b>26 000 Kč</b><span class="box" style="height:8mm;padding:1.5mm 2mm;text-align:right">Kč</span></div>
   </div>
   <h3>50/30/20 ber jako kompas</h3>
   <p>Půlka na nutné věci, třetina na to, co chceš, pětina stranou. S první výplatou a vlastním bydlením to většinou nevyjde. Hledej pak levnější bydlení nebo vyšší příjem, ne slevu na kafe.</p>
@@ -109,7 +113,7 @@ export default ({ logo }) => `
 </section>
 
 <section class="page">
-  <h2>Půjčka</h2>
+  ${top("brand", "Půjčka", "hacek")}
   <div class="red" style="border-radius:2mm;padding:5mm;">
     <p class="tight" style="font-size:18pt;line-height:1.1">Peníze do 10 minut</p>
     <p style="margin-top:2mm">Půjčíš si 5 000 Kč, za 30 dní vrátíš 6 250 Kč.</p>
@@ -129,7 +133,7 @@ export default ({ logo }) => `
 </section>
 
 <section class="page">
-  <h2>Spoření a investice</h2>
+  ${top("ink", "Spoření a investice", "schody")}
   <div class="grid two" style="gap:4mm">
     <div class="brand" style="border-radius:2mm;padding:4mm"><p class="tight" style="font-size:36pt;line-height:1;color:var(--figure)">5 %*</p><p>* první tři měsíce, do 50 000 Kč, při pěti platbách kartou</p></div>
     <div><h3 style="margin-top:0">Tři otázky k účtu</h3><p>Jaký úrok dostanu, když podmínky nesplním? Do jaké částky platí? Kdy skončí?</p></div>
@@ -146,7 +150,7 @@ export default ({ logo }) => `
 </section>
 
 <section class="page">
-  <h2>Podvod poznáš podle čtyř věcí</h2>
+  ${top("reserve", "Podvod poznáš podle čtyř věcí", "balik")}
   <div class="grid" style="gap:2.5mm">
     ${[
       ["Spěch", "Účet se zablokuje, sleva končí dnes, balík se vrátí."],
@@ -189,3 +193,4 @@ export default ({ logo }) => `
   <p style="font-size:8.6pt">Peníze.cz (čistá mzda ${CISLA.rok}), Měšec.cz a Podnikatel.cz (dohody ${CISLA.rok}), MPSV (minimální mzda), ČNB (spotřebitelský úvěr, podvodné nabídky), ČSÚ (inflace), Policie ČR (kyberkriminalita). Ověřeno ${CISLA.overeno}, odkazy jsou u lekcí na webu. Průvodce není daňové ani investiční poradenství.</p>
   <img class="logo" src="${logo.tmava}" alt="I4F" style="position:absolute;left:12mm;bottom:12mm">
 </section>`;
+};
