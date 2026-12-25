@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { kc, plural } from "../../../minihra/engine/format.ts";
+import { OBALKY } from "../../design/veci";
 import { decade, FREE, PAY, verdict } from "../lib/decade";
 
 const STEP = 5;
@@ -70,7 +71,7 @@ export function PayStrip() {
       {/* Úchyty jsou v různé výšce, aby se při nulové rezervě nepřekryly. */}
       <span
         aria-hidden
-        className={`absolute h-10 w-10 rounded-full border border-muted bg-paper transition-transform duration-150 group-hover:scale-110 ${kind === "fun" ? "bottom-3" : "bottom-[3.75rem] md:bottom-16"}`}
+        className={`absolute h-10 w-10 rounded-full border-[6px] border-ink bg-paper transition-transform duration-150 group-hover:scale-110 ${kind === "fun" ? "bottom-3" : "bottom-[3.75rem] md:bottom-16"}`}
       />
     </div>
   );
@@ -85,18 +86,18 @@ export function PayStrip() {
 
   return (
     <div>
-      <div className="flex h-14 overflow-hidden rounded-t-xl md:h-16">
+      <div className="flex h-14 overflow-hidden md:h-20">
         {fixed.map((f) => (
           <div
             key={f.label}
             style={{ width: `${share(f.value)}%` }}
-            className="overflow-hidden border-r-2 border-paper bg-ink px-2 py-2 text-[0.9375rem] leading-tight text-paper md:px-4"
+            className="overflow-hidden border-r-2 border-mark bg-ink px-2 py-2 text-[0.9375rem] leading-tight text-paper md:px-5 md:py-3"
           >
             <span className="block truncate">{f.label}</span>
             <span className="tnum block truncate font-bold">{kc(f.value)}</span>
           </div>
         ))}
-        <div className="flex-1 bg-border px-2 py-2 text-[0.9375rem] leading-tight md:px-4">
+        <div className="flex-1 bg-paper px-2 py-2 text-[0.9375rem] leading-tight md:px-5 md:py-3">
           <span className="block truncate">Zbývá</span>
           <span className="tnum block truncate font-bold">{kc(FREE)}</span>
         </div>
@@ -105,14 +106,14 @@ export function PayStrip() {
         aria-hidden
         viewBox="0 0 100 10"
         preserveAspectRatio="none"
-        className="block h-10 w-full fill-border md:h-14"
+        className="block h-10 w-full fill-paper md:h-14"
       >
         <path d={`M${share(PAY.housing + PAY.living)},0 L100,0 L100,10 L0,10 Z`} />
       </svg>
-      <div ref={track} className="relative flex h-40 select-none overflow-hidden rounded-b-xl md:h-52">
-        <Part label="Zábava" share={fun} className="bg-fun text-ink" />
-        <Part label="Rezerva" share={reserve} className="bg-reserve text-paper" />
-        <Part label="Investice" share={invest} className="bg-invest text-ink" />
+      <div ref={track} className="relative flex h-64 select-none overflow-hidden md:h-[26rem]">
+        <Part id="fun" label="Zábava" share={fun} className="bg-fun text-ink" />
+        <Part id="reserve" label="Rezerva" share={reserve} className="bg-reserve text-paper" />
+        <Part id="invest" label="Investice" share={invest} className="bg-invest text-ink" />
         {handle("fun", fun, fun, "Zábava")}
         {handle("invest", 100 - invest, invest, "Investice")}
       </div>
@@ -121,7 +122,7 @@ export function PayStrip() {
           Po deseti letech máš <strong className="tnum whitespace-nowrap">{kc(worth)}</strong>, z toho rezervu
           na {months}. {verdict(fun, invest)}
         </p>
-        <p className="small max-w-prose text-muted">
+        <p className="small max-w-prose">
           Táhni za předěly mezi barvami. Počítáme podle pravidel naší hry, s vymyšleným trhem a bez nečekaných
           výdajů. Nejde o investiční doporučení.
         </p>
@@ -130,15 +131,29 @@ export function PayStrip() {
   );
 }
 
-function Part({ label, share, className }: { label: string; share: number; className: string }) {
+/** Část výplaty. Obálka stojí na spodní hraně a roste s podílem. */
+function Part(props: { id: keyof typeof OBALKY; label: string; share: number; className: string }) {
+  const { id, label, share, className } = props;
   return (
-    <div style={{ width: `${share}%` }} className={`overflow-hidden ${className}`}>
+    <div style={{ width: `${share}%` }} className={`relative overflow-hidden ${className}`}>
       {share >= 15 && (
         <div className="px-2.5 py-3 leading-tight md:px-5 md:py-4">
-          <span className="block truncate md:text-xl">{label}</span>
-          <span className="tight tnum block truncate text-xl md:text-4xl">{kc((FREE * share) / 100)}</span>
+          <span className="block truncate md:text-2xl">{label}</span>
+          <span className="tight tnum block truncate text-2xl md:text-6xl md:leading-none">
+            {kc((FREE * share) / 100)}
+          </span>
         </div>
       )}
+      <img
+        src={OBALKY[id]}
+        alt=""
+        width={300}
+        height={433}
+        loading="lazy"
+        draggable={false}
+        style={{ transform: `translateX(-50%) scale(${0.5 + 0.5 * Math.sqrt(share / 100)})` }}
+        className="pointer-events-none absolute -bottom-3 left-1/2 h-[62%] w-auto max-w-none origin-bottom transition-transform duration-200"
+      />
     </div>
   );
 }

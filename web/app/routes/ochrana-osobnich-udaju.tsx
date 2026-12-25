@@ -56,6 +56,7 @@ export default function Privacy() {
   return (
     <>
       <PageHero
+        vec="dira"
         title="Co o vás víme"
         lead="Sbíráme jen to, co potřebujeme. Partneři od nás žádné údaje studentů nedostávají."
       />
@@ -83,14 +84,14 @@ export default function Privacy() {
             </h2>
             <ul className="mt-4 space-y-6">
               {PURPOSES.map((p) => (
-                <li key={p.what} className="border-t border-border pt-4">
-                  <h3 className="text-xl">{p.what}</h3>
+                <li key={p.what} className="bg-mark p-5 md:p-7">
+                  <h3 className="text-2xl">{p.what}</h3>
                   <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[11rem_1fr]">
-                    <dt className="text-muted">Údaje</dt>
+                    <dt className="font-bold">Údaje</dt>
                     <dd>{p.data}</dd>
-                    <dt className="text-muted">Proč je smíme mít</dt>
+                    <dt className="font-bold">Proč je smíme mít</dt>
                     <dd>{p.basis}</dd>
-                    <dt className="text-muted">Jak dlouho</dt>
+                    <dt className="font-bold">Jak dlouho</dt>
                     <dd>{p.keep}</dd>
                   </dl>
                 </li>

@@ -1,60 +1,62 @@
 import { Link } from "react-router";
 import { plural } from "../../../../minihra/engine/format.ts";
+import { plocha } from "../../../design/veci";
 import { LEKCE } from "../../content/lekce";
+import { LEKCE_VEC } from "../../lib/obrazky";
 import { useProgress } from "../../lib/progress";
+import { Obrazek } from "../Obrazek";
 import { PlayLink } from "../PlayLink";
-import { Cover } from "./Cover";
 
-/** Sedm lekcí, každá se svým dokladem, a na konci hra. S `row` se na mobilu listují do strany. */
-export function Desk({ row = false }: { row?: boolean }) {
+const tile = "group relative flex h-full flex-col overflow-hidden";
+const picture = "block aspect-[3/2] overflow-hidden";
+const zoom = "dole transition-transform duration-300 group-hover:scale-105";
+const SIZES = "(min-width: 1024px) 25vw, 50vw";
+
+/** Zeď ze sedmi lekcí a hry. Políčka na sebe navazují přes celou šířku stránky. */
+export function Desk() {
   const { done } = useProgress();
-  const item = row ? "max-sm:w-[17rem] max-sm:shrink-0 max-sm:snap-start" : "";
   return (
     <div>
       {done.length > 0 && (
-        <p className="lead mb-8">
+        <p className="wrap lead pb-8">
           Máš {plural(done.length, "lekci", "lekce", "lekcí")} ze {LEKCE.length}.
           {done.length === LEKCE.length && " Teď už jen hru."}
         </p>
       )}
-      <ol
-        className={`gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-4 ${
-          row
-            ? "max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-3 max-sm:[scroll-padding:1rem]"
-            : "grid"
-        }`}
-      >
+      <ol className="grid grid-cols-2 lg:grid-cols-4">
         {LEKCE.map((l) => (
-          <li key={l.slug} className={item}>
-            <Link
-              to={`/nauc-se/${l.slug}`}
-              className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-paper transition-colors duration-150 hover:border-brandtext"
-            >
-              <span aria-hidden className="relative block h-[17rem] overflow-hidden bg-border/40 px-6 pt-6">
-                <Cover slug={l.slug} />
+          <li key={l.slug}>
+            <Link to={`/nauc-se/${l.slug}`} className={`${tile} ${plocha(LEKCE_VEC[l.slug])}`}>
+              <span className={picture}>
+                <Obrazek vec={LEKCE_VEC[l.slug]} sizes={SIZES} className={zoom} />
               </span>
-              <span className="flex grow flex-col border-t border-border p-5">
-                <span className="h3 tight block underline-offset-4 group-hover:underline">{l.title}</span>
-                <span className="mt-1.5 block leading-snug text-muted">{l.question}</span>
-                <span className="small mt-auto flex min-h-8 items-end justify-between gap-3 pt-3">
+              <span className="flex grow flex-col px-4 pb-6 pt-1 md:px-7 md:pb-8">
+                <span className="huge block text-[clamp(1.35rem,7vw,1.75rem)] uppercase sm:text-[2.75rem] !leading-[0.95]">
+                  {l.title}
+                </span>
+                <span className="mt-2 block leading-snug sm:text-lg">{l.question}</span>
+                <span className="mt-auto flex min-h-11 flex-wrap items-end justify-between gap-2 pt-3 font-bold">
                   {plural(l.minutes, "minuta", "minuty", "minut")}
-                  {done.includes(l.slug) && <span className="stamp text-reserve">Hotovo</span>}
+                  {done.includes(l.slug) && <span className="stamp">Hotovo</span>}
                 </span>
               </span>
             </Link>
           </li>
         ))}
-        <li className={item}>
-          <PlayLink className="on-brand group flex h-full min-h-56 flex-col justify-between rounded-xl bg-brand p-6 text-onbrand">
-            <span>
-              <span className="h3 tight block underline-offset-4 group-hover:underline">
-                Hra Prvních 10 let
-              </span>
-              <span className="mt-1.5 block leading-snug">
-                Všech sedm lekcí najednou. Každý rok rozdělíš výplatu a pak se něco stane.
-              </span>
+        <li>
+          <PlayLink className={`${tile} ${plocha("auto")}`}>
+            <span className={picture}>
+              <Obrazek vec="auto" sizes={SIZES} className={zoom} />
             </span>
-            <span className="btn btn-main mt-8 self-start">Zahrát si hru</span>
+            <span className="flex grow flex-col px-4 pb-6 pt-1 md:px-7 md:pb-8">
+              <span className="huge block text-[clamp(1.35rem,7vw,1.75rem)] uppercase sm:text-[2.75rem] !leading-[0.95]">
+                Prvních 10 let
+              </span>
+              <span className="mt-2 block leading-snug sm:text-lg">
+                Hra, ve které použiješ všech sedm lekcí najednou.
+              </span>
+              <span className="mt-auto flex min-h-11 items-end pt-3 font-bold">asi čtvrt hodiny</span>
+            </span>
           </PlayLink>
         </li>
       </ol>

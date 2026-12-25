@@ -103,7 +103,7 @@ export const LEKCE = [
   {
     slug: "sporeni",
     title: "Spoření s hvězdičkou",
-    question: "Co je napsané malým písmem pod úrokem 5 %?",
+    question: "Co je napsané malým písmem pod úrokem 5\u00a0%?",
     minutes: 5,
     gain: "Přečteš reklamu na spořicí účet celou a víš, co s úsporami dělá inflace.",
     sources: [

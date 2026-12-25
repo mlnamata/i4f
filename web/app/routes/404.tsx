@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Barcode, Receipt, ReceiptRow } from "../components/Receipt";
+import { Student } from "../components/Student";
 import { PAGES } from "../content/pages";
 import { GAME_PATH } from "../lib/config";
 import { pageMeta } from "../lib/seo";
@@ -12,9 +12,11 @@ const link = "link inline-flex min-h-11 items-center text-lg font-bold";
 export default function NotFound() {
   return (
     <section className="on-brand overflow-hidden bg-brand text-onbrand">
-      <div className="wrap grid gap-12 py-12 md:py-20 lg:grid-cols-[6fr_5fr] lg:items-center lg:gap-16">
-        <div>
-          <h1 className="h1">Tohle jsme ti nenamarkovali</h1>
+      <div className="wrap grid gap-x-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="pb-8 pt-10 md:pt-16 lg:self-center lg:pb-20">
+          <h1 className="huge text-[clamp(2.6rem,13.5vw,5.5rem)] lg:text-[clamp(5rem,7.7vw,7.7rem)] uppercase !leading-[0.96]">
+            Tohle jsme ti nenamarkovali
+          </h1>
           <p className="lead mt-6 max-w-lg">
             Stránka na téhle adrese není. Buď je v ní překlep, nebo jsme ji přesunuli. Nic tě to nestálo.
           </p>
@@ -32,27 +34,20 @@ export default function NotFound() {
               Napsat nám
             </Link>
           </div>
+          <p className="mt-10 max-w-lg text-lg">
+            <strong>Když už držíš účtenku:</strong> vadnou novou věc můžeš reklamovat dva roky od nákupu. I
+            bez ní, stačí nákup doložit jinak, třeba výpisem z účtu.
+          </p>
         </div>
-        <div>
-          <div aria-hidden className="mx-auto h-5 max-w-lg rounded-full bg-ink" />
-          <div className="receipt-out overflow-hidden px-2">
-            <div className="receipt-slip -mt-2.5">
-              <Receipt title="Invest4Future" note="účtenka č. 404">
-                <dl>
-                  <ReceiptRow label="Hledaná stránka" value="0 ks" />
-                  <ReceiptRow label="Překlep v adrese" value="možná 1 ks" />
-                  <ReceiptRow label="Omluva" value="zdarma" />
-                  <ReceiptRow strong label="Celkem" value="0 Kč" />
-                </dl>
-                <p className="mt-4 border-t-2 border-dashed border-ink pt-4">
-                  <strong>Když už ji držíš:</strong> vadnou novou věc můžeš reklamovat dva roky od nákupu. I
-                  bez účtenky, stačí nákup doložit jinak, třeba výpisem z účtu.
-                </p>
-                <Barcode value="404-I4F" />
-              </Receipt>
-            </div>
-          </div>
-        </div>
+        <Student
+          className="mx-auto w-[88%] max-w-md self-end lg:-ml-6 lg:w-[112%] lg:max-w-none"
+          head="Chyba 404"
+          rows={[
+            ["Hledaná stránka", "0 ks"],
+            ["Překlep v adrese", "možná 1"],
+            ["Celkem", "0 Kč"],
+          ]}
+        />
       </div>
     </section>
   );

@@ -69,12 +69,12 @@ export default function ScamLesson() {
       </Block>
       <section className="on-dark bg-ink text-paper">
         <div className="wrap sec">
-          <h2 className="h2 max-w-4xl">Už se to stalo? Rozhodují minuty.</h2>
+          <h2 className="h1 max-w-5xl">Už se to stalo? Rozhodují minuty.</h2>
           <ol className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {FIRST_AID.map((s, i) => (
               <li key={s.title}>
-                <p className="tight text-4xl leading-none text-spark">{i + 1}</p>
-                <h3 className="mt-2 text-2xl">{s.title}</h3>
+                <p className="huge text-8xl text-spark">{i + 1}</p>
+                <h3 className="mt-3 text-3xl">{s.title}</h3>
                 <p className="mt-2">{s.text}</p>
               </li>
             ))}
@@ -172,7 +172,7 @@ function Inbox() {
   if (done)
     return (
       <div className="panel max-w-2xl bg-paper p-6 md:p-10">
-        <h3 className="h3">
+        <h3 className="huge text-6xl uppercase md:text-8xl">
           Poznáno {right} z {MESSAGES.length}
         </h3>
         <p className="lead mt-3">
@@ -197,14 +197,14 @@ function Inbox() {
   const ok = answered && answers[i] === m.scam;
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-      <div className="on-dark min-h-64 self-start rounded-2xl bg-ink p-5 text-paper md:p-7">
+      <div className="on-dark min-h-64 self-start rounded-lg bg-ink p-5 text-paper md:p-7">
         <p className="flex justify-between gap-4">
           <strong>{m.from}</strong>
           <span className="tnum">
             {i + 1} z {MESSAGES.length}
           </span>
         </p>
-        <p className="mt-4 rounded-2xl rounded-bl-none bg-paper p-4 text-lg leading-snug text-ink [overflow-wrap:anywhere]">
+        <p className="mt-4 rounded-2xl rounded-bl-none bg-paper p-5 text-2xl leading-snug text-ink [overflow-wrap:anywhere]">
           {m.text}
         </p>
       </div>
@@ -245,9 +245,7 @@ function Inbox() {
           )}
         </p>
         {!answered && answers.length > 0 && (
-          <p className="small mt-4 text-muted">
-            Zatím poznáno: {plural(right, "zpráva", "zprávy", "zpráv")}.
-          </p>
+          <p className="small mt-4">Zatím poznáno: {plural(right, "zpráva", "zprávy", "zpráv")}.</p>
         )}
       </div>
     </div>

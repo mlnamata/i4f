@@ -58,6 +58,7 @@ export default function InvestLesson() {
         <Growth />
       </Lab>
       <Lab
+        pink
         title="Rok, kdy třetina zmizí"
         intro="Je ti 28 a pět let si posíláš peníze do akciového fondu. Tohle vidíš v aplikaci."
       >
@@ -97,7 +98,7 @@ function Ready() {
   const [checks, setChecks] = useState([false, false, false]);
   const n = checks.filter(Boolean).length;
   return (
-    <div className="border border-border p-6 md:p-8">
+    <div className="bg-mark p-6 md:p-8">
       <div className="space-y-5 text-lg">
         {CONDITIONS.map((c, i) => (
           <Check
@@ -109,7 +110,7 @@ function Ready() {
           />
         ))}
       </div>
-      <p aria-live="polite" className="lead mt-6 border-t border-border pt-5 font-bold">
+      <p aria-live="polite" className="tight mt-6 text-3xl leading-tight">
         {n === 3
           ? "Základy máš. Teď dává smysl učit se, do čeho investovat."
           : "Zatím spoř a splácej. Trh ti neuteče."}
@@ -186,7 +187,7 @@ function Growth() {
                   <span aria-hidden className={`h-4 w-4 ${tone}`} />
                   {label}
                 </dt>
-                <dd className="tight text-3xl leading-tight">
+                <dd className="huge mt-1 text-5xl md:text-6xl">
                   {kc(Math.round(Number(value) / 1000) * 1000)}
                 </dd>
               </div>
@@ -222,10 +223,10 @@ function Crash() {
   const [move, setMove] = useState<keyof typeof MOVES | null>(null);
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-      <div className="on-dark self-start rounded-2xl bg-ink p-6 text-paper">
+      <div className="on-dark self-start rounded-lg bg-ink p-6 md:p-8 text-paper">
         <p>Akciový fond</p>
-        <p className="tight tnum text-5xl leading-none">{kc(47_000)}</p>
-        <p className="tnum mt-1 text-xl font-bold text-fun">−23 000 Kč, −33 %</p>
+        <p className="huge tnum mt-3 text-7xl md:text-8xl">{kc(47_000)}</p>
+        <p className="tnum mt-3 text-2xl font-bold text-fun">−23 000 Kč, −33 %</p>
         <svg viewBox="0 0 300 120" aria-hidden className="mt-6 block w-full">
           <path
             d="M0 86 30 78 60 80 90 62 120 56 150 40 180 34 205 18 216 40 228 36 240 72 252 66 264 98 276 92 300 108"
@@ -243,7 +244,7 @@ function Crash() {
                 type="button"
                 aria-pressed={move === m}
                 onClick={() => setMove(m)}
-                className="min-h-14 w-full rounded-lg border border-muted bg-paper px-5 py-3 text-left text-lg font-bold hover:bg-mist aria-pressed:bg-ink aria-pressed:text-paper"
+                className="min-h-14 w-full rounded-lg tight bg-paper px-5 py-3 text-left text-2xl hover:bg-spark aria-pressed:bg-ink aria-pressed:text-paper"
               >
                 {MOVES[m].label}
               </button>
@@ -253,7 +254,7 @@ function Crash() {
         <p aria-live="polite" className="mt-5 min-h-24 max-w-prose text-lg">
           {move && MOVES[move].text}
         </p>
-        <p className="small text-muted">
+        <p className="small">
           V roce 2008 ztratil index světových akcií MSCI World víc než třetinu hodnoty. Nikdo dopředu nevěděl,
           kdy se otočí.
         </p>

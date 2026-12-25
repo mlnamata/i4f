@@ -7,20 +7,18 @@ export function Terminal() {
     <main className="on-dark flex min-h-dvh items-center bg-ink py-12 text-paper">
       <div className="wrap grid items-center gap-12 lg:grid-cols-[6fr_5fr] lg:gap-16">
         <div>
-          <h1 className="h1">
-            Transakce <span className="text-fun">zamítnuta</span>
-          </h1>
+          <h1 className="h1">Transakce zamítnuta</h1>
           <p className="lead mt-6 max-w-lg">
             Stránka se zasekla a může za to náš kód, ne ty. Zelená klávesa ji načte znovu, červená tě vrátí na
             úvod.
           </p>
-          <p className="mt-6 max-w-lg border-t border-border pt-5">
+          <p className="mt-6 max-w-lg text-lg">
             Stalo se ti to v obchodě a částka v aplikaci přesto zmizela? Většinou je jen zablokovaná a banka
             ji za pár dní sama uvolní. Účtenku se zamítnutím si nech.
           </p>
         </div>
-        <div className="mx-auto w-full max-w-xs rounded-2xl bg-border p-5 text-ink">
-          <div className="rounded-xl bg-brand p-5 text-onbrand">
+        <div className="mx-auto w-full max-w-xs rounded-lg bg-mark p-5 text-ink">
+          <div className="rounded-lg bg-brand p-5 text-onbrand">
             <p>Invest4Future</p>
             <p className="tight mt-3 text-4xl leading-none">Zkuste kartu znovu</p>
             <p className="mt-3">kód: rozbitá stránka</p>

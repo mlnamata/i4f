@@ -4,13 +4,13 @@ export const LESSON = [
     minutes: 10,
     title: "Kolik stojí měsíc po maturitě?",
     detail: "Každý si tipne, pak počítáme.",
-    className: "bg-paper",
+    className: "on-dark bg-ink text-paper",
   },
   {
     minutes: 30,
     title: "Téma, které si vyberete",
     detail: "Příklady z brigád, smluv a reklam.",
-    className: "bg-paper",
+    className: "bg-fun text-ink",
   },
   {
     minutes: 25,
@@ -22,12 +22,12 @@ export const LESSON = [
     minutes: 15,
     title: "Rozbor",
     detail: "Kdo měl rezervu a kdo prodal při propadu?",
-    className: "bg-paper",
+    className: "bg-reserve text-paper",
   },
   {
     minutes: 10,
     title: "Test a otázky",
     detail: "Pět otázek, stejné jako na začátku.",
-    className: "bg-paper",
+    className: "bg-paper text-ink",
   },
 ];

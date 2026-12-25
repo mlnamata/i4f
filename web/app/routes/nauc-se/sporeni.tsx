@@ -103,8 +103,8 @@ function BankAd() {
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
       <div className="on-brand self-start bg-brand p-6 text-onbrand md:p-10">
-        <p className="text-2xl font-bold leading-tight md:text-3xl">Vaše úspory si zaslouží víc. Úrok až</p>
-        <p className="tight flex items-start text-[6.5rem] leading-[0.95] text-figure md:text-[9rem]">
+        <p className="tight text-3xl leading-tight md:text-4xl">Vaše úspory si zaslouží víc. Úrok až</p>
+        <p className="huge flex items-start text-[9rem] md:text-[14rem]">
           5&nbsp;%
           <button
             type="button"
@@ -117,14 +117,14 @@ function BankAd() {
           </button>
         </p>
         {open && (
-          <ul className="mt-4 flex flex-wrap gap-2 border-t border-onbrand/40 pt-5">
+          <ul className="mt-4 flex flex-wrap gap-2 pt-2">
             {TERMS.map((t) => (
               <li key={t.id}>
                 <button
                   type="button"
                   aria-pressed={read.includes(t.id)}
                   onClick={() => setRead(read.includes(t.id) ? read : [...read, t.id])}
-                  className="min-h-11 rounded-lg border border-onbrand px-4 font-bold hover:bg-paper hover:text-ink aria-pressed:bg-accent aria-pressed:text-ink"
+                  className="min-h-11 rounded-lg border-[3px] border-onbrand px-4 font-bold hover:bg-paper hover:text-ink aria-pressed:bg-accent aria-pressed:text-ink"
                 >
                   {t.text}
                 </button>
@@ -137,7 +137,7 @@ function BankAd() {
         {!open && <p className="lead">Reklama slibuje 5 %. Podmínky otevřeš hvězdičkou.</p>}
         {open && read.length === 0 && <p className="lead">Teď klikni na jednotlivé podmínky.</p>}
         {TERMS.filter((t) => read.includes(t.id)).map((t) => (
-          <p key={t.id} className="border-l-2 border-brandtext pl-4">
+          <p key={t.id} className="bg-paper p-5">
             <strong>{t.text[0].toUpperCase() + t.text.slice(1)}.</strong> {t.why}
           </p>
         ))}
@@ -157,14 +157,14 @@ function Inflation() {
   const max = Math.max(...CISLA.inflace.map((i) => i.mira));
   return (
     <figure>
-      <ul className="flex h-72 items-end gap-2 border-b border-border md:gap-4">
+      <ul className="flex h-80 items-end gap-2 border-b-4 border-ink md:h-[28rem] md:gap-4">
         {CISLA.inflace.map((i) => (
           <li key={i.rok} className="flex h-full flex-1 flex-col justify-end text-center">
-            <span className="tight tnum text-xl leading-tight md:text-3xl">{percent(i.mira / 100)}</span>
+            <span className="huge tnum mb-2 text-2xl md:text-6xl">{percent(i.mira / 100)}</span>
             <span
               aria-hidden
               className={i.mira > 10 ? "bg-error" : "bg-reserve"}
-              style={{ height: `${(i.mira / max) * 82}%` }}
+              style={{ height: `${(i.mira / max) * 78}%` }}
             />
           </li>
         ))}
@@ -176,7 +176,7 @@ function Inflation() {
           </span>
         ))}
       </div>
-      <figcaption className="small mt-3 text-muted">
+      <figcaption className="small mt-3">
         Průměrná roční inflace v Česku podle ČSÚ. V listopadu 2026 byla meziročně 2,4 %.
       </figcaption>
     </figure>
@@ -225,9 +225,7 @@ function RealReturn() {
       </div>
       <div aria-live="polite" className="self-center">
         <p className="lead">Za úspory pak koupíš to, co dneska stojí</p>
-        <p className="tight tnum mt-2 text-4xl leading-none md:text-6xl">
-          <mark>{kc(real)}</mark>
-        </p>
+        <p className="huge tnum mt-4 text-[clamp(4rem,9vw,8.5rem)]">{kc(real)}</p>
         <p className="lead mt-5">
           {Math.abs(diff) < 500
             ? "Hodnota se skoro nezměnila."

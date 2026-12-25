@@ -139,8 +139,8 @@ function Payslip() {
           onChange={setStudent}
         />
       </div>
-      <div className="panel bars bg-paper">
-        <p className="tight flex justify-between gap-4 px-5 py-4 text-2xl leading-none md:px-7">
+      <div className="panel overflow-hidden bg-paper">
+        <p className="tight flex justify-between gap-4 px-5 py-4 bg-ink text-3xl leading-none text-paper md:px-7">
           <span>Výplatní páska</span>
           <span>leden {CISLA.rok}</span>
         </p>
@@ -150,7 +150,7 @@ function Payslip() {
               type="button"
               aria-expanded={open === r.key}
               onClick={() => setOpen(open === r.key ? "" : r.key)}
-              className="flex min-h-12 w-full items-baseline justify-between gap-4 px-5 py-3 text-left text-lg hover:bg-mist md:px-7"
+              className="flex min-h-12 w-full items-baseline justify-between gap-4 px-5 py-3 text-left text-xl hover:bg-mark md:px-7"
             >
               <span
                 className={open === r.key ? "font-bold" : "underline decoration-dotted underline-offset-4"}
@@ -162,11 +162,12 @@ function Payslip() {
             {open === r.key && <p className="max-w-prose px-5 pb-4 md:px-7">{r.why}</p>}
           </div>
         ))}
-        <p className="flex items-baseline justify-between gap-4 px-5 py-5 md:px-7" aria-live="polite">
+        <p
+          className="on-brand flex items-end justify-between gap-4 !border-0 bg-brand px-5 py-6 text-onbrand md:px-7"
+          aria-live="polite"
+        >
           <span className="text-lg font-bold">Na účet</span>
-          <span className="tight tnum whitespace-nowrap text-3xl leading-none sm:text-5xl">
-            <mark>{kc(p.net)}</mark>
-          </span>
+          <span className="huge tnum whitespace-nowrap text-6xl md:text-8xl">{kc(p.net)}</span>
         </p>
       </div>
     </div>

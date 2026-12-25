@@ -1,5 +1,5 @@
-import { Link } from "react-router";
 import { Form } from "../components/Form";
+import { Dlazdice, Zed } from "../components/Dlazdice";
 import { PageHero } from "../components/PageHero";
 import { PAGES } from "../content/pages";
 import { site } from "../content/site";
@@ -15,13 +15,24 @@ const CONTACTS = [
 
 const SHORTCUTS = [
   {
+    vec: "lavice",
     to: "/skoly#objednavka",
     title: "Chcete workshop?",
     text: "Objednávka má vlastní formulář, vyřídíme ji rychleji.",
   },
-  { to: "/partneri#schuzka", title: "Jste z firmy?", text: "Navrhneme schůzku a pošleme nabídku." },
-  { to: "/zapoj-se#prihlaska", title: "Chceš do týmu?", text: "Vyplň přihlášku, stačí dvě minuty." },
-];
+  {
+    vec: "stul",
+    to: "/partneri#schuzka",
+    title: "Jste z firmy?",
+    text: "Navrhneme schůzku a pošleme nabídku.",
+  },
+  {
+    vec: "mikina",
+    to: "/zapoj-se#prihlaska",
+    title: "Chceš do týmu?",
+    text: "Vyplň přihlášku, stačí dvě minuty.",
+  },
+] as const;
 
 const LOGOS = [
   ["na světlé pozadí", "/brand/i4f-plna-tmava.svg"],
@@ -33,10 +44,11 @@ export default function Contact() {
   return (
     <>
       <PageHero
+        vec="telefon"
         title="Napište nám"
         lead="Čteme všechno a odpovídáme do pěti pracovních dnů. Studenti, tykejte nám."
       />
-      <section className="wrap sec grid gap-14 lg:grid-cols-[7fr_4fr] lg:gap-20">
+      <section className="wrap sec grid gap-14 lg:grid-cols-[7fr_5fr] lg:gap-20">
         <Form
           polite
           form="contact"
@@ -92,21 +104,9 @@ export default function Contact() {
               )}
             </dl>
           )}
-          <ul className="space-y-6">
-            {SHORTCUTS.map((s) => (
-              <li key={s.to} className="border-t border-border pt-4">
-                <Link to={s.to} className="group block">
-                  <span className="h3 tight block decoration-2 underline-offset-4 group-hover:underline">
-                    {s.title}
-                  </span>
-                  <span className="mt-1 block text-muted">{s.text}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div id="media" className="border-t border-border pt-4">
-            <h2 className="h3">Pro média</h2>
-            <p className="mt-2">Logo ve vektorech a pravidla, jak ho použít.</p>
+          <div id="media">
+            <h2 className="h2">Pro média</h2>
+            <p className="lead mt-3">Logo ve vektorech a pravidla, jak ho použít.</p>
             <ul className="mt-2">
               {LOGOS.map(([label, href]) => (
                 <li key={href}>
@@ -124,6 +124,15 @@ export default function Contact() {
           </div>
         </div>
       </section>
+      <nav aria-label="Rychlejší cesty">
+        <Zed cols={3}>
+          {SHORTCUTS.map((s) => (
+            <Dlazdice key={s.to} vec={s.vec} to={s.to} title={s.title} as="span">
+              {s.text}
+            </Dlazdice>
+          ))}
+        </Zed>
+      </nav>
     </>
   );
 }

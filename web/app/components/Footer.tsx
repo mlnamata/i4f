@@ -50,7 +50,7 @@ export function Footer() {
             width={136}
             height={92}
             loading="lazy"
-            className="h-20 w-auto"
+            className="h-28 w-auto"
           />
           <p className="lead mt-6 max-w-sm">
             Studenti učí studenty zacházet s penězi. Lekce, hra, workshopy ve školách a konference.
@@ -60,7 +60,7 @@ export function Footer() {
         <nav aria-label="Patička" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {COLUMNS.map((c) => (
             <div key={c.title}>
-              <h2 className="text-base font-semibold tracking-normal text-border">{c.title}</h2>
+              <h2 className="tight !normal-case text-2xl text-spark">{c.title}</h2>
               <ul className="mt-2">
                 {c.links.map((l) => (
                   <li key={l.to}>
@@ -75,7 +75,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="wrap pb-8">
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-muted pt-6">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 pt-6">
           {site.association && (
             <p className="small">
               {site.association.name}, IČO {site.association.ico}

@@ -1,4 +1,5 @@
 import { CONSENTS } from "../../supabase/functions/_shared/consents";
+import { PLOCHA, type Tone } from "../../design/veci";
 import { Form } from "../components/Form";
 import { PageHero } from "../components/PageHero";
 import { PAGES } from "../content/pages";
@@ -7,46 +8,42 @@ import { pageMeta } from "../lib/seo";
 
 export const meta = () => pageMeta(PAGES.zapojSe);
 
+const TONES: Tone[] = ["modra", "oranzova", "zelena", "ruzova"];
+
 export default function Join() {
   return (
     <>
       <PageHero
         title="Přidej se, zaučíme tě"
         lead="Nemusíš umět finance. Stačí, že ti vadí, jak málo se o nich mluví, a že přijdeš, když řekneš, že přijdeš."
-        photo="priprava"
+        vec="mikina"
       >
         <a href="#prihlaska" className="btn btn-main">
           Vyplnit přihlášku
         </a>
       </PageHero>
-      <section className="wrap sec">
-        <h2 className="h2">Vyber si podle času</h2>
-        <ul className="mt-10 grid gap-5 lg:grid-cols-2">
-          {ROLES.map((r) => (
+      <section>
+        <h2 className="h2 wrap pb-10 pt-16 md:pb-14 md:pt-24">Vyber si podle času</h2>
+        <ul className="grid md:grid-cols-2">
+          {ROLES.map((r, i) => (
             <li
               key={r.key}
-              className="flex flex-col justify-between gap-8 rounded-xl border border-border p-6 md:p-8"
+              className={`flex flex-col gap-6 px-4 py-10 md:px-10 md:py-14 ${PLOCHA[TONES[i]]}`}
             >
               <div>
-                <h3 className="text-2xl">{r.title}</h3>
-                <p className="mt-2 text-lg text-muted">{r.what}</p>
+                <h3 className="huge text-[clamp(3.25rem,6.2vw,6.25rem)] uppercase !leading-[0.92]">
+                  {r.title}
+                </h3>
+                <p className="lead mt-4 max-w-lg">{r.what}</p>
               </div>
-              <dl className="grid gap-x-8 gap-y-3 border-t border-border pt-4 sm:grid-cols-[2fr_3fr]">
-                <div>
-                  <dt className="small text-muted">Kolik času</dt>
-                  <dd className="font-semibold">{r.time}</dd>
-                </div>
-                <div>
-                  <dt className="small text-muted">Co z toho</dt>
-                  <dd className="font-semibold">{r.gain}</dd>
-                </div>
-              </dl>
+              <p className="tight mt-auto text-3xl leading-tight">{r.time}</p>
+              <p className="max-w-lg text-lg">{r.gain}</p>
             </li>
           ))}
         </ul>
       </section>
-      <section id="prihlaska" className="bg-mist">
-        <div className="wrap sec grid gap-10 lg:grid-cols-[4fr_8fr] lg:gap-16">
+      <section id="prihlaska" className="bg-mark">
+        <div className="wrap sec grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <div>
             <h2 className="h2">Přihláška</h2>
             <p className="lead mt-5">

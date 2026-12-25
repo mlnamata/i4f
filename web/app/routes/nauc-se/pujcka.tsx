@@ -132,7 +132,7 @@ function ShortLoan() {
           na poplatcích {kc((fee * 365) / days)}.
         </p>
       </div>
-      <div className="flex h-72 items-end gap-3 border-b border-border md:h-80 md:gap-6">
+      <div className="flex h-80 items-end gap-3 border-b-4 border-ink md:h-[28rem] md:gap-6">
         {[
           { label: "Úvěr v bance", value: 0.1, h: 0.7, tone: "bg-reserve", text: "kolem 10 %" },
           { label: "Kreditka", value: 0.25, h: 1.7, tone: "bg-ink", text: "kolem 25 %" },
@@ -140,7 +140,7 @@ function ShortLoan() {
         ].map((b) => (
           <div key={b.label} className="flex h-full flex-1 flex-col justify-end">
             <p className="leading-tight">{b.label}</p>
-            <p className={`tight tnum mb-2 leading-none ${b.h > 2 ? "text-3xl md:text-5xl" : "text-2xl"}`}>
+            <p className={`huge tnum mb-3 mt-1 ${b.h > 2 ? "text-5xl md:text-8xl" : "text-2xl md:text-3xl"}`}>
               {b.text}
             </p>
             <div className={b.tone} style={{ height: `${Math.max(1, b.h) * 0.62}%` }} />
@@ -186,7 +186,7 @@ function Instalments() {
         />
       </div>
       <div aria-live="polite">
-        <div className="flex h-24 text-paper">
+        <div className="flex h-32 text-xl text-paper">
           <div className="flex items-end bg-ink p-3" style={{ flexGrow: 18_000, flexBasis: 0 }}>
             <span>
               Mobil <strong className="tnum">{kc(18_000)}</strong>
@@ -196,7 +196,10 @@ function Instalments() {
         </div>
         <p className="lead mt-5">
           Splátka <strong className="tnum">{kc(monthly)}</strong> měsíčně vypadá snesitelně. Dohromady ale
-          mobil přeplatíš o <mark className="tight tnum whitespace-nowrap text-3xl">{kc(extra)}</mark>
+          mobil přeplatíš o{" "}
+          <mark className="huge tnum mt-3 block w-fit whitespace-nowrap bg-paper !px-4 !py-3 text-6xl md:text-8xl">
+            {kc(extra)}
+          </mark>
         </p>
         <p className="mt-3">
           Kdybys stejnou splátku odkládal stranou, máš na něj za{" "}

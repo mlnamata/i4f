@@ -17,7 +17,7 @@ const MORE = [
 ];
 
 const item = ({ isActive }: { isActive: boolean }) =>
-  `inline-flex min-h-11 items-center font-semibold decoration-2 underline-offset-8 hover:text-brandtext ${isActive ? "text-brandtext underline" : ""}`;
+  `tight inline-flex min-h-11 items-center text-[1.375rem] hover:text-spark ${isActive ? "text-spark" : ""}`;
 
 export function Header() {
   const { pathname } = useLocation();
@@ -49,10 +49,10 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="relative z-20 border-b border-border bg-paper">
+    <header className="on-dark relative z-20 bg-ink text-paper">
       <div className="wrap flex items-center justify-between gap-6 py-3">
         <Link to="/" aria-label="Invest4Future, úvodní stránka" className="flex min-h-11 items-center">
-          <img src="/brand/i4f-tmava.svg" alt="" width={65} height={44} className="h-10 w-auto" />
+          <img src="/brand/i4f-svetla.svg" alt="" width={65} height={44} className="h-10 w-auto" />
         </Link>
         <nav aria-label="Hlavní" className="hidden items-center gap-8 lg:flex">
           {NAV.map((n) => (
@@ -60,25 +60,25 @@ export function Header() {
               {n.label}
             </NavLink>
           ))}
-          <PlayLink className="btn btn-main min-h-11 px-5 py-2 text-base">Zahrát si hru</PlayLink>
+          <PlayLink className="btn btn-main min-h-11 px-5 py-2 !text-xl">Zahrát si hru</PlayLink>
         </nav>
         {/* Nabídka na mobilu funguje i bez JavaScriptu. */}
         <details ref={menu} className="group lg:hidden" onToggle={(e) => setOpen(e.currentTarget.open)}>
-          <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-lg border border-muted px-4 font-semibold [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center tight rounded-lg bg-spark px-4 text-xl text-ink [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">Menu</span>
             <span className="hidden group-open:inline">Zavřít</span>
           </summary>
           <nav
             aria-label="Hlavní"
-            className="absolute inset-x-0 top-full h-[calc(100dvh-4.25rem)] overflow-y-auto bg-paper px-4 pb-10 pt-4"
+            className="absolute inset-x-0 top-full h-[calc(100dvh-4.25rem)] overflow-y-auto bg-ink px-4 pb-10 pt-2"
           >
-            <ul className="bars">
+            <ul>
               {NAV.map((n) => (
                 <li key={n.to}>
                   <NavLink
                     to={n.to}
                     className={({ isActive }) =>
-                      `tight block py-3.5 text-2xl leading-tight ${isActive ? "text-brandtext" : ""}`
+                      `huge block py-2 text-[3.25rem] uppercase !leading-none ${isActive ? "text-spark" : ""}`
                     }
                   >
                     {n.label}
@@ -86,7 +86,7 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <ul className="mt-2 grid grid-cols-2 gap-x-4 border-t border-border pt-4">
+            <ul className="mt-2 grid grid-cols-2 gap-x-4 pt-4">
               {MORE.map((n) => (
                 <li key={n.to}>
                   <NavLink to={n.to} className="link inline-flex min-h-11 items-center">

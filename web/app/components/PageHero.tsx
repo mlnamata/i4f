@@ -1,35 +1,51 @@
 import type { ReactNode } from "react";
+import type { Vec } from "../../design/veci";
 import type { FotoName } from "../content/foto";
+import { Pruh } from "./Obrazek";
 import { Photo } from "./Photo";
 
-/** Hlavička stránky: vlevo slib a jedna akce, vpravo fotka nebo předmět, o který na stránce jde. */
+/** Hlavička stránky: obří nadpis a vedle něj, nebo pod ním, obrázek přes celou plochu. */
 export function PageHero(props: {
   title: ReactNode;
   lead?: ReactNode;
+  vec?: Vec;
   photo?: FotoName;
   caption?: string;
-  art?: ReactNode;
   children?: ReactNode;
 }) {
-  const side = props.photo || props.art;
+  const text = (
+    <>
+      <h1 className="h1">{props.title}</h1>
+      {props.lead && <p className="lead mt-5 max-w-xl">{props.lead}</p>}
+      {props.children && (
+        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">{props.children}</div>
+      )}
+    </>
+  );
+  if (props.vec)
+    return (
+      <Pruh vec={props.vec} flip first className="hlava">
+        {text}
+      </Pruh>
+    );
   return (
-    <section className="border-b border-border bg-mist">
-      <div
-        className={`wrap grid gap-10 py-12 md:py-16 ${side ? "lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-20" : "lg:py-24"}`}
-      >
+    <section className="on-brand bg-brand text-onbrand">
+      <div className="wrap grid gap-x-16 gap-y-5 pb-10 pt-10 md:pt-14 lg:grid-cols-[7fr_5fr] lg:items-end">
+        <h1 className="h1">{props.title}</h1>
         <div>
-          <h1 className="h1 max-w-4xl">{props.title}</h1>
-          {props.lead && <p className="lead mt-5 max-w-xl text-muted">{props.lead}</p>}
+          {props.lead && <p className="lead max-w-xl">{props.lead}</p>}
           {props.children && (
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">{props.children}</div>
+            <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">{props.children}</div>
           )}
         </div>
-        {props.photo ? (
-          <Photo name={props.photo} caption={props.caption} className="aspect-[3/2]" first />
-        ) : (
-          props.art
-        )}
       </div>
+      <Photo
+        name={props.photo!}
+        first
+        sizes="100vw"
+        className="aspect-[4/3] max-h-[38rem] sm:aspect-[2/1] lg:aspect-[21/9]"
+      />
+      {props.caption && <p className="wrap small py-3">{props.caption}</p>}
     </section>
   );
 }

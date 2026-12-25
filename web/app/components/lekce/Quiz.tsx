@@ -26,7 +26,7 @@ export function Quiz({ questions, onDone }: { questions: Question[]; onDone: () 
           return (
             <li key={q.q}>
               <fieldset>
-                <legend className="text-xl font-bold leading-snug">{q.q}</legend>
+                <legend className="tight text-3xl leading-tight">{q.q}</legend>
                 <div className="mt-4 space-y-2">
                   {q.options.map((o, n) => {
                     const state =
@@ -46,7 +46,7 @@ export function Quiz({ questions, onDone }: { questions: Question[]; onDone: () 
                         onClick={() => {
                           if (picked === null) setAnswers(answers.map((a, k) => (k === i ? n : a)));
                         }}
-                        className={`block min-h-12 w-full rounded-lg border-2 px-4 py-2.5 text-left leading-snug transition-colors duration-150 ${state}`}
+                        className={`block min-h-12 w-full rounded-lg border-[3px] px-4 py-3 text-left text-lg font-semibold leading-snug transition-colors duration-150 ${state}`}
                       >
                         {o}
                       </button>

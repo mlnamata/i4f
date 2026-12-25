@@ -125,7 +125,7 @@
     @apply hover:bg-paper hover:text-ink;
   }
   .btn:disabled {
-    @apply cursor-not-allowed bg-border text-ink;
+    @apply cursor-not-allowed border-2 border-current bg-transparent text-ink;
   }
   .link {
     @apply underline decoration-2 underline-offset-4 hover:decoration-4;
@@ -135,14 +135,6 @@
     @apply rounded-lg;
   }
 
-  /* Papír s natrženým spodním okrajem, jen pro účtenku na stránce 404 */
-  .tear {
-    --zub: 12px;
-    padding-bottom: calc(var(--zub) + 0.75rem);
-    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--zub)
-      100%;
-    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--zub) 100%;
-  }
   /* Výpis: řádky oddělené linkou */
   .bars > * + * {
     @apply border-t-2 border-current;

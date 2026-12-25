@@ -30,7 +30,7 @@ interface Props {
 }
 
 const control =
-  "mt-1.5 block w-full rounded-lg border border-muted bg-paper px-3 text-base text-ink aria-[invalid=true]:border-error";
+  "mt-1.5 block w-full rounded-lg border-2 border-ink bg-paper px-3 text-lg text-ink aria-[invalid=true]:border-error";
 
 export function Form({ form, fields, consent, submit, success, polite = false }: Props) {
   const id = useId();
@@ -125,7 +125,7 @@ export function Form({ form, fields, consent, submit, success, polite = false }:
         ref={done}
         tabIndex={-1}
         role="status"
-        className="panel bg-paper p-6 text-ink outline-none md:p-10"
+        className="panel on-light bg-paper p-6 text-ink outline-none md:p-10"
       >
         <p className="stamp text-reserve md:text-4xl">Přijato</p>
         <p className="h3 tight mt-6 ">{success.title}</p>
@@ -291,7 +291,7 @@ export function Form({ form, fields, consent, submit, success, polite = false }:
 /** Dokud není nastavený server, formulář se vůbec neukáže, ať nikdo nepíše do prázdna. */
 function FormClosed({ polite }: { polite: boolean }) {
   return (
-    <div className="self-start rounded-xl border border-border bg-paper p-6 text-ink md:p-10">
+    <div className="on-light self-start rounded-lg bg-paper p-6 text-ink ring-2 ring-ink md:p-10">
       <p className="stamp text-error">Ještě neotevřeno</p>
       <p className="h3 tight mt-6 ">Formulář spustíme se startem projektu</p>
       <p className="mt-3 max-w-prose text-lg">

@@ -49,16 +49,14 @@ export default function JobLesson() {
         </p>
       }
     >
-      <section className="wrap grid gap-12 py-12 md:py-20 lg:grid-cols-[7fr_5fr] lg:gap-16">
-        <Contract />
-        <div className="lg:pt-6">
-          <h2 className="h2">Pět míst, kam se podívat</h2>
-          <p className="lead mt-4">
-            Klikni ve smlouvě na zvýrazněný text. Dvě z těch vět jsou v pořádku a tři ne.
-          </p>
-        </div>
-      </section>
       <Lab
+        title="Pět míst, kam se podívat"
+        intro="Klikni ve smlouvě na zvýrazněný text. Dvě z těch vět jsou v pořádku a tři ne."
+      >
+        <Contract />
+      </Lab>
+      <Lab
+        pink
         title="Kolik ti z dohody přijde"
         intro="Zkus posunout odměnu z 12 499 na 12 500 Kč. Jedna koruna navíc tě připraví o skoro patnáct set."
       >
@@ -118,12 +116,10 @@ const CLAUSES = [
 function Contract() {
   const [open, setOpen] = useState<string | null>(null);
   return (
-    <div className="rounded-xl border border-border bg-paper px-5 py-8 md:px-10 md:py-12">
-      <p className="tight text-3xl leading-none md:text-4xl">Dohoda o provedení práce</p>
-      <p className="small mt-2 text-muted">
-        Vymyšlená smlouva, podobné věty se v těch skutečných ale objevují.
-      </p>
-      <ol className="mt-6 space-y-3 text-lg">
+    <div className="rounded-lg bg-paper px-5 py-8 md:px-10 md:py-12">
+      <p className="tight text-4xl leading-none md:text-6xl">Dohoda o provedení práce</p>
+      <p className="mt-3">Vymyšlená smlouva, podobné věty se v těch skutečných ale objevují.</p>
+      <ol className="mt-8 space-y-4 text-xl md:text-2xl">
         {CLAUSES.map((c) => (
           <li key={c.id}>
             <button
@@ -136,7 +132,7 @@ function Contract() {
             </button>
             {open === c.id && (
               <p
-                className={`mt-2 border-l-2 py-2 pl-4 text-base ${c.ok ? "border-reserve" : "border-error"}`}
+                className={`mt-2 max-w-3xl p-5 text-lg leading-snug text-paper ${c.ok ? "bg-reserve" : "bg-error"}`}
               >
                 {c.why}
               </p>
@@ -165,7 +161,7 @@ function AgreementCalc() {
             {(["dpp", "dpc"] as const).map((k) => (
               <label
                 key={k}
-                className="flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-lg border border-muted px-5 font-bold has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2"
+                className="flex min-h-12 flex-1 cursor-pointer items-center justify-center rounded-lg border-[3px] border-ink px-5 text-xl font-bold has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2"
               >
                 <input
                   type="radio"
@@ -198,7 +194,7 @@ function AgreementCalc() {
               key={v}
               type="button"
               onClick={() => setGross(v)}
-              className="tnum min-h-11 rounded-lg border border-muted px-4 font-bold hover:bg-ink hover:text-paper"
+              className="tnum min-h-11 rounded-lg border-[3px] border-ink px-4 font-bold hover:bg-ink hover:text-paper"
             >
               {kc(v)}
             </button>
@@ -211,7 +207,7 @@ function AgreementCalc() {
           onChange={setSigned}
         />
       </div>
-      <div className="panel self-start bg-paper p-6 md:p-8" aria-live="polite">
+      <div className="panel on-dark self-start bg-reserve p-6 text-paper md:p-10" aria-live="polite">
         <dl className="tnum space-y-2 text-lg">
           {[
             ["Odměna", kc(p.gross)],
@@ -223,11 +219,9 @@ function AgreementCalc() {
               <dd>{value}</dd>
             </div>
           ))}
-          <div className="flex items-baseline justify-between gap-4 border-t border-border pt-4">
+          <div className="flex flex-wrap items-end justify-between gap-4 pt-6">
             <dt className="font-bold">Na ruku</dt>
-            <dd className="tight whitespace-nowrap text-3xl leading-none sm:text-5xl">
-              <mark>{kc(p.net)}</mark>
-            </dd>
+            <dd className="huge whitespace-nowrap text-6xl md:text-8xl">{kc(p.net)}</dd>
           </div>
         </dl>
         <p className="mt-5">

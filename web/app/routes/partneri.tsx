@@ -1,5 +1,6 @@
 import { CONSENTS } from "../../supabase/functions/_shared/consents";
 import { Form } from "../components/Form";
+import { Dlazdice, Zed } from "../components/Dlazdice";
 import { PageHero } from "../components/PageHero";
 import { PAGES } from "../content/pages";
 import { site } from "../content/site";
@@ -9,18 +10,21 @@ export const meta = () => pageMeta(PAGES.partneri);
 
 const GAINS = [
   {
+    vec: "hodiny",
     title: "Mluvíte s nimi ve správnou chvíli",
     text: "Třeťáci, čtvrťáci a vysokoškoláci zrovna řeší první účet, první smlouvu a první práci. Na Summitu jich čekáme 300.",
   },
   {
+    vec: "mikina",
     title: "Poznáte lidi, které byste chtěli do týmu",
     text: "Finalisté I4F Challenge řeší vaše zadání a obhajují ho před vámi. Stáže a brigády nabídnete v kariérní zóně.",
   },
   {
+    vec: "tiskarna",
     title: "Máte co ukázat ve zprávě o udržitelnosti",
     text: "Po akci dostanete počty studentů, škol a výsledky testu před workshopem a po něm. Žádné odhady dojmů.",
   },
-];
+] as const;
 
 const PACKAGES = [
   {
@@ -63,7 +67,7 @@ export default function Partners() {
       <PageHero
         title="Sedněte si s nimi k jednomu stolu"
         lead="Než si vyberou banku a zaměstnavatele. I4F učí studenty zacházet s penězi a propojuje je s lidmi, kteří o penězích rozhodují. Připravujeme první ročník a hledáme firmy, které u něj chtějí být od začátku."
-        photo="schuzka"
+        vec="stul"
       >
         <a href="#schuzka" className="btn btn-main">
           Domluvit schůzku
@@ -75,76 +79,74 @@ export default function Partners() {
         )}
       </PageHero>
 
-      <section className="wrap sec">
-        <h2 className="h2 max-w-3xl">Co z toho budete mít</h2>
-        <div className="mt-10 grid gap-10 md:grid-cols-3">
+      <section>
+        <h2 className="h2 wrap pb-10 pt-16 md:pb-14 md:pt-24">Co z toho budete mít</h2>
+        <Zed cols={3}>
           {GAINS.map((g) => (
-            <div key={g.title} className="border-t border-border pt-5">
-              <h3 className="h3">{g.title}</h3>
-              <p className="mt-2 text-muted">{g.text}</p>
+            <Dlazdice key={g.title} vec={g.vec} title={g.title}>
+              {g.text}
+            </Dlazdice>
+          ))}
+        </Zed>
+      </section>
+
+      <section className="wrap sec">
+        <h2 className="h2">Čtyři způsoby, jak pomoct</h2>
+        <ul className="mt-10 grid gap-2 md:grid-cols-2">
+          {PACKAGES.map((p) => (
+            <li key={p.title} className="flex flex-col bg-mark p-5 md:p-8">
+              <h3 className="huge text-5xl uppercase !leading-[0.95] md:text-6xl">{p.title}</h3>
+              <p className="mt-1 text-lg">{p.count}</p>
+              <p className="mt-6 text-lg leading-snug">
+                <strong>Dáte</strong> {p.gives}.
+              </p>
+              <p className="mt-3 text-lg leading-snug">
+                <strong>Dostanete:</strong> {p.gets}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="lead mt-6 max-w-prose">
+          Ceny vám pošleme spolu s nabídkou na jednu stranu. Každou platbu uvidíte na transparentním účtu
+          spolku.
+        </p>
+      </section>
+
+      <section>
+        <div className="wrap grid gap-x-16 gap-y-4 pb-10 md:pb-14 lg:grid-cols-2 lg:items-end">
+          <h2 className="h2">Pravidla řekneme rovnou</h2>
+          <div>
+            <p className="lead">
+              Díky nim nás školy pustí do tříd a studenti nám věří. Podepisuje je každý partner.
+            </p>
+            <a
+              href="/materialy/eticky-kodex.pdf"
+              className="link inline-flex min-h-11 items-center text-lg font-bold"
+            >
+              Etický kodex (PDF)
+            </a>
+          </div>
+        </div>
+        <div className="grid md:grid-cols-2">
+          {[true, false].map((ok) => (
+            <div key={String(ok)} className={ok ? "bg-reserve text-paper" : "bg-fun text-ink"}>
+              <div
+                className={`px-4 py-10 md:px-8 md:py-16 ${ok ? "xl:pl-[max(2rem,calc((100vw-1320px)/2+2rem))]" : ""}`}
+              >
+                <h3 className="huge text-[clamp(5rem,11vw,10rem)] uppercase">{ok ? "Ano" : "Ne"}</h3>
+                <ul className="lead mt-6 max-w-lg space-y-4">
+                  {RULES.filter((r) => r.ok === ok).map((r) => (
+                    <li key={r.text}>{r.text}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="bg-mist">
-        <div className="wrap sec">
-          <h2 className="h2">Čtyři způsoby, jak pomoct</h2>
-          <ul className="bars mt-8 rounded-xl border border-border bg-paper">
-            {PACKAGES.map((p) => (
-              <li
-                key={p.title}
-                className="grid gap-x-10 gap-y-3 px-4 py-6 md:grid-cols-[4fr_3fr_6fr] md:px-7"
-              >
-                <div>
-                  <h3 className="h3">{p.title}</h3>
-                  <p className="text-muted">{p.count}</p>
-                </div>
-                <p>
-                  <span className="small block text-muted">Dáte</span>
-                  {p.gives}
-                </p>
-                <p>
-                  <span className="small block text-muted">Dostanete</span>
-                  {p.gets}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 max-w-prose">
-            Ceny vám pošleme spolu s nabídkou na jednu stranu. Každou platbu uvidíte na transparentním účtu
-            spolku.
-          </p>
-        </div>
-      </section>
-
-      <section className="wrap sec grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div>
-          <h2 className="h2">Pravidla řekneme rovnou</h2>
-          <p className="lead mt-5">
-            Díky nim nás školy pustí do tříd a studenti nám věří. Podepisuje je každý partner.
-          </p>
-          <a
-            href="/materialy/eticky-kodex.pdf"
-            className="link mt-5 inline-flex min-h-11 items-center text-lg font-bold"
-          >
-            Etický kodex (PDF)
-          </a>
-        </div>
-        <ul className="bars">
-          {RULES.map((r) => (
-            <li key={r.text} className="flex items-baseline gap-5 py-4 text-lg leading-snug">
-              <span className={`w-10 shrink-0 font-semibold ${r.ok ? "text-reserve" : "text-error"}`}>
-                {r.ok ? "Ano" : "Ne"}
-              </span>
-              {r.text}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="schuzka" className="border-t border-border bg-mist">
-        <div className="wrap sec grid gap-10 lg:grid-cols-[4fr_8fr] lg:gap-16">
+      <section id="schuzka" className="bg-mark">
+        <div className="wrap sec grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <div>
             <h2 className="h2">Dvacet minut vám řekne víc než prezentace</h2>
             <p className="lead mt-5">

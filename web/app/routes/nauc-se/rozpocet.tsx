@@ -101,17 +101,20 @@ function Envelopes() {
           "Všechno má svoje místo."
         )}
       </p>
-      <ul className="mt-5 grid gap-3 grid-cols-2 lg:grid-cols-5">
+      <ul className="-mx-4 mt-6 grid grid-cols-2 md:mx-0 lg:grid-cols-5">
         {ENVELOPES.map((e) => (
-          <li key={e.key} className={`flex flex-col p-4 ${e.tone}`}>
+          <li
+            key={e.key}
+            className={`flex flex-col p-4 md:p-6 ${e.tone} ${"fixed" in e ? "max-lg:col-span-2" : ""}`}
+          >
             <span className="font-bold leading-tight">{e.label}</span>
-            <span className="tight tnum mt-1 text-4xl leading-none">{kc(money[e.key] * 1000)}</span>
+            <span className="huge tnum mt-2 text-5xl xl:text-6xl">{kc(money[e.key] * 1000)}</span>
             <span
               aria-hidden
-              className="my-3 flex min-h-4 flex-wrap content-start gap-1 lg:my-4 lg:min-h-[4.25rem]"
+              className="my-3 flex min-h-4 flex-wrap content-start gap-1 lg:my-4 lg:min-h-[7rem]"
             >
               {Array.from({ length: money[e.key] }, (_, i) => (
-                <span key={i} className="h-4 w-4 rounded-full bg-spark ring-1 ring-inset ring-ink/40" />
+                <span key={i} className="h-6 w-6 rounded-full bg-spark ring-2 ring-inset ring-ink" />
               ))}
             </span>
             {"fixed" in e ? (
@@ -152,7 +155,7 @@ function Round(props: { label: string; disabled: boolean; onClick: () => void; c
       aria-label={props.label}
       disabled={props.disabled}
       onClick={props.onClick}
-      className="h-11 w-11 rounded-full border border-current text-2xl font-bold leading-none hover:bg-mark hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+      className="h-11 w-11 rounded-full border-[3px] border-current text-2xl font-bold leading-none hover:bg-mark hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
     >
       {props.children}
     </button>
@@ -183,9 +186,11 @@ function Month({ money }: { money: Record<Key, number> }) {
       : "Do rezervy nejde nic, takže příští rozbitá věc dopadne stejně.",
   ];
   return (
-    <div className="panel mt-8 max-w-3xl bg-paper p-6 md:p-8">
-      <h3 className="h3">{covered ? "Pračka tě nepoložila" : "Tenhle měsíc bolel"}</h3>
-      <ul className="mt-4 space-y-3 text-lg">
+    <div className="panel mt-8 bg-paper p-6 md:p-10">
+      <h3 className="huge text-5xl uppercase md:text-7xl">
+        {covered ? "Pračka tě nepoložila" : "Tenhle měsíc bolel"}
+      </h3>
+      <ul className="mt-6 grid gap-x-12 gap-y-4 text-lg md:grid-cols-2">
         {notes.map((n) => (
           <li key={n}>{n}</li>
         ))}

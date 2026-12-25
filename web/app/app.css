@@ -8,27 +8,45 @@
     @apply mx-auto w-full max-w-content px-4 md:px-8;
   }
   .sec {
-    @apply py-16 md:py-28;
+    @apply py-16 md:py-24;
   }
   .h1 {
-    font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+    font-size: clamp(3.5rem, 8.2vw, 8.25rem);
+    line-height: 0.98;
   }
   .h2 {
-    font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+    font-size: clamp(2.9rem, 5.6vw, 5.5rem);
   }
   .h3 {
-    @apply text-[1.375rem] leading-[1.2];
+    @apply text-[1.75rem] leading-[1.05] md:text-[2rem];
+  }
+  /* Vedle obrázku má nadpis jen půlku šířky. */
+  .hlava .h1 {
+    font-size: clamp(3.4rem, 6.6vw, 7rem);
+  }
+  .hlava > div {
+    @apply lg:min-h-[32rem];
+  }
+  /* Hrana snímku se ztratí v barvě plochy. */
+  .dole {
+    -webkit-mask: linear-gradient(to top, #0000, #000 14%);
+    mask: linear-gradient(to top, #0000, #000 14%);
+  }
+  .prolnout {
+    -webkit-mask: linear-gradient(to top, #0000, #000 18%);
+    mask: linear-gradient(to top, #0000, #000 18%);
+  }
+  @media (min-width: 1024px) {
+    .prolnout {
+      -webkit-mask: linear-gradient(to left, #0000, #000 10%);
+      mask: linear-gradient(to left, #0000, #000 10%);
+    }
+    .prolnout.zprava {
+      -webkit-mask: linear-gradient(to right, #0000, #000 10%);
+      mask: linear-gradient(to right, #0000, #000 10%);
+    }
   }
   .lead {
     @apply text-lg leading-normal md:text-xl md:leading-normal;
-  }
-  /* Účtenka vyjede ze štěrbiny pokladny */
-  .receipt-slip {
-    animation: receipt 1.5s steps(14) both;
-  }
-  @keyframes receipt {
-    from {
-      transform: translateY(-101%);
-    }
   }
 }
