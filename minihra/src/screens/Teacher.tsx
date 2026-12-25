@@ -24,7 +24,7 @@ interface Overview {
   mistakes: { event: string; choice: string; count: number }[];
 }
 
-const field = "mt-1 h-12 w-full rounded-lg border border-muted bg-paper px-3 text-base";
+const field = "mt-1 h-12 w-full rounded-lg border-2 border-ink bg-paper px-3 text-base";
 
 export default function Teacher() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -137,7 +137,7 @@ function Classes({ session }: { session: Session }) {
 
   return (
     <Step title="Vaše třídy">
-      <p className="mt-2 small text-muted">
+      <p className="mt-2 small">
         Přihlášení: {session.user.email}.{" "}
         <button type="button" className="link" onClick={() => supabase.auth.signOut()}>
           Odhlásit se
@@ -203,13 +203,13 @@ function ClassCard({ klass }: { klass: Klass }) {
   }, [load]);
 
   return (
-    <article className="border-t border-border pt-5">
-      <h2 className="text-2xl">
+    <article className="bg-mark p-5 md:p-8">
+      <h2 className="text-4xl md:text-5xl">
         {klass.school_name}
         {klass.grade && `, ${klass.grade}`}
       </h2>
-      <p className="mt-4 small text-muted">Kód pro žáky</p>
-      <p className="tight mt-1 inline-block rounded-lg bg-mist px-4 py-1 text-5xl font-extrabold tracking-widest">
+      <p className="mt-4 small">Kód pro žáky</p>
+      <p className="huge mt-1 inline-block bg-ink px-5 pb-3 pt-4 text-6xl tracking-widest text-paper md:text-8xl">
         {klass.code}
       </p>
       {failed && <p className="mt-4 text-error">Výsledky se nepodařilo načíst.</p>}
@@ -236,7 +236,7 @@ function ClassCard({ klass }: { klass: Klass }) {
           </dl>
           {data.mistakes.length > 0 && (
             <>
-              <h3 className="mt-6 font-bold">O čem si promluvit</h3>
+              <h3 className="mt-6 text-2xl">O čem si promluvit</h3>
               <ul className="mt-2 space-y-1">
                 {data.mistakes.map((m) => {
                   const label = choiceLabel(m.event, m.choice);

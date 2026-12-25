@@ -6,29 +6,31 @@ import { PAGES } from "../app/content/pages.ts";
 import { colors } from "../design/tokens.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-// Údaj v pravém dolním rohu: [popisek, částka]
+// Obrázek předmětu a barva jeho pozadí, stejná jako na stránce (design/veci.ts)
 const LOOK = {
-  domu: ["Na účet", "26 058 Kč"],
-  "nauc-se": ["Sedm lekcí", "zdarma"],
-  "vyplatni-paska": ["Hrubá mzda", "32 000 Kč"],
-  brigada: ["Limit na DPP", "12 500 Kč"],
-  rozpocet: ["Nájem", "9 000 Kč"],
-  pujcka: ["RPSN", "1 410 %"],
-  sporeni: ["Úrok", "5 %*"],
-  investovani: ["Dnes", "−33 %"],
-  podvody: ["Zpráva", "Doplaťte 29 Kč"],
-  slovnicek: ["Co je to", "RPSN?"],
-  hra: ["Rok 1 z 10", "Zbývá 9 000 Kč"],
-  skoly: ["Cena pro školu", "0 Kč"],
-  summit: ["Podzim 2027", "300 studentů"],
-  partneri: ["Na našich akcích", "bez prodeje"],
-  "zapoj-se": ["Měsíčně", "2 hodiny"],
+  domu: ["student", "brand"],
+  "nauc-se": ["uctenka", "brand"],
+  "vyplatni-paska": ["nuzky", "reserve"],
+  brigada: ["tac", "fun"],
+  rozpocet: ["obalky", "ink"],
+  pujcka: ["hacek", "brand"],
+  sporeni: ["ucet", "fun"],
+  investovani: ["schody", "ink"],
+  podvody: ["balik", "reserve"],
+  slovnicek: ["lupa", "reserve"],
+  hra: ["mobil", "fun"],
+  skoly: ["lavice", "ink"],
+  summit: ["stul", "brand"],
+  partneri: ["stul", "brand"],
+  "zapoj-se": ["mikina", "fun"],
 };
 const data = async (path, type) => `data:${type};base64,${(await readFile(root + path)).toString("base64")}`;
-const [base, czech, naBarve] = await Promise.all([
+const [base, czech, naBarve, svetla, tmava] = await Promise.all([
   data("design/fonts/archivo-zaklad.woff2", "font/woff2"),
   data("design/fonts/archivo-cestina.woff2", "font/woff2"),
   data("public/brand/i4f-na-barve.svg", "image/svg+xml"),
+  data("public/brand/i4f-svetla.svg", "image/svg+xml"),
+  data("public/brand/i4f-tmava.svg", "image/svg+xml"),
 ]);
 await mkdir(`${root}public/og`, { recursive: true });
 
@@ -45,25 +47,33 @@ await Promise.all(
     const title = headline
       .replace(/(?<=^| )([kszvuoai]) /gi, "$1\u00a0")
       .replace(/(\d) (?=\d|tisíc)/g, "$1\u00a0");
-    const [label, value] = LOOK[og] ?? [];
+    const [vec, tone] = LOOK[og] ?? ["lupa", "reserve"];
+    const student = vec === "student";
+    const pic = await data(
+      student ? "public/img/student-1100.webp" : `design/veci/${vec}-1248.webp`,
+      "image/webp",
+    );
+    const dark = tone === "ink" || tone === "reserve";
+    const logo = tone === "brand" ? naBarve : dark ? svetla : tmava;
+    const longest = Math.max(...title.split(/[ -]/).map((w) => w.length));
     await page.setContent(`<!doctype html><style>
     @font-face { font-family: Archivo; src: url(${base}); font-weight: 400 900; font-stretch: 62% 100%; }
     @font-face { font-family: Archivo; src: url(${czech}); font-weight: 400 900; font-stretch: 62% 100%; unicode-range: U+0100-017F; }
     body { margin: 0; height: 630px; box-sizing: border-box; padding: 58px 68px; overflow: hidden; position: relative;
-      background: ${colors.brand}; color: ${colors.onbrand}; font-family: Archivo; }
-    h1 { margin: 0; font-weight: 700; font-stretch: 88%; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; max-width: 1060px;
-      font-size: ${title.length > 34 ? 88 : title.length > 22 ? 100 : 116}px; }
-    img { position: absolute; left: 68px; bottom: 58px; height: 92px; }
-    .slip { position: absolute; right: 68px; bottom: 54px; background: ${colors.paper}; color: ${colors.ink};
-      border-radius: 14px; padding: 18px 28px 16px; font-size: 25px; }
-    .slip b { display: block; font-weight: 700; font-stretch: 86%; letter-spacing: -0.015em; font-size: 54px; line-height: 1.05; }
-  </style><h1>${title}</h1><img src="${naBarve}">${label ? `<div class="slip">${label}<b>${value}</b></div>` : ""}`);
+      background: ${colors[tone]}; color: ${dark ? colors.paper : colors.ink}; font-family: Archivo; }
+    h1 { position: relative; margin: 0; width: 600px; font-weight: 900; font-stretch: 62%; text-transform: uppercase; letter-spacing: -0.005em;
+      line-height: 0.97; text-wrap: balance; font-size: ${Math.min(title.length > 32 ? 96 : title.length > 22 ? 112 : 134, Math.round(1250 / longest))}px; }
+    .logo { position: absolute; left: 68px; bottom: 50px; height: 84px; }
+    .pic { position: absolute; right: 0; top: 0; width: 640px; height: 630px; object-fit: cover;
+      -webkit-mask: linear-gradient(to right, #0000, #000 14%); }
+    .student { position: absolute; right: 24px; top: 0; width: 500px; }
+  </style><img class="${student ? "student" : "pic"}" src="${pic}"><h1>${title}</h1><img class="logo" src="${logo}">`);
     await page.evaluate(() => document.fonts.ready);
     const hit = await page.evaluate(() => {
       const range = document.createRange();
       range.selectNodeContents(document.querySelector("h1"));
       const low = Math.max(...[...range.getClientRects()].map((r) => r.bottom));
-      return low > 630 - 58 - 92;
+      return low > 630 - 50 - 84;
     });
     if (hit) console.error(`Nadpis se dotýká loga: ${og}`);
     await page.screenshot({ path: `${root}public/og/${og}.png` });

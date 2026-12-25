@@ -105,7 +105,7 @@ export function JuniorGame({ setup, saved, onQuit, onProgress, onDone }: Props) 
       }
     >
       {game.phase === "allocate" && (
-        <div className="flex-1 bg-mark">
+        <div className="on-pink flex-1 bg-mark">
           <div className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-8 sm:py-9">
             <Step key={month} title={`${JUNIOR_MONTHS[game.month]}: máš ${kc(game.income)}`}>
               <p className="mt-3 max-w-prose text-lg leading-snug">
@@ -155,7 +155,7 @@ export function JuniorGame({ setup, saved, onQuit, onProgress, onDone }: Props) 
               </div>
               <button
                 type="button"
-                className="btn mt-6 w-full bg-ink text-paper hover:bg-brand hover:text-onbrand sm:w-auto"
+                className="btn btn-main mt-6 w-full sm:w-auto"
                 onClick={confirm}
               >
                 {event ? "Rozdělit peníze" : "Další měsíc"}

@@ -25,7 +25,7 @@ export function WealthChart({ mine, balanced }: { mine: number[]; balanced: numb
   return (
     <figure>
       <figcaption className="space-y-1">
-        <span className="tnum block small text-muted">Na konci {shown + 1}. roku</span>
+        <span className="tnum block small">Na konci {shown + 1}. roku</span>
         <Key label="Ty" value={mine[shown]} dashed={false} />
         <Key
           label="Vyváženě: nejdřív rezerva na 6 měsíců, zbytek pravidelně investovat"
@@ -74,7 +74,7 @@ export function WealthChart({ mine, balanced }: { mine: number[]; balanced: numb
         </summary>
         <table className="tnum w-full text-left small">
           <thead>
-            <tr className="border-b border-border">
+            <tr className="border-b-2 border-ink">
               <th className="py-2 font-medium">Rok</th>
               <th className="py-2 text-right font-medium">Ty</th>
               <th className="py-2 text-right font-medium">Vyváženě</th>
@@ -82,7 +82,7 @@ export function WealthChart({ mine, balanced }: { mine: number[]; balanced: numb
           </thead>
           <tbody>
             {mine.map((v, i) => (
-              <tr key={i} className="border-b border-border">
+              <tr key={i} className="border-b-2 border-ink">
                 <td className="py-2">{i + 1}.</td>
                 <td className="py-2 text-right">{kc(v)}</td>
                 <td className="py-2 text-right">{kc(balanced[i])}</td>

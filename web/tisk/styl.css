@@ -15,16 +15,26 @@ body {
 h1,
 h2,
 h3 {
-  font-weight: 700;
-  font-stretch: 88%;
-  letter-spacing: -0.018em;
-  line-height: 1.1;
   text-wrap: balance;
   break-after: avoid;
 }
+/* Nadpisy mají stejný řez jako logo a jako na webu. */
+h1,
+h2,
+.huge {
+  font-weight: 900;
+  font-stretch: 62%;
+  letter-spacing: -0.005em;
+  line-height: 1;
+}
+h1,
+h2 {
+  text-transform: uppercase;
+}
 h3 {
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  font-weight: 800;
+  font-stretch: 68%;
+  line-height: 1.15;
 }
 p {
   text-wrap: pretty;
@@ -41,9 +51,8 @@ mark {
   box-decoration-break: clone;
 }
 .tight {
-  font-weight: 700;
-  font-stretch: 86%;
-  letter-spacing: -0.015em;
+  font-weight: 800;
+  font-stretch: 66%;
 }
 .brand {
   background: var(--brand);
@@ -73,7 +82,7 @@ mark {
   color: var(--paper);
 }
 .mist {
-  background: var(--mist);
+  background: var(--mark);
 }
 .red {
   background: var(--error);
@@ -99,13 +108,13 @@ mark {
   break-after: auto;
 }
 .page h1 {
-  font-size: 34pt;
+  font-size: 46pt;
 }
 .page h2 {
-  font-size: 20pt;
+  font-size: 28pt;
 }
 .page h3 {
-  font-size: 13pt;
+  font-size: 15pt;
 }
 .page .lead {
   font-size: 13.5pt;
@@ -138,16 +147,16 @@ mark {
   padding: 1.7mm 4mm;
 }
 .bars > * + * {
-  border-top: 0.25mm solid var(--border);
+  border-top: 0.4mm solid var(--ink);
 }
 .box {
-  border: 0.25mm solid var(--muted);
-  border-radius: 2mm;
+  border: 0.5mm solid var(--ink);
+  border-radius: 1.5mm;
   background: var(--paper);
   color: var(--ink);
 }
 .line {
-  border-bottom: 0.25mm solid var(--muted);
+  border-bottom: 0.4mm solid var(--ink);
   height: 9mm;
 }
 .check {
@@ -184,9 +193,9 @@ ul {
   break-after: page;
 }
 .cover h1 {
-  font-size: 48pt;
-  line-height: 1.08;
-  margin-top: 26mm;
+  font-size: 84pt;
+  line-height: 0.95;
+  margin-top: 14mm;
 }
 .cover .lead {
   font-size: 17pt;
@@ -194,10 +203,27 @@ ul {
   max-width: 135mm;
   margin-top: 9mm;
 }
-.cover .art {
+/* Snímek vyplní spodek titulní strany a nahoře se rozplyne do její barvy. */
+.cover .pic {
   position: absolute;
-  right: 17mm;
-  bottom: 20mm;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 158mm;
+  object-fit: cover;
+  -webkit-mask: linear-gradient(to bottom, #0000, #000 14%);
+  mask: linear-gradient(to bottom, #0000, #000 14%);
+}
+.pas {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.pas img {
+  align-self: stretch;
+  object-fit: cover;
+  -webkit-mask: linear-gradient(to right, #0000, #000 14%);
+  mask: linear-gradient(to right, #0000, #000 14%);
 }
 .cover .bottom {
   margin-top: auto;
@@ -211,7 +237,7 @@ ul {
   gap: 12mm;
 }
 .band h1 {
-  font-size: 27pt;
+  font-size: 36pt;
 }
 .md {
   padding: 0 17mm;
@@ -220,11 +246,11 @@ ul {
   padding-top: 8mm;
 }
 .md h2 {
-  font-size: 17pt;
-  margin: 9mm 0 3.5mm;
+  font-size: 23pt;
+  margin: 9mm 0 3mm;
 }
 .md h3 {
-  font-size: 12.5pt;
+  font-size: 14.5pt;
   margin: 5.5mm 0 2mm;
 }
 .md > :first-child {
@@ -262,11 +288,11 @@ ul {
   width: 100%;
   border-collapse: collapse;
   margin: 3mm 0 5mm;
-  border-bottom: 0.25mm solid var(--muted);
 }
 .md th {
   text-align: left;
-  border-bottom: 0.5mm solid var(--brand);
+  background: var(--ink);
+  color: var(--paper);
   padding: 1.8mm 3mm;
 }
 .md td {
@@ -280,7 +306,7 @@ ul {
   break-inside: avoid;
 }
 .md tbody tr + tr td {
-  border-top: 0.25mm solid var(--border);
+  border-top: 0.4mm solid var(--ink);
 }
 .md thead:not(:has(th:not(:empty))) {
   display: none;
@@ -293,8 +319,7 @@ ul {
   width: 60%;
 }
 .md blockquote {
-  background: var(--mist);
-  border-radius: 2mm;
+  background: var(--mark);
   padding: 4mm 5mm 1.5mm;
   margin: 3mm 0 5mm;
   break-inside: avoid;
@@ -314,7 +339,7 @@ ul {
   padding: 9mm 17mm 6mm;
 }
 .dense .band h1 {
-  font-size: 22pt;
+  font-size: 29pt;
 }
 .dense .md {
   font-size: var(--text, 10.1pt);
@@ -322,7 +347,7 @@ ul {
   padding-top: 5mm;
 }
 .dense .md h3 {
-  font-size: 12pt;
+  font-size: 13pt;
   margin: 3.4mm 0 1.2mm;
 }
 .dense .md p,

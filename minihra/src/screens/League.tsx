@@ -32,17 +32,18 @@ export default function League() {
           {Array.isArray(rows) && rows.length > 0 && (
             <ol>
               {rows.map((r, i) => (
-                <li key={i} className="flex items-baseline gap-4 border-b border-border py-4">
-                  <span className="tnum w-8 tight text-2xl font-extrabold">{i + 1}</span>
+                <li
+                  key={i}
+                  className="mb-1.5 flex items-center gap-5 bg-mark px-5 py-4 first:bg-brand first:text-onbrand"
+                >
+                  <span className="huge tnum w-12 text-5xl">{i + 1}</span>
                   <span className="flex-1">
-                    <span className="block font-bold">{r.school_name}</span>
-                    <span className="small text-muted">
+                    <span className="tight block text-2xl leading-tight">{r.school_name}</span>
+                    <span className="small">
                       {[r.grade, plural(r.games, "hra", "hry", "her")].filter(Boolean).join(", ")}
                     </span>
                   </span>
-                  <span className="tnum tight text-2xl font-extrabold">
-                    {r.avg_score.toLocaleString("cs-CZ")}
-                  </span>
+                  <span className="huge tnum text-5xl">{r.avg_score.toLocaleString("cs-CZ")}</span>
                 </li>
               ))}
             </ol>

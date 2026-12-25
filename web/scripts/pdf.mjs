@@ -1,7 +1,7 @@
 // Vysází příručky, pracovní listy, plakát a šablony ve vzhledu I4F.
 // Zdroje: dokumenty v docs/ a minihra/ (Markdown), stránky v web/tisk/.
 // Použití: npm run pdf -w web [-- část názvu]
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
@@ -12,21 +12,21 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 const only = process.argv[2];
 const PUBLIC = "web/public/materialy/";
 
-// lead = titulní strana s barvou, onePage = natěsno na jednu A4
+// lead = titulní strana s obrázkem `vec` a jeho barvou, onePage = natěsno na jednu A4
 const DOCS = [
   { from: "minihra/02-metodika-pro-ucitele.md", to: `${PUBLIC}metodika-prvnich-10-let.pdf`, tone: "brand" },
   {
     from: "docs/08-prirucka-lektora.md",
     to: `${PUBLIC}prirucka-lektora.pdf`,
-    tone: "brand",
-    art: ["Do tašky", "testy", "propisky", "flashka", "redukce", "voda"],
+    tone: "ink",
+    vec: "lavice",
     lead: "Jak vést devadesát minut o penězích, co dělat, když třída mlčí, a co nikdy neříkat.",
   },
   {
     from: "docs/09-prirucka-ambasadora.md",
     to: `${PUBLIC}prirucka-ambasadora.pdf`,
     tone: "brand",
-    art: ["První měsíc", "zahrát si hru", "najít učitele", "domluvit workshop", "rozběhnout ligu"],
+    vec: "batoh",
     lead: "První čtyři týdny, zprávy k odeslání a osm věcí, které na škole fungují.",
   },
   { from: "docs/10-pruvodce-pro-hosty.md", to: `${PUBLIC}prirucka-mentora.pdf`, tone: "brand" },
@@ -50,7 +50,7 @@ const DOCS = [
     from: "docs/11-provozni-prirucka-summitu.md",
     to: "docs/pdf/provozni-prirucka-summitu.pdf",
     tone: "brand",
-    art: ["Ten den", "8:30 registrace", "9:30 zahájení", "13:15 mentoring", "17:00 odchod"],
+    vec: "stul",
     lead: "Kdo, kdy a kde. Pro tým a dobrovolníky, vytisknout a mít v kapse.",
   },
 ];
@@ -75,7 +75,21 @@ const [base, czech, tmava, svetla, naBarve, jednobarevna, styl] = await Promise.
   readFile(`${root}web/tisk/styl.css`, "utf8"),
 ]);
 const logo = { tmava, svetla, naBarve, jednobarevna };
-const foto = await asset("web/public/img/trida-1600.webp", "image/webp");
+// Obrázky předmětů z web/design/veci. Barva plochy k nim patří podle design/veci.ts.
+const veci = Object.fromEntries(
+  await Promise.all(
+    (await readdir(`${root}web/design/veci`)).map(async (file) => [
+      file.replace(/(-1248)?\.webp$/, ""),
+      await asset(`web/design/veci/${file}`, "image/webp"),
+    ]),
+  ),
+);
+const foto = {
+  hodina: await asset("web/public/img/hodina-1600.webp", "image/webp"),
+  kulaty: await asset("web/public/img/kulaty-1600.webp", "image/webp"),
+  parta: await asset("web/public/img/parta-1600.webp", "image/webp"),
+  student: await asset("web/public/img/student-1100.webp", "image/webp"),
+};
 const vars = `:root { ${Object.entries(colors)
   .map(([name, value]) => `--${name}: ${value};`)
   .join(" ")} }`;
@@ -114,10 +128,7 @@ async function markdown(doc) {
     .replace(/<input[^>]*>\s*|☐\s*/g, "");
   const mark = doc.tone === "ink" ? svetla : naBarve;
   const head = doc.lead
-    ? `<section class="cover ${doc.tone}"><img class="logo" style="height:18mm;align-self:flex-start" src="${mark}" alt="I4F"><h1>${title}</h1><p class="lead">${doc.lead}</p><div class="art box" style="width:92mm;padding:7mm 8mm;font-size:16pt"><p class="tight" style="font-size:18pt;margin-bottom:3mm">${doc.art[0]}</p><ul class="check">${doc.art
-        .slice(1)
-        .map((t) => `<li>${t}</li>`)
-        .join("")}</ul></div><p class="bottom">Invest4Future, projekt studentů pro studenty</p></section>`
+    ? `<section class="cover ${doc.tone}"><img class="logo" style="height:18mm;align-self:flex-start" src="${mark}" alt="I4F"><h1>${title}</h1><p class="lead">${doc.lead}</p><img class="pic" src="${veci[doc.vec]}" alt=""></section>`
     : `<header class="band ${doc.tone}"><h1>${title}</h1><img class="logo" src="${mark}" alt="I4F"></header>`;
   const css = `@page { size: A4; margin: ${doc.onePage ? "0 0 5mm" : "15mm 0 14mm"}; } @page :first { margin-top: 0; ${doc.lead ? "margin-bottom: 0;" : ""} }`;
   const missing = source.match(/\[DOPLNIT/g)?.length ?? 0;
@@ -135,7 +146,7 @@ async function markdown(doc) {
 async function layout(doc) {
   const { default: render, size } = await import(`../tisk/${doc.from}.mjs`);
   const css = `@page { size: ${size.join(" ")}; margin: 0; } :root { --w: ${size[0]}; --h: ${size[1]}; }`;
-  return { ...doc, fixed: true, html: html(doc.title, css, `<body>${render({ logo, foto })}</body>`) };
+  return { ...doc, fixed: true, html: html(doc.title, css, `<body>${render({ logo, foto, veci })}</body>`) };
 }
 
 const wanted = (list) => list.filter((d) => !only || d.to.includes(only));
@@ -215,7 +226,7 @@ if (!only || "sablony".includes(only)) {
   const { default: posts } = await import("../tisk/site.mjs");
   await mkdir(`${root}docs/sablony`, { recursive: true });
   await Promise.all(
-    posts({ logo }).map(async (p) => {
+    posts({ logo, foto, veci }).map(async (p) => {
       const page = await browser.newPage({ viewport: { width: p.width, height: p.height } });
       await page.setContent(html(p.file, "", `<body>${p.html}</body>`));
       await page.evaluate(() => document.fonts.ready);

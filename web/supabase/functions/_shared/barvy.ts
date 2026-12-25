@@ -2,7 +2,7 @@
 export const C = {
   ink: "#1B2230",
   paper: "#FFFFFF",
-  mist: "#F4F5F8",
+  mist: "#FFF0E2",
   muted: "#565E6C",
   border: "#CFD4DD",
   spark: "#FF7F1F",

@@ -11,7 +11,7 @@ export interface Segment {
 export const SEGMENT = {
   costs: "bg-ink text-paper",
   payments: "bg-error text-paper",
-  pension: "bg-border text-ink",
+  pension: "bg-paper text-ink",
   fun: "bg-fun text-ink",
   reserve: "bg-reserve text-paper",
   invest: "bg-invest text-ink",
@@ -23,11 +23,7 @@ export function Strip({ segments, label }: { segments: Segment[]; label: string 
   const total = visible.reduce((sum, s) => sum + s.value, 0);
   const summary = visible.map((s) => `${s.label} ${kc(s.value)}`).join(", ");
   return (
-    <div
-      role="img"
-      aria-label={`${label}: ${summary}`}
-      className="flex h-24 gap-0.5 overflow-hidden rounded-xl sm:h-28"
-    >
+    <div role="img" aria-label={`${label}: ${summary}`} className="flex h-24 gap-0.5 overflow-hidden sm:h-28">
       {visible.map((s) => (
         <div
           key={s.key}

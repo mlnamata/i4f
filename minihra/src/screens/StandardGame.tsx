@@ -188,7 +188,7 @@ function Allocate(props: {
     );
 
   return (
-    <div className="flex-1 bg-mark">
+    <div className="on-pink flex-1 bg-mark">
       <div className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-8 sm:py-9">
         <Step title={`Za rok vyděláš ${kc(b.income)}`}>
           <p className="mt-3 max-w-prose text-lg leading-snug">{story}</p>
@@ -225,7 +225,7 @@ function Allocate(props: {
           </div>
           <button
             type="button"
-            className="btn mt-6 w-full bg-ink text-paper hover:bg-brand hover:text-onbrand sm:w-auto"
+            className="btn btn-main mt-6 w-full sm:w-auto"
             onClick={props.onConfirm}
           >
             Rozdělit peníze
