@@ -106,7 +106,7 @@ export function JuniorGame({ setup, saved, onQuit, onProgress, onDone }: Props) 
     >
       {game.phase === "allocate" && (
         <div className="on-pink flex-1 bg-mark">
-          <div className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-8 sm:py-9">
+          <div className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-8 sm:py-5">
             <Step key={month} title={`${JUNIOR_MONTHS[game.month]}: máš ${kc(game.income)}`}>
               <p className="mt-3 max-w-prose text-lg leading-snug">
                 {game.income > JUNIOR.allowance
@@ -130,7 +130,7 @@ export function JuniorGame({ setup, saved, onQuit, onProgress, onDone }: Props) 
                   ]}
                 />
               </div>
-              <div className="mt-7 grid max-w-3xl items-end gap-5 sm:grid-cols-2 sm:gap-10">
+              <div className="mt-5 grid max-w-3xl items-end gap-5 sm:grid-cols-2 sm:gap-10">
                 <MoneySlider
                   id="fun"
                   label="Utratím"
@@ -153,7 +153,7 @@ export function JuniorGame({ setup, saved, onQuit, onProgress, onDone }: Props) 
                   </p>
                 </div>
               </div>
-              <button type="button" className="btn btn-main mt-6 w-full sm:w-auto" onClick={confirm}>
+              <button type="button" className="btn btn-main mt-4 w-full sm:w-auto" onClick={confirm}>
                 {event ? "Rozdělit peníze" : "Další měsíc"}
               </button>
             </Step>

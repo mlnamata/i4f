@@ -189,11 +189,11 @@ function Allocate(props: {
 
   return (
     <div className="on-pink flex-1 bg-mark">
-      <div className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-8 sm:py-9">
+      <div className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-8 sm:py-5">
         <Step title={`Za rok vyděláš ${kc(b.income)}`}>
           <p className="mt-3 max-w-prose text-lg leading-snug">{story}</p>
           <div className="mt-5">{strip}</div>
-          <div className="mt-7 grid gap-5 sm:grid-cols-3 sm:gap-10">
+          <div className="mt-5 grid gap-5 sm:grid-cols-3 sm:gap-10">
             <MoneySlider
               id="fun"
               label="Zábava"
@@ -223,7 +223,7 @@ function Allocate(props: {
               onChange={set("invest")}
             />
           </div>
-          <button type="button" className="btn btn-main mt-6 w-full sm:w-auto" onClick={props.onConfirm}>
+          <button type="button" className="btn btn-main mt-4 w-full sm:w-auto" onClick={props.onConfirm}>
             Rozdělit peníze
           </button>
         </Step>

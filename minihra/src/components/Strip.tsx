@@ -23,12 +23,12 @@ export function Strip({ segments, label }: { segments: Segment[]; label: string 
   const total = visible.reduce((sum, s) => sum + s.value, 0);
   const summary = visible.map((s) => `${s.label} ${kc(s.value)}`).join(", ");
   return (
-    <div role="img" aria-label={`${label}: ${summary}`} className="flex h-24 gap-0.5 overflow-hidden sm:h-28">
+    <div role="img" aria-label={`${label}: ${summary}`} className="flex h-20 gap-0.5 overflow-hidden">
       {visible.map((s) => (
         <div
           key={s.key}
           style={{ flexGrow: s.value, flexBasis: 0 }}
-          className={`small min-w-1 overflow-hidden p-2 leading-tight sm:p-3 ${s.className}`}
+          className={`small min-w-1 overflow-hidden p-2 leading-tight sm:px-3 ${s.className}`}
         >
           {s.value / total > 0.2 && (
             <>

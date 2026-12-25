@@ -13,7 +13,10 @@ interface Props {
 /** Obálka roste s částkou. Nejmenší má 60 %, aby byla pořád vidět. */
 export function Obalka({ id, share }: { id: keyof typeof OBALKY; share: number }) {
   return (
-    <span aria-hidden className="flex h-28 items-end justify-center sm:h-56">
+    <span
+      aria-hidden
+      className="flex h-28 items-end justify-center sm:h-[clamp(5rem,calc(60vh-22rem),14rem)]"
+    >
       <img
         src={OBALKY[id]}
         alt=""
@@ -30,7 +33,7 @@ export function MoneySlider({ id, label, value, amount, note, onChange }: Props)
   return (
     <div className="grid grid-cols-[5.5rem_1fr] items-end gap-4 sm:block">
       <Obalka id={id} share={value} />
-      <div className="sm:mt-4">
+      <div className="sm:mt-3">
         <div className="flex items-baseline justify-between gap-3">
           <label htmlFor={id} className="tight text-2xl">
             {label}
@@ -51,7 +54,7 @@ export function MoneySlider({ id, label, value, amount, note, onChange }: Props)
           aria-describedby={`${id}-note`}
           onChange={(e) => onChange(Number(e.target.value))}
         />
-        <p id={`${id}-note`} className="small leading-snug sm:min-h-16">
+        <p id={`${id}-note`} className="small leading-snug sm:min-h-12">
           {note}
         </p>
       </div>

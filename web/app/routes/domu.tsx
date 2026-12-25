@@ -64,8 +64,8 @@ export default function Home() {
     <>
       <section className="on-brand overflow-hidden bg-brand text-onbrand">
         <div className="wrap grid gap-x-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <div className="pb-6 pt-10 md:pt-16 lg:pb-20 lg:pt-20">
-            <h1 className="huge text-[clamp(4.4rem,11.6vw,11.5rem)] uppercase !leading-[0.95]">
+          <div className="pb-6 pt-10 md:pt-16 lg:pb-12 lg:pt-12">
+            <h1 className="huge text-[clamp(4.4rem,11.6vw,11.5rem)] lg:text-[clamp(5rem,min(9.4vw,13vh),11.5rem)] uppercase !leading-[0.95]">
               Na&nbsp;pásce 26&nbsp;tisíc. Zbyde ti&nbsp;devět.
             </h1>
             <p className="lead mt-7 max-w-xl">
