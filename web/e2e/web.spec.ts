@@ -22,6 +22,7 @@ for (const { path, title } of pages) {
     const response = await page.goto(path);
     expect(response!.status()).toBe(200);
     await expect(page).toHaveTitle(title);
+    await expect(page.locator("body")).not.toContainText("[DOPLNIT");
     await expect(page.locator("h1")).toHaveCount(1);
     await check(page);
     expect(problems).toEqual([]);

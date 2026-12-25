@@ -63,16 +63,24 @@ export default function Privacy() {
         <div className="max-w-prose space-y-12">
           <section>
             <h2 className="h3">Kdo za údaje odpovídá</h2>
-            <p className="mt-3">
-              {association
-                ? `Správcem je ${association.name}, IČO ${association.ico}, ${association.address}.`
-                : "[DOPLNIT: správce údajů, tedy název spolku, IČO a sídlo]"}{" "}
-              Kontakt: {site.email ?? "[DOPLNIT: e-mail]"}.
-            </p>
+            {association && site.email ? (
+              <p className="mt-3">
+                Správcem je {association.name}, IČO {association.ico}, {association.address}. Kontakt:{" "}
+                {site.email}.
+              </p>
+            ) : (
+              <p className="mt-3">
+                Formuláře a hra za třídu jsou zatím zavřené, takže od vás žádné údaje nechceme ani neukládáme.
+                Než je otevřeme, bude tady jméno, sídlo a e-mail správce. Web běží u služby Vercel, která
+                stejně jako každý hosting při načtení stránky zpracuje vaši IP adresu.
+              </p>
+            )}
           </section>
 
           <section>
-            <h2 className="h3">Jaké údaje, proč a jak dlouho</h2>
+            <h2 className="h3">
+              {association ? "Jaké údaje, proč a jak dlouho" : "Co si uložíme, až formuláře otevřeme"}
+            </h2>
             <ul className="mt-4 space-y-6">
               {PURPOSES.map((p) => (
                 <li key={p.what} className="border-t border-border pt-4">

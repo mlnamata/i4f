@@ -1485,9 +1485,9 @@ Sbíráme jen to, co potřebujeme. Partneři od nás žádné údaje studentů n
 
 ### Kdo za údaje odpovídá
 
-[DOPLNIT: správce údajů, tedy název spolku, IČO a sídlo] Kontakt: [DOPLNIT: e-mail].
+Formuláře a hra za třídu jsou zatím zavřené, takže od vás žádné údaje nechceme ani neukládáme. Než je otevřeme, bude tady jméno, sídlo a e-mail správce. Web běží u služby Vercel, která stejně jako každý hosting při načtení stránky zpracuje vaši IP adresu.
 
-### Jaké údaje, proč a jak dlouho
+### Co si uložíme, až formuláře otevřeme
 
 #### Novinky e-mailem
 
