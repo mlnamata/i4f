@@ -24,8 +24,9 @@ import {
 import { EventCard } from "../components/EventCard";
 import { Bar } from "../components/Bar";
 import { MoneySlider } from "../components/MoneySlider";
-import { Page, Progress, Stats, Step } from "../components/Screen";
+import { Progress, Shell, Split, Stats, Step } from "../components/Screen";
 import { SEGMENT, Strip } from "../components/Strip";
+import { UDALOST } from "../lib/obrazky";
 import { shift, type Shares } from "../lib/shares";
 
 interface Props {
@@ -75,8 +76,7 @@ export function StandardGame({ setup, saved, onQuit, onProgress, onDone }: Props
   }
 
   return (
-    <Page
-      tone={game.phase !== "allocate" && !closing ? "event" : "plain"}
+    <Shell
       header={
         <>
           <Bar>
@@ -89,7 +89,7 @@ export function StandardGame({ setup, saved, onQuit, onProgress, onDone }: Props
               </button>
             </span>
           </Bar>
-          <div className="mt-4">
+          <div className="mt-2">
             <Progress now={year} total={STANDARD.years} label="Průběh hry" />
           </div>
           <Stats
@@ -116,6 +116,8 @@ export function StandardGame({ setup, saved, onQuit, onProgress, onDone }: Props
       {(game.phase === "event" || (game.phase === "summary" && !closing)) && (
         <EventCard
           key={`e${year}`}
+          vec={UDALOST[currentEvent(game).id]}
+          round={game.year}
           title={currentEvent(game).title}
           text={currentEvent(game).text(game)}
           choices={currentEvent(game).choices.map((c) => ({
@@ -129,7 +131,7 @@ export function StandardGame({ setup, saved, onQuit, onProgress, onDone }: Props
         />
       )}
       {closing && <YearEnd key={`y${year}`} game={game} onNext={nextYear} />}
-    </Page>
+    </Shell>
   );
 }
 
@@ -148,70 +150,89 @@ function Allocate(props: {
   const mood = funEffect(split.fun, b.income);
   const set = (key: keyof Shares) => (value: number) => onChange(shift(shares, key, value));
 
+  const strip = (
+    <Strip
+      label="Roční příjem"
+      segments={[
+        {
+          key: "costs",
+          label: "Výdaje",
+          value: Math.min(b.housing + b.living, b.income),
+          className: SEGMENT.costs,
+        },
+        { key: "payments", label: "Splátky", value: b.payments, className: SEGMENT.payments },
+        { key: "pension", label: "Penzijko", value: b.pension, className: SEGMENT.pension },
+        { key: "fun", label: "Zábava", value: split.fun, className: SEGMENT.fun },
+        { key: "reserve", label: "Rezerva", value: split.reserve, className: SEGMENT.reserve },
+        { key: "invest", label: "Investice", value: split.invest, className: SEGMENT.invest },
+      ]}
+    />
+  );
+  const story = `${
+    b.shortfall > 0
+      ? `Na bydlení a běžný život to nestačí, chybí ${kc(b.shortfall)}. Co nepokryje rezerva, jde do dluhu s úrokem ${percent(STANDARD.debtRate)}.`
+      : `Bydlení a běžný život spolknou ${kc(b.housing + b.living)}.${b.payments > 0 ? ` Dalších ${kc(b.payments)} šlo na splátky.` : ""}${b.pension > 0 ? ` Na penzijko odešlo ${kc(b.pension)}.` : ""}`
+  } ${b.free > 0 ? `Rozděl zbylých ${kc(b.free)} do tří obálek.` : b.shortfall > 0 ? "" : "Letos nezbylo nic."}`;
+
+  if (b.free <= 0)
+    return (
+      <Split vec="prazdna">
+        <Step title={`Za rok vyděláš ${kc(b.income)}`}>
+          <p className="mt-4 text-xl leading-snug">{story}</p>
+          <div className="mt-6 rounded-lg bg-paper p-1.5">{strip}</div>
+          <button type="button" className="btn btn-main mt-7 w-full sm:w-auto" onClick={props.onConfirm}>
+            Pokračovat
+          </button>
+        </Step>
+      </Split>
+    );
+
   return (
-    <Step title={`Za rok vyděláš ${kc(b.income)}`}>
-      <p className="mt-3 max-w-prose text-lg">
-        {b.shortfall > 0
-          ? `Na bydlení a běžný život to nestačí, chybí ${kc(b.shortfall)}. Co nepokryje rezerva, jde do dluhu s úrokem ${percent(STANDARD.debtRate)}.`
-          : `Bydlení a běžný život spolknou ${kc(b.housing + b.living)}.${b.payments > 0 ? ` Dalších ${kc(b.payments)} šlo na splátky.` : ""}${b.pension > 0 ? ` Na penzijko odešlo ${kc(b.pension)}.` : ""} ${b.free > 0 ? `Rozděl zbylých ${kc(b.free)}.` : "Letos nezbylo nic."}`}
-      </p>
-      <div className="mt-6">
-        <Strip
-          label="Roční příjem"
-          segments={[
-            {
-              key: "costs",
-              label: "Výdaje",
-              value: Math.min(b.housing + b.living, b.income),
-              className: SEGMENT.costs,
-            },
-            { key: "payments", label: "Splátky", value: b.payments, className: SEGMENT.payments },
-            { key: "pension", label: "Penzijko", value: b.pension, className: SEGMENT.pension },
-            { key: "fun", label: "Zábava", value: split.fun, className: SEGMENT.fun },
-            { key: "reserve", label: "Rezerva", value: split.reserve, className: SEGMENT.reserve },
-            { key: "invest", label: "Investice", value: split.invest, className: SEGMENT.invest },
-          ]}
-        />
+    <div className="flex-1 bg-mark">
+      <div className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-8 sm:py-9">
+        <Step title={`Za rok vyděláš ${kc(b.income)}`}>
+          <p className="mt-3 max-w-prose text-lg leading-snug">{story}</p>
+          <div className="mt-5">{strip}</div>
+          <div className="mt-7 grid gap-5 sm:grid-cols-3 sm:gap-10">
+            <MoneySlider
+              id="fun"
+              label="Zábava"
+              value={shares.fun}
+              amount={split.fun}
+              note={
+                mood > 0
+                  ? `Spokojenost +${mood}`
+                  : `Méně než ${percent(STANDARD.fun.low)} příjmu, spokojenost −${-mood}`
+              }
+              onChange={set("fun")}
+            />
+            <MoneySlider
+              id="reserve"
+              label="Rezerva"
+              value={shares.reserve}
+              amount={split.reserve}
+              note={`Spořicí účet, 3 % ročně. Pokryje ${reserveMonths.toFixed(1).replace(".", ",")} měsíce výdajů, cíl je 6.`}
+              onChange={set("reserve")}
+            />
+            <MoneySlider
+              id="invest"
+              label="Investice"
+              value={shares.invest}
+              amount={split.invest}
+              note="Fiktivní ETF Svět 100. Někdy roste, někdy padá."
+              onChange={set("invest")}
+            />
+          </div>
+          <button
+            type="button"
+            className="btn mt-6 w-full bg-ink text-paper hover:bg-brand hover:text-onbrand sm:w-auto"
+            onClick={props.onConfirm}
+          >
+            Rozdělit peníze
+          </button>
+        </Step>
       </div>
-      {b.free > 0 && (
-        <div className="mt-8 space-y-6">
-          <MoneySlider
-            id="fun"
-            label="Zábava"
-            swatch="bg-fun"
-            value={shares.fun}
-            amount={split.fun}
-            note={
-              mood > 0
-                ? `Spokojenost +${mood}`
-                : `Méně než ${percent(STANDARD.fun.low)} příjmu, spokojenost −${-mood}`
-            }
-            onChange={set("fun")}
-          />
-          <MoneySlider
-            id="reserve"
-            label="Rezerva"
-            swatch="bg-reserve"
-            value={shares.reserve}
-            amount={split.reserve}
-            note={`Spořicí účet, 3 % ročně. Pokryje ${reserveMonths.toFixed(1).replace(".", ",")} měsíce výdajů, cíl je 6.`}
-            onChange={set("reserve")}
-          />
-          <MoneySlider
-            id="invest"
-            label="Investice"
-            swatch="bg-invest"
-            value={shares.invest}
-            amount={split.invest}
-            note="Fiktivní ETF Svět 100. Někdy roste, někdy padá."
-            onChange={set("invest")}
-          />
-        </div>
-      )}
-      <button type="button" className="btn btn-main mt-8 w-full sm:w-auto" onClick={props.onConfirm}>
-        {b.free > 0 ? "Rozdělit peníze" : "Pokračovat"}
-      </button>
-    </Step>
+    </div>
   );
 }
 
@@ -243,29 +264,31 @@ function YearEnd({ game, onNext }: { game: GameState; onNext: () => void }) {
   ].filter((r) => r.show);
 
   return (
-    <Step title={`Konec ${game.year + 1}. roku`}>
-      <p className="mt-6 text-lg">Tvoje čisté jmění</p>
-      <p className="tnum mt-4 text-7xl font-black leading-none [font-stretch:66%] sm:text-9xl">
-        <mark>{kc(worth)}</mark>
-      </p>
-      <p className="mt-3 text-lg">
-        {worth === before
-          ? "Stejně jako loni."
-          : `O ${kc(Math.abs(worth - before))} ${worth > before ? "víc" : "míň"} než ${game.year === 0 ? "na začátku" : "loni"}.`}
-      </p>
-      {rows.length > 0 && (
-        <dl className="bars mt-8 border border-border">
-          {rows.map((r) => (
-            <div key={r.label} className="flex justify-between gap-4 px-4 py-3">
-              <dt>{r.label}</dt>
-              <dd className="tnum font-bold">{r.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      <button type="button" className="btn btn-main mt-8 w-full sm:w-auto" onClick={onNext}>
-        {last ? "Ukázat výsledek" : "Další rok"}
-      </button>
-    </Step>
+    <Split vec={worth < before ? "draha" : game.reserve + game.etf + game.pension > 0 ? "schody" : "prazdna"}>
+      <Step title={`Konec ${game.year + 1}. roku`}>
+        <p className="mt-6 text-xl">Tvoje čisté jmění</p>
+        <p className="huge tnum mt-2 whitespace-nowrap text-[clamp(4rem,17vw,8rem)] text-spark lg:text-[clamp(4rem,8vw,8rem)]">
+          {kc(worth)}
+        </p>
+        <p className="mt-4 text-xl">
+          {worth === before
+            ? "Stejně jako loni."
+            : `O ${kc(Math.abs(worth - before))} ${worth > before ? "víc" : "míň"} než ${game.year === 0 ? "na začátku" : "loni"}.`}
+        </p>
+        {rows.length > 0 && (
+          <dl className="mt-6 divide-y divide-muted border-y border-muted">
+            {rows.map((r) => (
+              <div key={r.label} className="flex justify-between gap-4 py-2.5">
+                <dt>{r.label}</dt>
+                <dd className="tnum whitespace-nowrap font-bold">{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <button type="button" className="btn btn-main mt-7 w-full sm:w-auto" onClick={onNext}>
+          {last ? "Ukázat výsledek" : "Další rok"}
+        </button>
+      </Step>
+    </Split>
   );
 }

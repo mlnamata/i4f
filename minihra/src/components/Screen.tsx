@@ -1,4 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { plocha, type Vec } from "../../../web/design/veci";
+import { Obrazek } from "./Obrazek";
 
 /**
  * Jeden krok hry. Po přechodu na další krok přesune fokus na nadpis, aby čtečka
@@ -11,8 +13,8 @@ export function Step({ title, children }: { title: string; children: ReactNode }
     window.scrollTo({ top: 0 });
   }, []);
   return (
-    <section className="rise">
-      <h1 ref={heading} tabIndex={-1} className="text-[2.1rem] outline-none sm:text-5xl">
+    <section>
+      <h1 ref={heading} tabIndex={-1} className="text-[clamp(3.1rem,7vw,5rem)] outline-none">
         {title}
       </h1>
       {children}
@@ -20,16 +22,43 @@ export function Step({ title, children }: { title: string; children: ReactNode }
   );
 }
 
-/** Barva pozadí říká, v jaké části kola hráč je. */
-const TONES = { plain: "bg-paper", event: "bg-mist" };
+/** Obrazovka na celou výšku: nahoře stav hry, pod ním obsah. */
+export function Shell({ header, children }: { header: ReactNode; children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh flex-col bg-paper">
+      <header className="on-dark bg-ink text-paper">
+        <div className="mx-auto max-w-6xl px-4 py-3 sm:px-8">{header}</div>
+      </header>
+      <main className="flex flex-1 flex-col">{children}</main>
+    </div>
+  );
+}
 
+const TONES = { plain: "bg-paper", vyplata: "bg-mark" };
+
+/** Stránka s jedním sloupcem. */
 export function Page(props: { header: ReactNode; tone?: keyof typeof TONES; children: ReactNode }) {
   return (
-    <div className={`flex min-h-dvh flex-col transition-colors duration-200 ${TONES[props.tone ?? "plain"]}`}>
-      <header className="on-dark bg-ink text-paper">
-        <div className="mx-auto max-w-2xl px-4 py-4 sm:px-6">{props.header}</div>
-      </header>
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6 sm:py-10">{props.children}</main>
+    <Shell header={props.header}>
+      <div className={`flex-1 ${TONES[props.tone ?? "plain"]}`}>
+        <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8 sm:py-10">{props.children}</div>
+      </div>
+    </Shell>
+  );
+}
+
+/** Půlka obrazovky je obrázek, druhá půlka text. Plocha má barvu pozadí snímku. */
+export function Split({ vec, children }: { vec: Vec; children: ReactNode }) {
+  return (
+    <div className={`grid flex-1 max-lg:grid-rows-[auto_1fr] lg:grid-cols-2 ${plocha(vec)}`}>
+      <div aria-hidden className="relative aspect-[3/2] overflow-hidden xs:aspect-[16/9] lg:aspect-auto">
+        <div key={vec} className="scena absolute inset-0">
+          <Obrazek vec={vec} sizes="(min-width: 1024px) 66vw, 100vw" />
+        </div>
+      </div>
+      <div className="flex flex-col px-4 pb-10 pt-2 lg:justify-center sm:px-8 lg:px-12 lg:py-12">
+        <div className="w-full max-w-xl max-lg:mx-auto">{children}</div>
+      </div>
     </div>
   );
 }
@@ -48,7 +77,7 @@ export function Progress({ now, total, label }: { now: number; total: number; la
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
-          className={`h-1.5 flex-1 rounded-full ${i < now - 1 ? "bg-paper" : i === now - 1 ? "bg-spark" : "bg-muted"}`}
+          className={`h-2 flex-1 ${i < now - 1 ? "bg-paper" : i === now - 1 ? "bg-spark" : "bg-muted"}`}
         />
       ))}
     </div>
@@ -57,12 +86,12 @@ export function Progress({ now, total, label }: { now: number; total: number; la
 
 export function Stats({ items }: { items: { label: string; value: string; alert?: boolean }[] }) {
   return (
-    <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+    <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-4">
       {items.map((i) => (
-        <div key={i.label}>
-          <dt className="small text-border">{i.label}</dt>
+        <div key={i.label} className="flex items-baseline justify-between gap-2 sm:block">
+          <dt className="small whitespace-nowrap text-border [font-stretch:75%]">{i.label}</dt>
           <dd
-            className={`tight tnum text-xl leading-tight sm:text-2xl ${i.alert ? "underline decoration-2 underline-offset-4" : ""}`}
+            className={`tight tnum whitespace-nowrap text-xl leading-tight sm:text-3xl ${i.alert ? "text-spark" : ""}`}
           >
             {i.value}
           </dd>

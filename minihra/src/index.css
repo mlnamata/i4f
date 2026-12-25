@@ -4,13 +4,22 @@
 @tailwind utilities;
 
 @layer utilities {
-  .rise {
-    animation: rise 220ms ease-out both;
+  /* Snímek se u hrany prolne do barvy plochy a při změně kola krátce přijede. */
+  .scena {
+    -webkit-mask: linear-gradient(to top, #0000, #000 18%);
+    mask: linear-gradient(to top, #0000, #000 18%);
+    animation: prijezd 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  @keyframes rise {
+  @media (min-width: 1024px) {
+    .scena {
+      -webkit-mask: linear-gradient(to left, #0000, #000 16%);
+      mask: linear-gradient(to left, #0000, #000 16%);
+    }
+  }
+  @keyframes prijezd {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: scale(1.08);
     }
   }
 }

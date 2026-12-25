@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
-import { Step } from "./Screen";
+import type { Vec } from "../../../web/design/veci";
+import { dopadlo } from "../lib/obrazky";
+import { Split, Step } from "./Screen";
 
 export interface ChoiceView {
   id: string;
@@ -9,6 +11,9 @@ export interface ChoiceView {
 }
 
 interface Props {
+  vec: Vec;
+  /** Pořadí kola, podle něj se střídají obrázky výsledků */
+  round: number;
   title: string;
   text: string;
   choices: ChoiceView[];
@@ -18,57 +23,55 @@ interface Props {
   onNext: () => void;
 }
 
-const TONE = {
-  good: { className: "on-dark bg-reserve text-paper", label: "Vyšlo to" },
-  bad: { className: "on-dark bg-error text-paper", label: "Tohle něco stálo" },
-  neutral: { className: "on-dark bg-ink text-paper", label: "Co se stalo" },
-};
+const TITLE = { good: "Vyšlo to", bad: "Tohle něco stálo", neutral: "Co se stalo" };
 
-export function EventCard({ title, text, choices, outcome, next, onChoose, onNext }: Props) {
+/** Událost přes celou obrazovku. Po volbě se obrázek i barva změní podle toho, jak to dopadlo. */
+export function EventCard(props: Props) {
+  const { vec, round, title, text, choices, outcome, next, onChoose, onNext } = props;
   const result = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (outcome) result.current?.focus();
+    if (!outcome) return;
+    result.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
   }, [outcome]);
   const chosen = choices.find((c) => c.id === outcome?.choice);
 
+  if (outcome && chosen)
+    return (
+      <Split vec={dopadlo(outcome.tone, round, vec)}>
+        <section ref={result} tabIndex={-1} className="outline-none">
+          <h1 className="text-[clamp(3rem,8vw,5.5rem)]">{TITLE[outcome.tone]}</h1>
+          <p className="mt-4 text-xl leading-snug">{outcome.message}</p>
+          <p className="mt-4">
+            {title}: {chosen.label}
+          </p>
+          <button type="button" className="btn btn-main mt-7 w-full sm:w-auto" onClick={onNext}>
+            {next}
+          </button>
+        </section>
+      </Split>
+    );
+
   return (
-    <Step title={title}>
-      <p className="mt-3 max-w-prose text-lg">{text}</p>
-      {!outcome || !chosen ? (
-        <ul className="mt-6 space-y-3">
+    <Split vec={vec}>
+      <Step title={title}>
+        <p className="mt-3 text-lg leading-snug sm:text-xl">{text}</p>
+        <ul className="mt-6 space-y-2.5">
           {choices.map((c) => (
             <li key={c.id}>
               <button
                 type="button"
                 disabled={c.blocked !== null}
                 onClick={() => onChoose(c.id)}
-                className="flex min-h-16 w-full flex-wrap items-baseline justify-between gap-x-4 rounded-lg border border-muted bg-paper px-4 py-4 text-left transition-colors duration-150 hover:bg-mist disabled:cursor-not-allowed disabled:border-muted disabled:bg-border disabled:text-ink"
+                className="group w-full rounded-lg bg-paper px-5 py-3.5 text-left text-ink transition-colors duration-150 hover:bg-mark disabled:cursor-not-allowed disabled:bg-border"
               >
-                <span className="text-lg font-semibold">{c.label}</span>
-                <span className="small">{c.blocked ?? c.hint}</span>
+                <span className="tight block text-2xl leading-tight">{c.label}</span>
+                <span className="block leading-snug">{c.blocked ?? c.hint}</span>
               </button>
             </li>
           ))}
         </ul>
-      ) : (
-        <div ref={result} tabIndex={-1} className="rise mt-6 outline-none">
-          <Outcome tone={outcome.tone} choice={chosen.label} message={outcome.message} />
-          <button type="button" className="btn btn-main mt-6 w-full sm:w-auto" onClick={onNext}>
-            {next}
-          </button>
-        </div>
-      )}
-    </Step>
-  );
-}
-
-function Outcome(props: { tone: keyof typeof TONE; choice: string; message: string }) {
-  const { className, label } = TONE[props.tone];
-  return (
-    <div className={`panel p-5 sm:p-7 ${className}`}>
-      <p className="tight text-3xl leading-none">{label}</p>
-      <p className="mt-3 max-w-prose text-lg leading-snug">{props.message}</p>
-      <p className="small mt-3">Tvoje volba: {props.choice}</p>
-    </div>
+      </Step>
+    </Split>
   );
 }

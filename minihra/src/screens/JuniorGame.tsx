@@ -17,10 +17,11 @@ import {
 } from "../../engine/index.ts";
 import { EventCard } from "../components/EventCard";
 import { Bar } from "../components/Bar";
-import { MoneySlider } from "../components/MoneySlider";
-import { Page, Progress, Stats, Step } from "../components/Screen";
+import { MoneySlider, Obalka } from "../components/MoneySlider";
+import { Progress, Shell, Stats, Step } from "../components/Screen";
 import { SEGMENT, Strip } from "../components/Strip";
 import { GOALS } from "../lib/goals";
+import { JUNIOR_UDALOST } from "../lib/obrazky";
 
 interface Props {
   setup: JuniorSetup;
@@ -76,7 +77,7 @@ export function JuniorGame({ setup, saved, onQuit, onProgress, onDone }: Props) 
   const goalLeft = Math.max(0, JUNIOR.goal - game.savings);
 
   return (
-    <Page
+    <Shell
       header={
         <>
           <Bar>
@@ -89,7 +90,7 @@ export function JuniorGame({ setup, saved, onQuit, onProgress, onDone }: Props) 
               </button>
             </span>
           </Bar>
-          <div className="mt-4">
+          <div className="mt-2">
             <Progress now={month} total={JUNIOR.months} label="Průběh hry" />
           </div>
           <Stats
@@ -104,49 +105,70 @@ export function JuniorGame({ setup, saved, onQuit, onProgress, onDone }: Props) 
       }
     >
       {game.phase === "allocate" && (
-        <Step key={month} title={`${JUNIOR_MONTHS[game.month]}: máš ${kc(game.income)}`}>
-          <p className="mt-3 max-w-prose text-lg">
-            {game.income > JUNIOR.allowance
-              ? `Kapesné ${kc(JUNIOR.allowance)} a k tomu ${kc(JUNIOR.summerJob)} z brigády. `
-              : ""}
-            {game.payment > 0 ? `Rodičům vracíš ${kc(game.payment)}. ` : ""}
-            Kolik utratíš a kolik odložíš?
-          </p>
-          <div className="mt-6">
-            <Strip
-              label="Peníze na měsíc"
-              segments={[
-                { key: "payment", label: "Rodičům", value: game.payment, className: SEGMENT.payments },
-                { key: "fun", label: "Utratím", value: spent, className: SEGMENT.fun },
-                { key: "save", label: "Odložím", value: game.free - spent, className: SEGMENT.reserve },
-              ]}
-            />
+        <div className="flex-1 bg-mark">
+          <div className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-8 sm:py-9">
+            <Step key={month} title={`${JUNIOR_MONTHS[game.month]}: máš ${kc(game.income)}`}>
+              <p className="mt-3 max-w-prose text-lg leading-snug">
+                {game.income > JUNIOR.allowance
+                  ? `Kapesné ${kc(JUNIOR.allowance)} a k tomu ${kc(JUNIOR.summerJob)} z brigády. `
+                  : ""}
+                {game.payment > 0 ? `Rodičům vracíš ${kc(game.payment)}. ` : ""}
+                Kolik utratíš a kolik odložíš?
+              </p>
+              <div className="mt-5">
+                <Strip
+                  label="Peníze na měsíc"
+                  segments={[
+                    { key: "payment", label: "Rodičům", value: game.payment, className: SEGMENT.payments },
+                    { key: "fun", label: "Utratím", value: spent, className: SEGMENT.fun },
+                    {
+                      key: "save",
+                      label: "Odložím",
+                      value: game.free - spent,
+                      className: SEGMENT.reserve,
+                    },
+                  ]}
+                />
+              </div>
+              <div className="mt-7 grid max-w-3xl items-end gap-5 sm:grid-cols-2 sm:gap-10">
+                <MoneySlider
+                  id="fun"
+                  label="Utratím"
+                  value={fun}
+                  amount={spent}
+                  note={
+                    mood > 0
+                      ? `Spokojenost +${mood}`
+                      : mood < 0
+                        ? `Skoro nic pro radost, spokojenost −${-mood}`
+                        : "Spokojenost se nemění"
+                  }
+                  onChange={setFun}
+                />
+                <div className="grid grid-cols-[5.5rem_1fr] items-center gap-4 sm:block sm:self-start">
+                  <Obalka id="reserve" share={100 - fun} />
+                  <p className="flex items-baseline justify-between gap-3 sm:mt-4">
+                    <span className="tight text-2xl">Odložím</span>
+                    <span className="tight tnum text-3xl leading-none">{kc(game.free - spent)}</span>
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn mt-6 w-full bg-ink text-paper hover:bg-brand hover:text-onbrand sm:w-auto"
+                onClick={confirm}
+              >
+                {event ? "Rozdělit peníze" : "Další měsíc"}
+              </button>
+            </Step>
           </div>
-          <div className="mt-8">
-            <MoneySlider
-              id="fun"
-              label="Utratím"
-              swatch="bg-fun"
-              value={fun}
-              amount={spent}
-              note={
-                mood > 0
-                  ? `Spokojenost +${mood}`
-                  : mood < 0
-                    ? `Skoro nic pro radost, spokojenost −${-mood}`
-                    : "Spokojenost se nemění"
-              }
-              onChange={setFun}
-            />
-          </div>
-          <button type="button" className="btn btn-main mt-8 w-full sm:w-auto" onClick={confirm}>
-            {event ? "Rozdělit peníze" : "Další měsíc"}
-          </button>
-        </Step>
+        </div>
       )}
       {game.phase !== "allocate" && event && (
         <EventCard
           key={`e${month}`}
+          vec={JUNIOR_UDALOST[eventId]}
+          round={month}
           title={event.title}
           text={event.text}
           choices={event.choices.map((c) => ({ ...c, blocked: null }))}
@@ -156,6 +178,6 @@ export function JuniorGame({ setup, saved, onQuit, onProgress, onDone }: Props) 
           onNext={() => finishMonth(game, outcome!.choice)}
         />
       )}
-    </Page>
+    </Shell>
   );
 }

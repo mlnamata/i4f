@@ -6,6 +6,7 @@ import {
   averageReturn,
   balancedPlayer,
   biggestDecisions,
+  currentEvent,
   drawGame,
   endOfYear,
   EVENTS,
@@ -188,6 +189,21 @@ describe("celá hra", () => {
     expect(top).toHaveLength(3);
     const sizes = top.map((t) => Math.abs(t.impact));
     expect(sizes).toEqual([...sizes].sort((a, b) => b - a));
+  });
+
+  it("rozbor neukáže stejné rozhodnutí dvakrát", () => {
+    for (const seed of SEEDS.slice(0, 20)) {
+      // Poslední volba v pořadí, u ní se dřív rozbor zapsal víckrát.
+      const { log } = autoPlay(
+        { ...setup, seed },
+        {
+          allocate: () => ({ fun: 30, invest: 30 }),
+          choose: (s) => currentEvent(s).choices.at(-1)!.id,
+        },
+      );
+      const years = biggestDecisions(log, 20).map((t) => t.year);
+      expect(new Set(years).size).toBe(years.length);
+    }
   });
 
   it("po 30 letech VŠ cesta dožene práci", () => {

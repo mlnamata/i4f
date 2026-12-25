@@ -14,6 +14,7 @@ import { Bar } from "../components/Bar";
 import { OptionGroup } from "../components/OptionGroup";
 import { Page, Step } from "../components/Screen";
 import { GOALS } from "../lib/goals";
+import { BYDLENI, CESTA, CIL, KAM } from "../lib/obrazky";
 import { newSeed } from "../lib/storage";
 
 function SetupHeader({ onBack }: { onBack: () => void }) {
@@ -44,7 +45,7 @@ export function StandardSetupScreen(props: { onBack: () => void; onStart: (setup
     <Page header={<SetupHeader onBack={props.onBack} />}>
       <Step title="Je ti 18. Co dál?">
         <form
-          className="mt-6 space-y-8"
+          className="mt-6 space-y-9"
           onSubmit={(e) => {
             e.preventDefault();
             props.onStart({ seed: newSeed(), career, housing });
@@ -58,11 +59,13 @@ export function StandardSetupScreen(props: { onBack: () => void; onStart: (setup
             options={[
               {
                 value: "prace",
+                vec: CESTA.prace,
                 label: "Jdu pracovat",
                 detail: `${kc(careers.prace.salary)} čistého měsíčně, každý rok o 4 % víc`,
               },
               {
                 value: "vs",
+                vec: CESTA.vs,
                 label: "Jdu na vysokou",
                 detail: `3 roky ${kc(careers.vs.studySalary)} z brigády, pak ${kc(careers.vs.salary)} a každý rok o 5 % víc`,
               },
@@ -75,18 +78,21 @@ export function StandardSetupScreen(props: { onBack: () => void; onStart: (setup
             onChange={setHousing}
             options={(Object.keys(PLACES) as Housing[]).map((h) => ({
               value: h,
+              vec: BYDLENI[h],
               label: PLACES[h],
               detail: `${kc(STANDARD.housing[h])} měsíčně`,
             }))}
           />
-          <p aria-live="polite" className="rounded-xl bg-mist px-5 py-4 text-lg">
-            {left >= 0
-              ? `Po bydlení a jídle, dopravě a mobilu (${kc(livingCost)}) ti první rok zbyde ${kc(left)} měsíčně.`
-              : `Pozor: s jídlem, dopravou a mobilem (${kc(livingCost)}) ti první rok bude chybět ${kc(-left)} měsíčně. Co chybí, si půjčuješ s úrokem 25 % ročně.`}
-          </p>
-          <button type="submit" className="btn btn-main w-full sm:w-auto">
-            Začít první rok
-          </button>
+          <div className="on-dark -mx-4 flex flex-col gap-5 bg-ink px-4 py-6 text-paper sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:rounded-lg sm:px-7">
+            <p aria-live="polite" className="max-w-xl text-lg leading-snug">
+              {left >= 0
+                ? `Po bydlení a jídle, dopravě a mobilu (${kc(livingCost)}) ti první rok zbyde ${kc(left)} měsíčně.`
+                : `Pozor: s jídlem, dopravou a mobilem (${kc(livingCost)}) ti první rok bude chybět ${kc(-left)} měsíčně. Co chybí, si půjčuješ s úrokem 25 % ročně.`}
+            </p>
+            <button type="submit" className="btn btn-main w-full shrink-0 sm:w-auto">
+              Začít první rok
+            </button>
+          </div>
         </form>
       </Step>
     </Page>
@@ -104,7 +110,7 @@ export function JuniorSetupScreen(props: { onBack: () => void; onStart: (setup: 
           brigáda za {kc(JUNIOR.summerJob)}.
         </p>
         <form
-          className="mt-6 space-y-8"
+          className="mt-6 space-y-9"
           onSubmit={(e) => {
             e.preventDefault();
             props.onStart({ seed: newSeed(), goal, place });
@@ -117,6 +123,7 @@ export function JuniorSetupScreen(props: { onBack: () => void; onStart: (setup: 
             onChange={setGoal}
             options={(Object.keys(GOALS) as Goal[]).map((g) => ({
               value: g,
+              vec: CIL[g],
               label: GOALS[g].label,
               detail: kc(JUNIOR.goal),
             }))}
@@ -127,8 +134,13 @@ export function JuniorSetupScreen(props: { onBack: () => void; onStart: (setup: 
             value={place}
             onChange={setPlace}
             options={[
-              { value: "ucet", label: "Spořicí účet", detail: "úrok 3 % ročně, připisuje se každý měsíc" },
-              { value: "prasatko", label: "Prasátko", detail: "peníze doma, bez úroku" },
+              {
+                value: "ucet",
+                vec: KAM.ucet,
+                label: "Spořicí účet",
+                detail: "úrok 3 % ročně, připisuje se každý měsíc",
+              },
+              { value: "prasatko", vec: KAM.prasatko, label: "Prasátko", detail: "peníze doma, bez úroku" },
             ]}
           />
           <button type="submit" className="btn btn-main w-full sm:w-auto">

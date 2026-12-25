@@ -1,5 +1,7 @@
 import { colors } from "../../../web/design/tokens";
+import { obrazek, VECI } from "../../../web/design/veci";
 import type { GameResult } from "../../engine/index.ts";
+import { vysledek } from "./obrazky";
 
 /** Nakreslí obrázek s výsledkem. Žádné jméno, třída ani jiný osobní údaj. */
 async function drawCard(result: GameResult, mode: "standard" | "junior"): Promise<Blob> {
@@ -8,46 +10,54 @@ async function drawCard(result: GameResult, mode: "standard" | "junior"): Promis
   canvas.width = 1080;
   canvas.height = 1350;
   const c = canvas.getContext("2d")!;
-  const { ink, paper, brand, onbrand, accent, figure } = colors;
-  const text = (value: string, x: number, y: number, px: number, bold = false, maxWidth?: number) => {
-    c.font = `${bold ? "700 semi-condensed" : "400"} ${px}px Archivo, Arial, sans-serif`;
+  // Plocha má barvu pozadí snímku, který k výsledku patří.
+  const vec = vysledek(result.score);
+  const { ink, paper, spark, accent } = colors;
+  const { fill, text, note } = {
+    oranzova: { fill: colors.brand, text: colors.onbrand, note: accent },
+    ruzova: { fill: colors.fun, text: ink, note: spark },
+    zelena: { fill: colors.reserve, text: paper, note: spark },
+    modra: { fill: ink, text: paper, note: spark },
+  }[VECI[vec]];
+  const write = (value: string, x: number, y: number, px: number, font: string, maxWidth?: number) => {
+    c.font = `${font} ${px}px Archivo, Arial, sans-serif`;
     c.fillText(value, x, y, maxWidth);
   };
-  const box = (x: number, y: number, w: number, h: number, r: number, fill: string) => {
-    c.fillStyle = fill;
-    c.beginPath();
-    c.roundRect(x, y, w, h, r);
-    c.fill();
-  };
+  const HEAVY = "900 extra-condensed";
 
-  c.fillStyle = brand;
+  c.fillStyle = fill;
   c.fillRect(0, 0, 1080, 1350);
 
+  const photo = new Image();
+  photo.srcset = obrazek(vec).srcSet;
+  photo.sizes = "1248px";
+  await photo.decode();
+  c.drawImage(photo, 0, 0, 1080, 720);
+
   // Logo: čtyřka v bankovce
-  c.fillStyle = onbrand;
-  c.font = "900 extra-condensed 104px Archivo, Arial, sans-serif";
-  c.fillText("I", 80, 160);
-  c.fillText("F", 178, 160);
-  box(112, 74, 58, 100, 8, accent);
+  c.fillStyle = text;
+  write("I", 60, 146, 104, HEAVY);
+  write("F", 158, 146, 104, HEAVY);
+  c.fillStyle = note;
+  c.beginPath();
+  c.roundRect(92, 60, 58, 100, 8);
+  c.fill();
   c.fillStyle = ink;
   c.textAlign = "center";
-  c.fillText("4", 141, 160);
+  write("4", 121, 146, 104, HEAVY);
+
+  c.fillStyle = text;
   c.textAlign = "left";
-
-  c.fillStyle = onbrand;
-  text(mode === "junior" ? "Prvních 10 let, režim Junior" : "Prvních 10 let", 80, 330, 52);
-  c.fillStyle = figure;
-  text(String(result.score), 66, 740, 500, true);
-  c.fillStyle = onbrand;
-  text("bodů finančního zdraví ze 100", 80, 830, 48);
-
-  box(80, 910, 920, 150, 20, paper);
-  c.fillStyle = ink;
-  text(result.rating, 124, 1006, 66, true, 832);
-
-  c.fillStyle = onbrand;
-  text("Dáš víc?", 80, 1200, 76, true);
-  text("Fiktivní hra, nejde o investiční doporučení.", 80, 1262, 32);
+  write(result.rating.toUpperCase(), 56, 836, 132, HEAVY, 968);
+  write(String(result.score), 46, 1236, 460, HEAVY);
+  c.textAlign = "right";
+  write("ze 100 bodů", 1020, 1130, 72, "800 condensed");
+  write("Dáš víc?", 1020, 1230, 104, HEAVY);
+  c.textAlign = "left";
+  write("Fiktivní hra, nejde o investiční doporučení.", 60, 1310, 30, "400");
+  c.textAlign = "right";
+  write(mode === "junior" ? "Hra Prvních 10 let, Junior" : "Hra Prvních 10 let", 1020, 1310, 30, "700");
+  c.textAlign = "left";
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Obrázek se nevytvořil"))), "image/png"),

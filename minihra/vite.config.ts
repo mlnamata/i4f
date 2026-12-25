@@ -34,7 +34,11 @@ export default defineConfig({
           { src: "icon-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
-      workbox: { globPatterns: ["**/*.{js,css,html,svg,png,woff2}"] },
+      workbox: {
+        globPatterns: ["**/*.{js,css,html,svg,png,woff2,webp}"],
+        // Obrázky, které používá jen web
+        globIgnores: ["**/{lavice,lupa,nuzky,ponozka,schranka,stul,tac,telefon,tiskarna,uctenka}-*.webp"],
+      },
     }),
   ],
 });

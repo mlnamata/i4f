@@ -24,18 +24,20 @@
     font-size: 1.0625rem;
     line-height: 1.55;
   }
+  /* Nadpisy mají stejný řez jako logo: nejtučnější a nejužší Archivo, verzálky. */
   h1,
-  h2,
-  h3 {
-    @apply font-bold;
-    font-stretch: 88%;
-    letter-spacing: -0.018em;
-    line-height: 1.08;
+  h2 {
+    @apply font-black uppercase;
+    font-stretch: 62%;
+    letter-spacing: -0.005em;
+    line-height: 0.98;
     text-wrap: balance;
   }
   h3 {
-    letter-spacing: -0.01em;
-    line-height: 1.2;
+    @apply font-extrabold;
+    font-stretch: 68%;
+    line-height: 1.08;
+    text-wrap: balance;
   }
   p {
     text-wrap: pretty;
@@ -60,6 +62,9 @@
   .on-brand :focus-visible {
     outline-color: theme("colors.onbrand");
   }
+  .on-pink :focus-visible {
+    outline-color: theme("colors.ink");
+  }
   .on-light :focus-visible {
     outline-color: theme("colors.ink");
   }
@@ -75,11 +80,18 @@
 }
 
 @layer components {
-  /* Řez pro částky a krátké popisky mimo h1–h3 */
+  /* Částky a popisky mimo nadpisy */
   .tight {
-    @apply font-bold;
-    font-stretch: 86%;
-    letter-spacing: -0.015em;
+    @apply font-extrabold;
+    font-stretch: 66%;
+    letter-spacing: 0;
+  }
+  /* Obří číslo nebo slovo ve stejném řezu jako logo */
+  .huge {
+    @apply font-black;
+    font-stretch: 62%;
+    letter-spacing: -0.01em;
+    line-height: 0.85;
   }
   .small {
     @apply text-[0.9375rem] leading-normal;
@@ -88,7 +100,8 @@
     font-variant-numeric: tabular-nums;
   }
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 text-center text-[1.0625rem] font-semibold leading-tight no-underline transition-colors duration-150;
+    @apply inline-flex min-h-14 items-center justify-center rounded-lg px-7 py-3 text-center text-[1.375rem] font-extrabold leading-none no-underline transition-colors duration-150;
+    font-stretch: 70%;
   }
   .btn-main {
     @apply bg-button text-onbutton hover:bg-ink hover:text-paper;
@@ -97,23 +110,29 @@
     @apply bg-spark text-ink hover:bg-paper hover:text-ink;
   }
   .on-brand .btn-main {
-    @apply bg-accent text-ink hover:bg-mist hover:text-ink;
+    @apply bg-onbrand text-brand hover:bg-accent hover:text-ink;
+  }
+  .on-pink .btn-main {
+    @apply bg-ink text-paper hover:bg-paper hover:text-ink;
   }
   .on-light .btn-main {
     @apply bg-button text-onbutton hover:bg-ink hover:text-paper;
   }
   .btn-line {
-    @apply border border-current bg-transparent hover:bg-ink hover:text-paper;
+    @apply border-2 border-current bg-transparent hover:bg-ink hover:text-paper;
+  }
+  .on-dark .btn-line {
+    @apply hover:bg-paper hover:text-ink;
   }
   .btn:disabled {
     @apply cursor-not-allowed bg-border text-ink;
   }
   .link {
-    @apply underline decoration-1 underline-offset-4 hover:decoration-2;
+    @apply underline decoration-2 underline-offset-4 hover:decoration-4;
   }
   /* Bílý panel na barevné nebo světlé ploše */
   .panel {
-    @apply rounded-xl border border-border;
+    @apply rounded-lg;
   }
 
   /* Papír s natrženým spodním okrajem, jen pro účtenku na stránce 404 */
@@ -126,11 +145,11 @@
   }
   /* Výpis: řádky oddělené linkou */
   .bars > * + * {
-    @apply border-t border-border;
+    @apply border-t-2 border-current;
   }
   /* Stav: hotovo, přijato, ještě neotevřeno */
   .stamp {
-    @apply inline-flex items-center rounded-md border border-current px-2.5 py-1 text-[0.9375rem] font-semibold leading-tight;
+    @apply inline-flex items-center rounded-md border-2 border-current px-2.5 py-1 text-xl font-extrabold leading-none;
   }
 
   /* Posuvník */
@@ -138,19 +157,18 @@
     @apply h-11 w-full cursor-pointer appearance-none bg-transparent;
   }
   .money-range::-webkit-slider-runnable-track {
-    @apply h-1 rounded-full bg-muted;
+    @apply h-2 rounded-full bg-ink;
   }
   .money-range::-moz-range-track {
-    @apply h-1 rounded-full bg-muted;
+    @apply h-2 rounded-full bg-ink;
   }
   .money-range::-webkit-slider-thumb {
-    @apply h-7 w-7 appearance-none rounded-full border-[3px] border-paper bg-brandtext;
-    margin-top: -0.75rem;
-    box-shadow: 0 0 0 1px theme("colors.brandtext");
+    @apply h-9 w-9 appearance-none rounded-full border-[6px] border-solid border-ink bg-paper;
+    margin-top: -0.875rem;
+    box-sizing: border-box;
   }
   .money-range::-moz-range-thumb {
-    @apply h-7 w-7 rounded-full border-[3px] border-paper bg-brandtext;
+    @apply h-9 w-9 rounded-full border-[6px] border-solid border-ink bg-paper;
     box-sizing: border-box;
-    box-shadow: 0 0 0 1px theme("colors.brandtext");
   }
 }
