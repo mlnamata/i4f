@@ -156,6 +156,8 @@ Zbývá v tomhle pořadí:
 5. **Přihlášení učitelů:** v Supabase nastavit vlastní SMTP (Brevo) a v Auth → URL Configuration povolit `https://<doména>/hrat/**`.
 6. **Otevření:** nastavit `VITE_OTEVRENO=1`. Bez kroků 1 a 3 sestavení schválně skončí chybou. Potom odeslat každý formulář a dohrát jednu hru s kódem třídy.
 
+Bezplatný projekt Supabase se po delší nečinnosti uspí. Před spuštěním ho v nástěnce probudit a na ostrý provoz zvážit placený tarif.
+
 `npm run chybi -w web` vypíše, co ještě chybí. Změnu databáze přidat jako novou migraci (`npx supabase db push`), funkce po úpravě nahrát přes `npx supabase functions deploy`.
 
 ## 12. Akceptační kritéria MVP (do 31. 8. 2027)
